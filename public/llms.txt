@@ -61,6 +61,12 @@ Udgivne artikler:
 - https://www.journalklar.dk/blog/journalfoering-faglig-efterbehandling
 - https://www.journalklar.dk/blog/ai-journalnotat-psykolog-lovligt
 
+## Ressourcer
+
+Oversigt og sammenligning af AI-journalføringsværktøjer for psykologer i Danmark,
+inkl. arbejdsgang, optagelse, datalokation og pris:
+https://www.journalklar.dk/ai-journalforingsvaerktoj-sammenligning
+
 ## Regelgrundlag
 
 BEK nr. 1361 af 24. november 2025 gælder for psykologer fra 1. januar 2026.
