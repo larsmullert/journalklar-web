@@ -42,12 +42,12 @@ Privatpraktiserende autoriserede psykologer i Danmark.
 
 ## Sider
 
-- https://journalklar.dk — Forside og produktoversigt
-- https://journalklar.dk/tilgang — Faglig tilgang til AI og journalføring
-- https://journalklar.dk/sikkerhed — Sikkerhed, data og underleverandører
-- https://journalklar.dk/om — Om JournalKlar og grundlæggeren
-- https://journalklar.dk/faq — Spørgsmål og svar
-- https://journalklar.dk/saadan-virker-journalklar — Sådan virker det
+- https://www.journalklar.dk — Forside og produktoversigt
+- https://www.journalklar.dk/tilgang — Faglig tilgang til AI og journalføring
+- https://www.journalklar.dk/sikkerhed — Sikkerhed, data og underleverandører
+- https://www.journalklar.dk/om — Om JournalKlar og grundlæggeren
+- https://www.journalklar.dk/faq — Spørgsmål og svar
+- https://www.journalklar.dk/saadan-virker-journalklar — Sådan virker det
 
 ## Blog
 
@@ -57,9 +57,9 @@ Styrelsen for Patientsikkerhed.
 Forfatter: Lars Mullert Pedersen, cand.psych., Aalborg Universitet 2025.
 
 Udgivne artikler:
-- https://journalklar.dk/blog/bek-1361-journalnotat-krav
-- https://journalklar.dk/blog/journalfoering-faglig-efterbehandling
-- https://journalklar.dk/blog/ai-journalnotat-psykolog-lovligt
+- https://www.journalklar.dk/blog/bek-1361-journalnotat-krav
+- https://www.journalklar.dk/blog/journalfoering-faglig-efterbehandling
+- https://www.journalklar.dk/blog/ai-journalnotat-psykolog-lovligt
 
 ## Regelgrundlag
 

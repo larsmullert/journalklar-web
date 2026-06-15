@@ -4,6 +4,12 @@ import Footer from "@/components/sections/Footer";
 export const metadata = {
   title: "Cookiepolitik",
   description: "Cookiepolitik for journalklar.dk: JournalKlar bruger kun nødvendige cookies til session og cookievalg. Ingen sporings- eller markeringscookies.",
+  alternates: {
+    canonical: "https://www.journalklar.dk/cookiepolitik",
+  },
+  openGraph: {
+    url: "https://www.journalklar.dk/cookiepolitik",
+  },
 };
 
 function SectionHeading({ children }: { children: React.ReactNode }) {

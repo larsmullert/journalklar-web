@@ -4,6 +4,12 @@ import Footer from "@/components/sections/Footer";
 export const metadata = {
   title: "Privatlivspolitik",
   description: "Privatlivspolitik for JournalKlar: vi behandler kontodata, abonnement og teknisk brugsmetadata. Klientindhold behandles ikke som journalindhold.",
+  alternates: {
+    canonical: "https://www.journalklar.dk/privatlivspolitik",
+  },
+  openGraph: {
+    url: "https://www.journalklar.dk/privatlivspolitik",
+  },
 };
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
