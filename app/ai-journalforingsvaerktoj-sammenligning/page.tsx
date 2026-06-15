@@ -197,9 +197,9 @@ const tableRows = [
     name: "Notathuset",
     isJournalKlar: false,
     optager: "Ja · optager og transskriberer",
-    data: "EU (Supabase) · anonymiseret · 1-års sletning",
-    maalgruppe: "Psykologspecifik · tidlig fase",
-    pris: "25 til 99 kr/md, gratis prøve",
+    data: "EU (Mistral, Paris) · anonymiseret · 365 dages sletning",
+    maalgruppe: "Psykologspecifik",
+    pris: "Gratis Free-plan. Øvrige priser, se udbyder",
   },
   {
     name: "DokuDok",
@@ -272,7 +272,7 @@ const toolDetails = [
     name: "Notathuset",
     href: "https://www.notathuset.dk",
     sourceLabel: "notathuset.dk",
-    text: "Et tidligt-fase værktøj udviklet af en autoriseret psykolog, beskrevet som klinisk dokumentationsstøtte og faglig sparring for psykologer. Værktøjet kan optage og transskribere samtaler og lave udkast til journalnotater ud fra brugerens egne skabeloner, og kan også lave udkast til epikriser og erklæringer samt give faglig sparring. Udbyderen oplyser, at data gemmes i EU (Supabase, Frankfurt), at anonymisering er obligatorisk før AI-behandling, at klientdata isoleres pr. bruger, og at der føres audit-log. Notathuset beskriver sig selv som ikke et journalsystem (data autosletes ét år efter sidste kontakt), ikke et diagnoseværktøj og ikke et behandlingsværktøj. Pris oplyses fra 25 til 99 kr/md med gratis prøveperiode. Oplysningerne stammer primært fra stifterens egne opslag, og der er fortsat begrænset offentligt tilgængelig dokumentation.",
+    text: "Et dokumentationsværktøj udviklet af en autoriseret psykolog, beskrevet som klinisk dokumentationsstøtte og faglig sparring for psykologer. Værktøjet kan optage eller transskribere samtaler ud fra en optagelse eller en uploadet lydfil og lave udkast til journalnotater i brugerens egen faglige stil, og kan desuden lave udkast til erklæringer samt give sparring og supervision. Udbyderen oplyser EU-hosting, at databehandling og AI sker hos Mistral i Paris, at anonymisering er obligatorisk før AI-behandling, ende-til-ende-kryptering, rollebaseret adgangskontrol og obligatorisk tofaktor-login. Notathuset beskriver sig selv som ikke et journalsystem og opbevarer kun notatet i 365 dage. Der tilbydes en gratis Free-plan med adgang til alle funktioner uden kreditkort.",
   },
   {
     name: "DokuDok",
