@@ -116,24 +116,24 @@ const tableRows = [
   {
     name: "JournalKlar",
     isJournalKlar: true,
-    optager: "Nej. Egne noter eller diktering",
-    data: "Danmark (Scannet, Skanderborg) + EU (AWS Bedrock, Frankfurt). Ingen klientdata gemmes eller logges",
+    optager: "Nej · egne noter",
+    data: "Danmark + EU · intet gemmes",
     maalgruppe: "Psykologspecifik",
     pris: "199 kr/md eller 1.999 kr/år. 30 dages gratis prøve",
   },
   {
     name: "Stenoly",
     isJournalKlar: false,
-    optager: "Ja (ambient), eller fri diktering",
-    data: "EØS-hosting. GDPR. Klasse I medicinsk udstyr (EU MDR)",
+    optager: "Ja · ambient el. diktering",
+    data: "EØS · MDR klasse I",
     maalgruppe: "Bred klinisk, primært læger. Findes på dansk",
     pris: "14 dages gratis prøve. Pris ikke offentligt oplyst",
   },
   {
     name: "TerapeutBooking AI-assistent",
     isJournalKlar: false,
-    optager: "Ja (transskription), eller diktering",
-    data: "EU. Ingen lyd gemmes, kun realtidsbehandling",
+    optager: "Ja · transskription el. diktering",
+    data: "EU · ingen lyd gemt",
     maalgruppe: "Bred, stort psykolog-segment",
     pris: "299 kr/md ved årlig betaling, 349 kr/md ved månedlig. Kræver abonnement på TerapeutBooking (EasyPractice)",
   },
@@ -141,7 +141,7 @@ const tableRows = [
     name: "Carelog",
     isJournalKlar: false,
     optager: "Ja",
-    data: "EU. D-mærket. Automatisk sletning og permanent slettefunktion",
+    data: "EU · D-mærket",
     maalgruppe: "Bred sundhedsfaglig, inkl. psykologer",
     pris: "349 kr/md pr. medarbejder (299 kr ved over 5), 14 dages gratis",
   },
@@ -149,23 +149,23 @@ const tableRows = [
     name: "Voicare",
     isJournalKlar: false,
     optager: "Ja",
-    data: "EU. Ende-til-ende-kryptering. Data ikke brugt til AI-træning",
+    data: "EU · E2E-krypt.",
     maalgruppe: "Bred, med dedikeret psykologside",
     pris: "299 kr/md efter gratis prøve",
   },
   {
     name: "Noteless",
     isJournalKlar: false,
-    optager: "Ja (tale til tekst)",
-    data: "EU (Azure). Slettes automatisk efter 24 timer. CE-mærket medicinsk udstyr",
+    optager: "Ja · tale til tekst",
+    data: "EU (Azure) · sletning 24t",
     maalgruppe: "Bred, primært læger. Integration med bl.a. XMO",
     pris: "Ikke offentligt oplyst, kontaktbaseret",
   },
   {
     name: "Kaddio AI",
     isJournalKlar: false,
-    optager: "Ja, eller diktering",
-    data: "EU (svensk platform). Oplyser EU AI Act-overholdelse",
+    optager: "Ja · eller diktering",
+    data: "EU (svensk) · EU AI Act",
     maalgruppe: "Bred praksisplatform (booking, fakturering, journal)",
     pris: "AI-modul 99 kr/md, kræver Kaddio-abonnement (basispakke fra 267 kr/md)",
   },
@@ -173,7 +173,7 @@ const tableRows = [
     name: "Skribler",
     isJournalKlar: false,
     optager: "Ja",
-    data: "EU (ISO 27001 og SOC 2). AES-256. Slettes efter 4 timer",
+    data: "EU · sletning 4t",
     maalgruppe: "Bred sundhedsfaglig (læger, kiropraktorer, fysioterapeuter m.fl.), psykologer ikke nævnt",
     pris: "299 kr/md eller 2.999 kr/år, 1 måned gratis",
   },
@@ -181,31 +181,31 @@ const tableRows = [
     name: "People's Doctor",
     isJournalKlar: false,
     optager: "Ja",
-    data: "EU. Lydoptagelser slettes efter op til 90 dage",
+    data: "EU · sletning op til 90d",
     maalgruppe: "Bred klinik (læger, kiropraktorer, fysioterapeuter)",
     pris: "Gratis (Clinic Basic) / 349 kr pr. bruger/md (Pro) / 549 kr (Premium)",
   },
   {
     name: "Kira AI",
     isJournalKlar: false,
-    optager: "Ja, transskription",
-    data: "Kontaktbaseret, ikke offentligt specificeret",
+    optager: "Ja · transskription",
+    data: "Ikke oplyst",
     maalgruppe: "Primært social- og plejesektor. Psykolog er én af flere fagsider",
     pris: "Ikke offentligt oplyst, kontaktbaseret",
   },
   {
     name: "Notathuset",
     isJournalKlar: false,
-    optager: "Ja (optager og transskriberer)",
-    data: "EU (Supabase, Frankfurt). Obligatorisk anonymisering før AI. Data isoleret pr. bruger (RLS). 1-års autosletning",
+    optager: "Ja · optager og transskriberer",
+    data: "EU (Supabase) · anonymiseret · RLS · 1-års sletning",
     maalgruppe: "Psykologspecifik, tidlig fase",
     pris: "25 til 99 kr/md, gratis prøve",
   },
   {
     name: "DokuDok",
     isJournalKlar: false,
-    optager: "Ikke offentligt beskrevet",
-    data: "Ikke offentligt oplyst",
+    optager: "Ikke oplyst",
+    data: "Ikke oplyst",
     maalgruppe: "Bred sundhedsfaglig",
     pris: "Ikke oplyst",
   },
@@ -377,7 +377,10 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
           <div className="max-w-[1100px] mx-auto">
             <SectionLabel>Overblik</SectionLabel>
             <h2 className="max-w-[440px]">12 værktøjer sammenlignet</h2>
-            <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 mt-8">
+            <p className="font-sans text-[12px] font-light text-muted text-right mt-8 mb-3">
+              Alle oplysninger verificeret juni 2026.
+            </p>
+            <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0">
               <table className="w-full min-w-[760px] border-collapse font-sans">
                 <thead>
                   <tr className="border-b-2 border-evergreen/20">
@@ -387,7 +390,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                       "Data og lokation",
                       "Målgruppe",
                       "Pris (vejledende)",
-                      "Verificeret",
                     ].map((h) => (
                       <th
                         key={h}
@@ -399,15 +401,19 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {tableRows.map((row) => (
+                  {tableRows.map((row, i) => (
                     <tr
                       key={row.name}
                       className={`border-b border-sand ${
-                        row.isJournalKlar ? "bg-evergreen/5" : ""
+                        row.isJournalKlar
+                          ? "bg-evergreen/5"
+                          : i % 2 === 1
+                          ? "bg-sand/40"
+                          : ""
                       }`}
                     >
                       <td
-                        className={`py-4 pr-5 text-[13px] align-top ${
+                        className={`py-5 pr-5 text-[13px] align-top ${
                           row.isJournalKlar
                             ? "font-medium text-evergreen"
                             : "font-normal text-evergreen"
@@ -415,20 +421,17 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                       >
                         {row.name}
                       </td>
-                      <td className="py-4 pr-5 text-[13px] font-light text-body align-top">
+                      <td className="py-5 pr-5 text-[13px] font-light text-body align-top">
                         {row.optager}
                       </td>
-                      <td className="py-4 pr-5 text-[13px] font-light text-body align-top">
+                      <td className="py-5 pr-5 text-[13px] font-light text-body align-top">
                         {row.data}
                       </td>
-                      <td className="py-4 pr-5 text-[13px] font-light text-body align-top">
+                      <td className="py-5 pr-5 text-[13px] font-light text-body align-top">
                         {row.maalgruppe}
                       </td>
-                      <td className="py-4 pr-5 text-[13px] font-light text-body align-top">
+                      <td className="py-5 text-[13px] font-light text-body align-top">
                         {row.pris}
-                      </td>
-                      <td className="py-4 text-[13px] font-light text-muted align-top whitespace-nowrap">
-                        jun 2026
                       </td>
                     </tr>
                   ))}
