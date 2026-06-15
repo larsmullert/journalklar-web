@@ -126,7 +126,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja · ambient el. diktering",
     data: "EØS · MDR klasse I",
-    maalgruppe: "Bred klinisk, primært læger. Findes på dansk",
+    maalgruppe: "Bred · primært læger",
     pris: "14 dages gratis prøve. Pris ikke offentligt oplyst",
   },
   {
@@ -134,7 +134,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja · transskription el. diktering",
     data: "EU · ingen lyd gemt",
-    maalgruppe: "Bred, stort psykolog-segment",
+    maalgruppe: "Bred · stort psykolog-segment",
     pris: "299 kr/md ved årlig betaling, 349 kr/md ved månedlig. Kræver abonnement på TerapeutBooking (EasyPractice)",
   },
   {
@@ -142,7 +142,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja",
     data: "EU · D-mærket",
-    maalgruppe: "Bred sundhedsfaglig, inkl. psykologer",
+    maalgruppe: "Bred · inkl. psykologer",
     pris: "349 kr/md pr. medarbejder (299 kr ved over 5), 14 dages gratis",
   },
   {
@@ -150,7 +150,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja",
     data: "EU · E2E-krypt.",
-    maalgruppe: "Bred, med dedikeret psykologside",
+    maalgruppe: "Bred · psykologside",
     pris: "299 kr/md efter gratis prøve",
   },
   {
@@ -158,7 +158,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja · tale til tekst",
     data: "EU (Azure) · sletning 24t",
-    maalgruppe: "Bred, primært læger. Integration med bl.a. XMO",
+    maalgruppe: "Bred · primært læger",
     pris: "Ikke offentligt oplyst, kontaktbaseret",
   },
   {
@@ -166,7 +166,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja · eller diktering",
     data: "EU (svensk) · EU AI Act",
-    maalgruppe: "Bred praksisplatform (booking, fakturering, journal)",
+    maalgruppe: "Bred praksisplatform",
     pris: "AI-modul 99 kr/md, kræver Kaddio-abonnement (basispakke fra 267 kr/md)",
   },
   {
@@ -174,7 +174,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja",
     data: "EU · sletning 4t",
-    maalgruppe: "Bred sundhedsfaglig (læger, kiropraktorer, fysioterapeuter m.fl.), psykologer ikke nævnt",
+    maalgruppe: "Bred · ikke psykologer",
     pris: "299 kr/md eller 2.999 kr/år, 1 måned gratis",
   },
   {
@@ -182,7 +182,7 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja",
     data: "EU · sletning op til 90d",
-    maalgruppe: "Bred klinik (læger, kiropraktorer, fysioterapeuter)",
+    maalgruppe: "Bred klinik",
     pris: "Gratis (Clinic Basic) / 349 kr pr. bruger/md (Pro) / 549 kr (Premium)",
   },
   {
@@ -190,15 +190,15 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja · transskription",
     data: "Ikke oplyst",
-    maalgruppe: "Primært social- og plejesektor. Psykolog er én af flere fagsider",
+    maalgruppe: "Primært social/pleje",
     pris: "Ikke offentligt oplyst, kontaktbaseret",
   },
   {
     name: "Notathuset",
     isJournalKlar: false,
     optager: "Ja · optager og transskriberer",
-    data: "EU (Supabase) · anonymiseret · RLS · 1-års sletning",
-    maalgruppe: "Psykologspecifik, tidlig fase",
+    data: "EU (Supabase) · anonymiseret · 1-års sletning",
+    maalgruppe: "Psykologspecifik · tidlig fase",
     pris: "25 til 99 kr/md, gratis prøve",
   },
   {
@@ -378,7 +378,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
             <SectionLabel>Overblik</SectionLabel>
             <h2 className="max-w-[440px]">12 værktøjer sammenlignet</h2>
             <p className="font-sans text-[12px] font-light text-muted text-right mt-8 mb-3">
-              Alle oplysninger verificeret juni 2026.
+              Oplysningerne kontrolleres periodisk. Senest juni 2026.
             </p>
             <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0">
               <table className="w-full min-w-[760px] border-collapse font-sans">
@@ -612,7 +612,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
             <SectionLabel>Metode og opdatering</SectionLabel>
             <div className="max-w-[760px]">
               <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-8">
-                Oplysningerne på denne side er indsamlet fra de pågældende virksomheders egne hjemmesider og offentligt tilgængelige sider. Vi har ikke testet værktøjerne, og priser kan variere efter aftaletype, antal brugere og eventuelle kampagner. Siden gennemgås løbende, og &quot;verificeret&quot; angiver, hvornår den enkelte oplysning sidst er kontrolleret. Er du udbyder og mener, at en oplysning er forkert eller forældet, er du velkommen til at kontakte os, så retter vi den.
+                Oplysningerne på denne side er indsamlet fra de pågældende virksomheders egne hjemmesider og offentligt tilgængelige sider. Vi har ikke testet værktøjerne, og priser kan variere efter aftaletype, antal brugere og eventuelle kampagner. Linjen over tabellen angiver, hvornår oplysningerne sidst er kontrolleret samlet. Er du udbyder og mener, at en oplysning er forkert eller forældet, er du velkommen til at kontakte os, så retter vi den.
               </p>
               <div className="border-t border-sand pt-6">
                 <p className="font-sans text-[13px] font-medium text-body mb-3">
