@@ -6,7 +6,7 @@ export default function ManifestStrip() {
           At efterbehandle en terapisession gennem vurdering, refleksion og faglig selektion, mener vi ikke skal outsources til en automatisk AI.
         </p>
         <span className="font-sans text-[13px] text-muted tracking-[0.04em]">
-          Men at strukturere noterne til journalføringsbekendtgørelsens krav, tager ikke noget fra din faglighed.
+          Men at sætte noterne op efter journalføringsbekendtgørelsens krav tager ikke noget fra din faglighed. Det er sekretærarbejde. Tænk på JournalKlar som en dygtig sekretær: du leverer den faglige vurdering, og JournalKlar sætter den i journalformat, så den også kan læses af en kollega, af dig selv om et halvt år, og af klienten.
         </span>
       </div>
     </div>

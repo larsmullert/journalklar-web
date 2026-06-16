@@ -9,7 +9,7 @@ const trin = [
   {
     num: "02",
     title: "JournalKlar strukturerer",
-    text: "Dine noter omsættes til et struktureret journaludkast baseret på den nye BEK 1361/2025. Manglende oplysninger markeres tydeligt, så du aktivt tager stilling.",
+    text: "Dine noter omsættes til et struktureret journaludkast baseret på den nye BEK 1361/2025. Manglende oplysninger markeres tydeligt, så du aktivt tager stilling. Det er den del, en dygtig sekretær ville tage fra dig. Du har lavet den faglige vurdering, og JournalKlar sætter den op i det format, journalføringsbekendtgørelsen kræver.",
   },
   {
     num: "03",

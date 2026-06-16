@@ -101,6 +101,9 @@ export default function TilgangPage() {
                 <p className="font-sans text-[13px] font-light text-parchment/90 leading-[1.7] m-0">
                   Psykologens faglige skøn er første led. Ikke et efterbehandlingstrin.
                 </p>
+                <p className="font-sans text-[13px] font-light text-parchment/90 leading-[1.7] mt-4 mb-0">
+                  Det er arbejdsdelingen mellem en psykolog og en dygtig sekretær. Sekretæren vælger intet for dig og skriver intet, du ikke har sagt. Sekretæren tager det, du har vurderet, og sætter det rigtigt op. Den faglige selektion bliver hos dig. Opsætningen bliver vores.
+                </p>
               </div>
             </div>
 

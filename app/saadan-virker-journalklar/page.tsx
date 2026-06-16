@@ -178,7 +178,7 @@ export default function SaadanVirkerDetPage() {
                 Umiddelbart efter sessionen skriver eller indtaler du det du
                 som psykolog vurderer er vigtigt: observationer, temaer,
                 intervention, aftaler, plan. Skriv som psykolog, ikke som
-                sekretær. Det er dine faglige noter, ikke en færdig journal.
+                sekretær. Du skal ikke være din egen sekretær, det er JournalKlars arbejde. Det er dine faglige noter, ikke en færdig journal.
               </p>
               <p className="font-sans text-[15px] font-light text-body leading-[1.85] mb-0">
                 Diktering er ikke det samme som at optage sessionen. Når du dikterer, taler du dine egne noter ind efter sessionen er slut. Ingen optager samtalen. Ingen lytter med.
@@ -408,6 +408,9 @@ export default function SaadanVirkerDetPage() {
                 </p>
                 <p className="font-sans text-[14px] font-normal text-muted mb-0">
                   Det er det spørgsmål der styrer hvad JournalKlar skriver, og ikke skriver.
+                </p>
+                <p className="font-sans text-[14px] font-light text-body leading-[1.7] mt-4 mb-0">
+                  Dine egne noter er skrevet til dig. Korte, præcise, i din egen forkortelse, og de virker, fordi du selv var i rummet. En journal har en anden opgave. Den skal kunne læses af en, der ikke var der: en kollega, der overtager, dig selv om seks måneder, klienten, der beder om indsigt. JournalKlar laver det skift for dig, fra noter skrevet til dig selv, til en journal, andre kan følge. Ikke ved at tilføje noget. Ved at sætte det, du allerede har skrevet, op, så det kan læses.
                 </p>
               </div>
 
