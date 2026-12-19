@@ -2,14 +2,16 @@
 
 ## Hvad vi bygger
 
-En statisk marketing landing page for JournalKlar.dk. Ingen database, ingen auth, ingen API-kald fra frontend.
+Marketing-site for JournalKlar.dk. Ingen database og ingen auth. Siden har tilmeldingsflowet (`/tilmeld`,
+`/databehandleraftale/accepter`, `/bekraeftelse`), og én API-rute, `/api/signup`, der videresender tilmeldinger til
+appen på app.journalklar.dk. Statistik via GTM/GA4.
 
 ---
 
 ## Tech stack
 
 ```
-Next.js 14+ (App Router)
+Next.js 16 (App Router)
 TypeScript
 Tailwind CSS (konfigureret med custom tokens)
 Google Fonts: Source Serif 4 + Source Sans 3
@@ -23,6 +25,8 @@ Ingen UI-biblioteker. Ingen animations-biblioteker. Byg komponenterne direkte.
 ## Designsystem
 
 Se DESIGN.md for den autoritative og fulde designreference — typografi, spacing, komponenter og forbudte valg. Ved enhver konflikt mellem CLAUDE.md og DESIGN.md gælder DESIGN.md.
+
+Tallene i dette afsnit er et uddrag. Ved afvigelse gælder DESIGN.md.
 
 ### Farver (tailwind.config.ts)
 
@@ -47,7 +51,7 @@ Source Sans 3 (sans)    → alt andet
 h1:            Source Serif 4 400, clamp(44px, 6vw, 72px), tracking -0.02em
 h2:            Source Serif 4 400, clamp(28px, 3.5vw, 44px), tracking -0.015em
 section-label: Source Sans 3 500, 11px, tracking 0.14em, UPPERCASE, text-evergreen
-body:          Source Sans 3 300, 17px, leading-relaxed
+body:          Source Sans 3 400, 17px, leading-relaxed
 
 Google Fonts:  https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@300;400;500&display=swap
 ```
@@ -57,7 +61,7 @@ Google Fonts:  https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz
 Sharp corners overalt — ingen border-radius på knapper, cards eller bokse.
 Undtagelse: app-screenshot frames må have rounded-t-lg.
 
-Sektioner: py-24 px-16. Max-width: max-w-[1100px] mx-auto.
+Sektioner: 120px lodret og 64px vandret padding (DESIGN.md: --section-v og --section-h). På mobil: se Responsivt design nedenfor. Max-width: max-w-[1100px] mx-auto.
 Dividers: border-t border-sand.
 
 ---
@@ -74,6 +78,9 @@ Screenshot-preview og app-illustration: fuld bredde på mobil, centreret på des
 ---
 
 ## Referencefiler
+
+Bemærk: Mappen /reference findes ikke i repoet pr. 2026-12-19 (den lå formentlig kun lokalt). Henvisningerne
+nedenfor er derfor ikke i brug, før filerne genskabes.
 
 Filer i /reference er inspirations- og analysefiler. De er ikke bindende krav.
 
@@ -106,9 +113,11 @@ PrisOgCTA           ← pris + primær CTA
 Footer
 ```
 
-Alle sider er bygget og live. Sitestruktur:
+Alle sider er bygget. Sitestruktur (pr. 2026-12-19, se `app/` for den aktuelle):
 / (forside) · /tilgang · /sikkerhed · /saadan-virker-journalklar
-· /om · /faq · /privatlivspolitik · /databehandleraftale · /cookiepolitik
+· /om · /faq · /blog (og /blog/[slug]) · /ai-journalforingsvaerktoj-sammenligning
+· /privatlivspolitik · /databehandleraftale · /handelsbetingelser · /cookiepolitik
+Tilmelding: /tilmeld · /databehandleraftale/accepter · /bekraeftelse
 
 /manifest eksisterer ikke i navigationen og er ikke live.
 /gdpr eksisterer ikke — juridiske sider hedder /privatlivspolitik,
@@ -202,4 +211,6 @@ Brug hellere:
 
 ## Deploy
 
-Deploy sker via git push — ikke via Vercel CLI. Kør aldrig vercel link eller vercel deploy. Når du vil deploye, kør: git add . && git commit -m '[beskrivelse]' && git push. Vercel auto-deployer fra GitHub.
+Alt arbejde sker på en gren og går via en pull request (se AGENTS.md). Skub aldrig direkte til `main`: Vercel
+auto-deployer `main` til journalklar.dk uden anden kontrol. Brug aldrig Vercel CLI. Kør aldrig vercel link eller vercel deploy.
+Merge først når Lars har sagt ja, og CI-checket er grønt.

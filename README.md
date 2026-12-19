@@ -4,7 +4,7 @@ Marketing site for [journalklar.dk](https://www.journalklar.dk).
 Et specialiseret journalværktøj til privatpraktiserende psykologer i Danmark.
 
 ## Tech stack
-- Next.js 14+ (App Router) · TypeScript · Tailwind CSS
+- Next.js 16 (App Router) · TypeScript · Tailwind CSS
 - Google Fonts: Source Serif 4 + Source Sans 3
 - Hosting: Vercel (auto-deploy via GitHub)
 
@@ -20,12 +20,13 @@ npm run dev
 - AGENTS.md — workflow-regler for autonome agenter
 
 ## Sidestruktur
-/ · /tilgang · /sikkerhed · /saadan-virker-journalklar · /om · /faq
-/privatlivspolitik · /databehandleraftale · /cookiepolitik
+/ · /tilgang · /sikkerhed · /saadan-virker-journalklar · /om · /faq · /blog
+/ai-journalforingsvaerktoj-sammenligning · /privatlivspolitik · /databehandleraftale
+/handelsbetingelser · /cookiepolitik · tilmelding: /tilmeld, /bekraeftelse
 
 ## Deploy
-Deploy sker automatisk via git push til main-branch.
-Vercel auto-deployer fra GitHub.
+Alt arbejde sker på en gren og går via en pull request. Vercel auto-deployer `main` til journalklar.dk,
+så skub aldrig direkte til `main`. Hver pull request får en prøveadresse fra Vercel.
 Kør aldrig vercel deploy eller vercel link direkte.
 
 ## Kontakt

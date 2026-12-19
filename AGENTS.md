@@ -13,8 +13,10 @@ Læs disse filer inden du skriver én linje kode eller CSS:
 2. CLAUDE.md — tech stack, tone, regler og produktfakta.
 
 ## Deploy
-Deploy sker via git push — aldrig via Vercel CLI.
-Kør: git add . && git commit -m '[beskrivelse]' && git push
+Alt arbejde sker på en gren og går via en pull request. Skub aldrig direkte til `main`:
+Vercel lægger `main` live på journalklar.dk automatisk, uden anden kontrol.
+Kør: git checkout -b [kort-navn] && git add . && git commit -m '[beskrivelse]' && git push -u origin [kort-navn]
+Merge til `main` først når Lars har sagt ja i chatten og det automatiske check er grønt.
 Kør ALDRIG: vercel deploy, vercel link, vercel pull
 
 ## Forbudte operationer
@@ -26,9 +28,16 @@ Kør ALDRIG: vercel deploy, vercel link, vercel pull
 - Brug ikke orange på andet end eyebrow-labels og "Kræver stillingtagen"-elementer
 
 ## Inden commit
-- Kør: npm run build (skal være fejlfri)
-- Kør: npm run lint (ingen nye fejl)
+- Byg lokalt med `npm run build`, hvis du kan (kræver adgang til Google Fonts). Ellers er CI-checket på pull requesten kontrollen, og det skal være grønt.
+- `npm run lint` har kendte fejl (33 pr. 2026-12-19). Ryd ikke op i dem uden at blive bedt om det, og tilføj ikke nye.
 - Tjek at ingen ny kode bruger Fraunces, DM Sans, Inter eller andre ikke-godkendte fonte
 
 ## Filhierarki ved konflikt
-DESIGN.md > CLAUDE.md > øvrige filer i /reference
+DESIGN.md > CLAUDE.md > øvrige filer
+
+## Kommunikation med Lars (ikke-teknisk ejer)
+Lars er psykolog og grundlægger, ikke udvikler. Alt, han skal tage stilling til, forklares på
+almindeligt dansk. Hver pull request bruger `.github/pull_request_template.md` og angiver risiko
+(LAV/MELLEM/HØJ), hvad der er testet, og hvad der IKKE er testet. Giv højst 1-2 konkrete ting at
+tjekke, aldrig "kig koden igennem". Sig tydeligt "det ved jeg ikke / har ikke kunnet teste".
+
