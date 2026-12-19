@@ -90,7 +90,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Hvor behandles data?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Appen og databasen kører på dansk server i Skanderborg hos Scannet A/S. AI-behandlingen sker hos AWS i Frankfurt, inden for EU." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Appen og databasen kører på dansk server i Albertslund hos GITC ApS. AI-behandlingen sker hos AWS, inden for EU." },
     },
     {
       "@type": "Question",
@@ -314,7 +314,7 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Hvor behandles data?",
-        a: "Appen og databasen kører på dansk server i Skanderborg hos Scannet A/S. AI-behandlingen sker hos AWS i Frankfurt, inden for EU.",
+        a: "Appen og databasen kører på dansk server i Albertslund hos GITC ApS. AI-behandlingen sker hos AWS, inden for EU.",
       },
       {
         q: "Er der databehandleraftale, og hvornår underskriver jeg den?",
@@ -467,7 +467,7 @@ export default function FAQPage() {
             <p className="font-sans text-[13px] font-normal text-evergreen tracking-[0.04em] text-center mt-8 mb-0">
               Ingen optagelse af sessionen{" "}
               <span className="text-evergreen/40">·</span>
-              {" "}Server i Skanderborg{" "}
+              {" "}Server i Albertslund{" "}
               <span className="text-evergreen/40">·</span>
               {" "}Altid et udkast
             </p>

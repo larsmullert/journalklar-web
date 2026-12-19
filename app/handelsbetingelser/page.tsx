@@ -176,8 +176,8 @@ export default function HandelsbetingelserPage() {
             </Body>
             <Body>
               Databehandling er reguleret i vores databehandleraftale, som du accepterer ved oprettelse af din konto.
-              Vores servere er placeret i Skanderborg, Danmark (Scannet A/S, team.blue). AI-behandlingen foregår på
-              AWS-servere i Frankfurt, EU (eu-central-1).
+              Vores servere er placeret i Albertslund, Danmark (GITC ApS). AI-behandlingen foregår hos AWS
+              inden for EU.
             </Body>
             <Body>
               Læs vores fulde privatlivspolitik på{" "}

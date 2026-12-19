@@ -13,8 +13,8 @@ const promises = [
   },
   {
     num: "3",
-    title: "Dansk server i Skanderborg",
-    text: "Appen og databasen kører på dansk server i Skanderborg. AI-behandlingen sker gennem AWS i Frankfurt, inden for EU.",
+    title: "Dansk server i Albertslund",
+    text: "Appen og databasen kører på dansk server i Albertslund. AI-behandlingen sker gennem AWS, inden for EU.",
   },
   {
     num: "4",
@@ -37,9 +37,9 @@ export default function Sikkerhed() {
         <div className="mt-10 mb-2 overflow-x-auto">
           <div className="flex items-center min-w-max">
             {[
-              "app.journalklar.dk (Skanderborg)",
+              "app.journalklar.dk (Albertslund)",
               "Dine noter",
-              "AI-behandling (Frankfurt)",
+              "AI-behandling (EU)",
               "Journaludkast",
               "Intet gemmes",
             ].map((step, i, arr) => (

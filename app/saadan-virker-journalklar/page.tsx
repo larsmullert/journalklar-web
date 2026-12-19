@@ -387,7 +387,7 @@ export default function SaadanVirkerDetPage() {
                 <span className="font-serif text-[15px] flex-shrink-0 w-5 mt-[2px]" style={{ color: "#E04500" }}>1</span>
                 <div>
                   <div className="font-sans text-[15px] font-normal text-evergreen mb-1">Du skriver</div>
-                  <p className="font-sans text-[14px] font-light text-body leading-[1.7] mb-0">Dine noter sendes krypteret til JournalKlars server i Skanderborg.</p>
+                  <p className="font-sans text-[14px] font-light text-body leading-[1.7] mb-0">Dine noter sendes krypteret til JournalKlars server i Albertslund.</p>
                 </div>
               </div>
 

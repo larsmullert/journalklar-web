@@ -5,14 +5,14 @@ import SectionLabel from "@/components/ui/SectionLabel";
 export const metadata = {
   title: "Datasikkerhed og GDPR for psykologpraksis",
   description:
-    "Forstå præcist hvad der sker med dine noter. Ingen optagelse, ingen AI-træning, dansk server i Skanderborg og databehandleraftale inkluderet.",
+    "Forstå præcist hvad der sker med dine noter. Ingen optagelse, ingen AI-træning, dansk server i Albertslund og databehandleraftale inkluderet.",
   alternates: {
     canonical: "https://www.journalklar.dk/sikkerhed",
   },
   openGraph: {
     title: "Datasikkerhed og GDPR for psykologpraksis · JournalKlar",
     description:
-      "Forstå præcist hvad der sker med dine noter. Ingen optagelse, ingen AI-træning, dansk server i Skanderborg og databehandleraftale inkluderet.",
+      "Forstå præcist hvad der sker med dine noter. Ingen optagelse, ingen AI-træning, dansk server i Albertslund og databehandleraftale inkluderet.",
     url: "https://www.journalklar.dk/sikkerhed",
   },
 };
@@ -54,7 +54,7 @@ function TechChip({ children }: { children: React.ReactNode }) {
 const trustItems = [
   "Ingen optagelse af sessionen",
   "Ingen AI-træning på dine input",
-  "Dansk server i Skanderborg",
+  "Dansk server i Albertslund",
   "Journalnoter gemmes ikke efter generering",
 ];
 
@@ -82,7 +82,7 @@ const steps: { num: string; title: string; text: string; chip: string }[] = [
     num: "4",
     title: "Noterne sendes til AI-behandling inden for EU",
     text: "En AI-model strukturerer dine noter til et journaludkast. Inputtet bruges kun til at generere, ikke til modeltræning.",
-    chip: "AWS Bedrock Sonnet · eu-central-1, Frankfurt",
+    chip: "AWS Bedrock Sonnet · EU",
   },
   {
     num: "5",
@@ -137,21 +137,21 @@ const systemCards: {
     name: "Bedrock Sonnet",
     sub: "AWS · AI-generering",
     role: "Omsætter dine noter til et struktureret journaludkast",
-    region: "eu-central-1, Frankfurt",
+    region: "EU",
     clientData: "midlertidigt",
   },
   {
     name: "Bedrock Haiku",
     sub: "AWS · Validering",
     role: "Markerer formuleringer der ikke kan spores til dine noter",
-    region: "eu-central-1, Frankfurt",
+    region: "EU",
     clientData: "midlertidigt",
   },
   {
     name: "PostgreSQL 16",
     sub: "Database",
     role: "Login, abonnement og teknisk brugsmetadata: ingen journalnoter",
-    region: "Scannet VPS, Danmark",
+    region: "GITC BasisVPS, Danmark",
     clientData: "ingen",
   },
   {
@@ -162,8 +162,8 @@ const systemCards: {
     clientData: "ingen",
   },
   {
-    name: "Scannet VPS",
-    sub: "Hosting · ISO 27001 · ISAE 3402",
+    name: "GITC BasisVPS",
+    sub: "Hosting · Albertslund",
     role: "Infrastruktur, drift og krypteret forbindelse",
     region: "Danmark",
     clientData: "ingen",
@@ -195,19 +195,19 @@ const leverandoerer: {
   dokumentation: { tekst: string; href?: string };
 }[] = [
   {
-    navn: "Scannet A/S (team.blue)",
+    navn: "GITC ApS",
     rolle: "App, database og infrastruktur",
     region: "Danmark",
     klientindhold: "Ingen",
     dokumentation: {
-      tekst: "ISO 27001-certificeret · ISAE 3402 Type 2-revisionserklæring",
-      href: "https://www.scannet.dk/compliance",
+      tekst: "Datacenter (Adeo Datacenter, Albertslund): ISAE 3402-revisionserklæring",
+      href: "https://adeodc.dk/assets/pdf/ISAE-3402-2024.pdf",
     },
   },
   {
     navn: "Amazon Web Services EMEA SARL",
     rolle: "AI-generering (Sonnet) og validering (Haiku)",
-    region: "EU · Frankfurt",
+    region: "EU",
     klientindhold: "Midlertidigt",
     dokumentation: {
       tekst: "Input bruges ikke til træning · behandling i EU",
@@ -511,7 +511,7 @@ export default function SikkerhedPage() {
             <SectionLabel>Leverandørgennemgang</SectionLabel>
             <h2>Underleverandører</h2>
             <p className="max-w-[600px] text-body">
-              To leverandører behandler klientindhold som en del af JournalKlar: Scannet (krypteret transit og drift) og AWS (selve AI-genereringen). Hverken Alunta eller Quickpay modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.
+              To leverandører behandler klientindhold som en del af JournalKlar: GITC (drift) og AWS (selve AI-genereringen). Hverken Alunta eller Quickpay modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.
             </p>
 
             <div className="mt-12 overflow-x-auto" style={{ WebkitOverflowScrolling: 'touch' }}>
@@ -569,7 +569,7 @@ export default function SikkerhedPage() {
             </div>
 
             <p className="font-sans text-[11px] text-muted mt-5 max-w-[680px]">
-              ISO 27001 er en certificering. ISAE 3402 er en uafhængig revisionserklæring, ikke en certificering. Begge kan rekvireres hos Scannet.
+              ISAE 3402 er en uafhængig revisionserklæring, ikke en certificering. Erklæringen omfatter datacenteret (Adeo Datacenter), ikke GITC som selskab.
             </p>
 
           </div>
