@@ -28,12 +28,12 @@ Kør ALDRIG: vercel deploy, vercel link, vercel pull
 - Brug ikke orange på andet end eyebrow-labels og "Kræver stillingtagen"-elementer
 
 ## Inden commit
-- Kør: npm run build (skal være fejlfri)
-- Kør: npm run lint (ingen nye fejl)
+- Byg lokalt med `npm run build`, hvis du kan (kræver adgang til Google Fonts). Ellers er CI-checket på pull requesten kontrollen, og det skal være grønt.
+- `npm run lint` har kendte fejl (33 pr. 2026-12-19). Ryd ikke op i dem uden at blive bedt om det, og tilføj ikke nye.
 - Tjek at ingen ny kode bruger Fraunces, DM Sans, Inter eller andre ikke-godkendte fonte
 
 ## Filhierarki ved konflikt
-DESIGN.md > CLAUDE.md > øvrige filer i /reference
+DESIGN.md > CLAUDE.md > øvrige filer
 
 ## Kommunikation med Lars (ikke-teknisk ejer)
 Lars er psykolog og grundlægger, ikke udvikler. Alt, han skal tage stilling til, forklares på
