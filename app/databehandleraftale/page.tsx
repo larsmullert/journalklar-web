@@ -6,7 +6,7 @@ import { CURRENT_DPA } from "@/lib/dpa-versions";
 
 export const metadata = {
   title: "Databehandleraftale for psykologer",
-  description: "GDPR-korrekt databehandleraftale til din psykologpraksis. Behandling sker inden for EU, server i Skanderborg, ISO 27001. Accepter online som ny abonnent.",
+  description: "GDPR-korrekt databehandleraftale til din psykologpraksis. Behandling sker inden for EU, server i Albertslund. Accepter online som ny abonnent.",
   alternates: {
     canonical: "https://www.journalklar.dk/databehandleraftale",
   },

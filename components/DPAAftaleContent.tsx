@@ -196,8 +196,8 @@ export default function DPAAftaleContent() {
         "Adgangskontrol med bcrypt-hashede adgangskoder og session-tokens",
         "PostgreSQL query-logging deaktiveret for genereringsrequests",
         "Response headers: no-cache, no-store, must-revalidate",
-        "AI-behandling sker inden for EU (AWS Bedrock, eu-central-1, Frankfurt)",
-        "Serverinfrastruktur: Scannet A/S, Skanderborg, Danmark, ISO 27001-certificeret og med en ISAE 3402 Type 2-revisionserklæring",
+        "AI-behandling sker inden for EU (AWS Bedrock med EU-inferensprofil; forespørgsler sendes fra eu-central-1, Frankfurt, og kan behandles i andre EU-regioner)",
+        "Serverinfrastruktur: GITC ApS, datacenter i Albertslund, Danmark (Adeo Datacenter, som har en ISAE 3402-revisionserklæring)",
       ]} />
 
       {/* 8 */}
@@ -208,8 +208,9 @@ export default function DPAAftaleContent() {
       <Table
         headers={["Underdatabehandler", "Rolle", "Region", "Klientindhold"]}
         rows={[
-          ["Scannet A/S (team.blue)", "Serverhosting og infrastruktur", "Danmark", "Transiterer krypteret"],
-          ["Amazon Web Services EMEA SARL", "AI-behandling via Bedrock eu-central-1", "Frankfurt, EU", "Midlertidigt under generering, træner ikke modeller"],
+          ["GITC ApS", "Serverhosting og backup", "Albertslund, Danmark", "Behandles kun midlertidigt i serverens hukommelse og gemmes ikke"],
+          ["UpCloud Oy (underleverandør hos GITC)", "Opbevaring af GITC's krypterede backupkopi", "Finland (selskab); lagring i Ballerup, Danmark", "Ingen klientindhold gemmes. Kopien indeholder kontooplysninger og teknisk metadata"],
+          ["Amazon Web Services EMEA SARL", "AI-behandling via Bedrock (EU-inferensprofil)", "EU", "Midlertidigt under generering, træner ikke modeller"],
         ]}
       />
       <Body>
@@ -223,7 +224,7 @@ export default function DPAAftaleContent() {
         ]}
       />
       <Body>
-        Databehandleren har indgået databehandleraftaler med Scannet A/S og Amazon Web Services EMEA SARL.
+        Databehandleren har indgået databehandleraftaler med GITC ApS og Amazon Web Services EMEA SARL. GITC ApS har indgået aftale med UpCloud Oy.
       </Body>
       <Body>
         Ved ændringer i underdatabehandlere varsles den dataansvarlige på lars@journalklar.dk med
@@ -280,8 +281,8 @@ export default function DPAAftaleContent() {
       {/* Versionering */}
       <DPASection>Versionering</DPASection>
       <div style={{ borderTop: "1px solid #E8E4DF" }}>
-        <DataRow label="Version" value="1.0" />
-        <DataRow label="Ikrafttrædelse" value="Maj 2026" />
+        <DataRow label="Version" value="1.1" />
+        <DataRow label="Ikrafttrædelse" value="December 2026" />
         <DataRow label="Opdateres" value="Ved væsentlige ændringer i behandling eller underdatabehandlere." />
       </div>
 
