@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Ingen secrets bruges.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      # Lint har pr. 2026-12-19 33 kendte fejl i eksisterende kode, så det vil gøre hvert
+      # check rødt fra dag ét. Kører derfor kun som information og blokerer ikke.
+      # Fjern continue-on-error, når fejlene er ryddet op.
+      - name: Lint (kun information)
+        run: npm run lint
+        continue-on-error: true
