@@ -114,7 +114,7 @@ export default function Hero() {
         <p className="font-sans text-[13px] font-normal text-evergreen tracking-[0.04em] text-center mt-8 mb-0">
           Ingen optagelse af sessionen{" "}
           <span className="text-evergreen/40">·</span>
-          {" "}Server i Skanderborg{" "}
+          {" "}Server i Albertslund{" "}
           <span className="text-evergreen/40">·</span>
           {" "}Altid et udkast
         </p>

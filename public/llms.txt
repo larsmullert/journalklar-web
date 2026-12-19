@@ -33,8 +33,8 @@ JournalKlar laver ikke den endelige journal.
 - Tre trin: psykologen skriver noter → JournalKlar strukturerer → psykologen godkender
 - Understøtter BEK 1361/2025 (dansk journalføringskrav for psykologer)
 - Ingen klientdata gemmes — noter behandles og slettes uden logning
-- Server i Skanderborg, Danmark (Scannet A/S / team.blue group)
-- AI-behandling via AWS Bedrock eu-central-1 — data forlader ikke EU
+- Server i Albertslund, Danmark (GITC ApS)
+- AI-behandling via AWS Bedrock inden for EU
 
 ## Målgruppe
 
@@ -90,8 +90,8 @@ og citerer primærkilder direkte.
 ## Teknisk arkitektur
 
 - Stack: Next.js, PostgreSQL (metadata), Caddy, Docker Compose
-- Hosting: Scannet A/S, Skanderborg datacenter (team.blue group)
-- AI-model: AWS Bedrock eu-central-1 (Anthropic Claude)
+- Hosting: GITC ApS, Albertslund, Danmark
+- AI-model: AWS Bedrock, EU (Anthropic Claude)
 - Betalingsinfrastruktur: Stripe/Quickpay via Alunta
 - Zero data retention: klientindhold gemmes ikke, logges ikke, bruges ikke til træning
 

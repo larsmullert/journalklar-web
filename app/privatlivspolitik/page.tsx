@@ -216,8 +216,9 @@ export default function PrivatlivspolitikPage() {
               <Table
                 headers={["Leverandør", "Rolle", "Klientindhold", "Region"]}
                 rows={[
-                  ["Scannet A/S (team.blue)", "Serverhosting, database, infrastruktur", "Ingen", "Danmark"],
-                  ["AWS EMEA SARL", "AI-behandling via Bedrock eu-central-1", "Midlertidigt under generering", "Frankfurt, EU"],
+                  ["GITC ApS", "Serverhosting, database, backup", "Ingen", "Albertslund, Danmark"],
+                  ["UpCloud Oy (GITC's underleverandør)", "Krypteret backupkopi", "Ingen", "Lagring i Ballerup, Danmark"],
+                  ["AWS EMEA SARL", "AI-behandling via Bedrock (EU)", "Midlertidigt under generering", "EU"],
                   ["Alunta ApS", "Abonnementsadministration", "Ingen", "Danmark"],
                   ["Quickpay A/S", "Betalingsformidling", "Ingen", "Danmark"],
                 ]}
@@ -225,7 +226,7 @@ export default function PrivatlivspolitikPage() {
               <Body>
                 "Midlertidigt" betyder at klientindhold behandles under selve genereringen
                 og ikke gemmes bagefter. AWS træner ikke modeller på input.
-                Vi har databehandleraftaler med Scannet, AWS og Alunta.
+                Vi har databehandleraftaler med GITC, AWS og Alunta.
               </Body>
 
               {/* ── Rettigheder ── */}

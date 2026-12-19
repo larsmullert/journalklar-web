@@ -163,7 +163,7 @@ AI-lag:        AWS Bedrock eu-central-1.
                Klientindhold gemmes ikke som journalindhold efter generering.
                Underleverandører beskrives på /sikkerhed.
 
-Hosting:       Scannet VPS, Skanderborg, ISO 27001
+Hosting:       GITC BasisVPS, Albertslund
 Pris:          199 kr./md. eller 1.999 kr./år (ekskl. moms)
 Prøveperiode:  30 dage gratis
 ```
