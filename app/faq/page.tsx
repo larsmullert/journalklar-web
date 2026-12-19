@@ -111,7 +111,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Kan jeg indtale mine noter i stedet for at skrive dem?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Det er en standard stemme-til-tekst-diktat der udelukkende kører i din browser. Du bestemmer selv hvad der dikteres." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Diktering bruger din browsers egen tale-til-tekst. Hvor lyden bliver behandlet, afgør browseren og dit udstyr: afhængigt af fx Safari eller Chrome og af din enhed kan det ske hos Apple eller Google. JournalKlar modtager ikke lyden, kun den tekst, der kommer ud af dikteringen. Du bestemmer selv, hvad der dikteres." },
     },
     {
       "@type": "Question",
@@ -342,7 +342,7 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Kan jeg indtale mine noter i stedet for at skrive dem?",
-        a: "Ja. Det er en standard stemme-til-tekst-diktat der udelukkende kører i din browser. Du bestemmer selv hvad der dikteres.",
+        a: "Ja. Diktering bruger din browsers egen tale-til-tekst. Hvor lyden bliver behandlet, afgør browseren og dit udstyr: afhængigt af fx Safari eller Chrome og af din enhed kan det ske hos Apple eller Google. JournalKlar modtager ikke lyden, kun den tekst, der kommer ud af dikteringen. Du bestemmer selv, hvad der dikteres.",
       },
       {
         q: "Kan jeg tilpasse udkastet til min egen journalstil?",
