@@ -6,6 +6,11 @@ skriv på almindeligt dansk, og forklar fagord første gang de bruges.
 ## Hvad er ændret (i ét par sætninger)
 
 
+## Trin for trin: hvad er der sket?
+<!-- Fil for fil, på almindeligt dansk. Hvad er rørt, hvad er ændret, og hvorfor.
+     Skriv også, hvad der IKKE er rørt, hvis det kunne forventes. Lars skal kunne følge med uden at læse kode. -->
+- `filnavn`: hvad er ændret, og hvorfor
+
 ## Hvad betyder det for dig og for brugerne?
 <!-- Mærker en psykolog noget? Ændres noget ved data, log, login eller betaling? -->
 
