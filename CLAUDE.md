@@ -102,14 +102,13 @@ Ved konflikt gælder:
 
 ```
 Nav
-Hero                ← headline + sub + trust marker + CTA + screenshot-preview
-Genkendelse         ← problemet psykologen kender
+Hero                ← "Du skriver noterne. JournalKlar sætter dem op." + eksempel + CTA
+HvorforIkke         ← hvorfor ikke bare transskribere (holdningen)
+SaadanVirkerDet     ← 3 trin
+Sikkerhed           ← fire korte linjer + links til teknisk side og DPA
 Tillid              ← hvem står bag
-SaadanVirkerDet     ← 3-trins grid
-Sikkerhed           ← dataflow-illustration + tekst
-IPraksis            ← app-illustration med eksempelindhold
-Afgrænsning         ← hvad produktet ikke er
-PrisOgCTA           ← pris + primær CTA
+PrisOgCTA           ← pris + én samlet CTA
+FAQ                 ← få spørgsmål, link til /faq
 Footer
 ```
 
@@ -140,8 +139,8 @@ Tilmelding: /tilmeld · /databehandleraftale/accepter · /bekraeftelse
 /components
   /sections
     Nav.tsx · Hero.tsx · Genkendelse.tsx · Tillid.tsx
-    SaadanVirkerDet.tsx · Sikkerhed.tsx · IPraksis.tsx
-    Afgrænsning.tsx · PrisOgCTA.tsx · Footer.tsx
+    HvorforIkke.tsx · SaadanVirkerDet.tsx · Sikkerhed.tsx
+    PrisOgCTA.tsx · FAQ.tsx · Footer.tsx
   /ui
     Button.tsx · SectionLabel.tsx · Divider.tsx
     AppFrame.tsx · DataFlow.tsx

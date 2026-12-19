@@ -11,11 +11,11 @@ export default function Hero() {
             </div>
 
             <h1 className="mb-5">
-              Journaludkast fra dine egne faglige noter, uden optagelse af sessionen
+              Du skriver noterne. JournalKlar sætter dem op.
             </h1>
 
             <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-8">
-              JournalKlar hjælper privatpraktiserende psykologer med at strukturere egne noter efter journalføringskravene, så du stadig vurderer, selekterer og godkender.
+              Skriv eller indtal dine egne noter efter sessionen, som den psykolog du er. JournalKlar sætter dem op efter journalføringsbekendtgørelsen, så du slipper for at renskrive. Ingen optagelse af sessionen.
             </p>
 
             <div className="flex flex-wrap items-center gap-8">

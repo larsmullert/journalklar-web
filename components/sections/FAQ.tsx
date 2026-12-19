@@ -13,42 +13,16 @@ const svar: { q: string; a: React.ReactNode }[] = [
     a: "Nej. JournalKlar optager hverken lyd, video eller samtalen. Udgangspunktet er altid dine egne noter efter sessionen, ikke en optagelse af det fortrolige rum.",
   },
   {
+    q: "Kan jeg indtale mine noter i stedet for at skrive dem?",
+    a: "Ja. Diktering bruger din browsers egen tale-til-tekst. Hvor lyden bliver behandlet, afgør browseren og dit udstyr: afhængigt af fx Safari eller Chrome og af din enhed kan det ske hos Apple eller Google. JournalKlar modtager ikke lyden, kun den tekst, der kommer ud af dikteringen. Du bestemmer selv, hvad der dikteres.",
+  },
+  {
     q: "Kan jeg bruge JournalKlar sammen med mit nuværende journalsystem?",
     a: "Ja. JournalKlar er ikke integreret med andre systemer. Du kopierer eller overfører udkastet manuelt til dit eget journalsystem. Det er en bevidst beslutning: du beholder kontrollen og overblikket.",
   },
   {
-    q: "Vejledningen til de nye journalføringskrav er forsinket. Hvad gælder i mellemtiden?",
-    a: (
-      <>
-        Fra 1. januar 2026 gælder den nye journalføringsbekendtgørelse. Den fagspecifikke vejledning fra Styrelsen for Patientsikkerhed er dog forsinket. Dansk Psykologforening anbefaler at journalføre som hidtil og altid journalføre ved tvivl. JournalKlar er bygget til at understøtte bekendtgørelsens krav som de foreligger nu. Læs mere om situationen hos Dansk Psykologforening:{" "}
-        <a
-          href="https://www.dp.dk/raadgivning/lovgivning/ny-autorisationsmodel/journalfoeringspligt/udarbejdelse/"
-          target="_blank"
-          rel="noopener"
-          className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
-        >
-          Udarbejdelse af journaler
-        </a>
-        {" "}og{" "}
-        <a
-          href="https://www.dp.dk/raadgivning/lovgivning/ny-autorisationsmodel/journalfoeringspligt/"
-          target="_blank"
-          rel="noopener"
-          className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
-        >
-          Journalføringspligt
-        </a>
-        .
-      </>
-    ),
-  },
-  {
     q: "Trænes AI-modellen på mine input?",
     a: "Nej. Den AI-model der genererer dine udkast, bruger ikke dit input til træning. Det er kontraktuelt fastsat med AWS, ikke bare en hensigtserklæring.",
-  },
-  {
-    q: "Hvordan adskiller JournalKlar sig fra at bruge ChatGPT?",
-    a: "Tre afgørende forskelle. For det første optager og transskriberer ChatGPT ikke, men det gør JournalKlar heller ikke, og det er pointen. For det andet bruger ChatGPT, Gemini, Claude mm. dine input til modeltræning, hvilket er grunden til, at det ikke er lovligt med klientoplysninger. I JournalKlar er det kontraktuelt fastsat at input ikke bruges til træning. For det tredje er ChatGPT et generelt værktøj uden databehandleraftale, uden journalspecifik struktur og uden markering af manglende oplysninger. JournalKlar er bygget specifikt til dansk psykologpraksis med de forpligtelser det kræver.",
   },
   {
     q: "Er der en gratis prøveperiode, og kræver den betalingskort?",

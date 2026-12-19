@@ -35,10 +35,8 @@ const softwareApplicationSchema = {
   },
 };
 import Hero from "@/components/sections/Hero";
-import ManifestStrip from "@/components/sections/ManifestStrip";
+import HvorforIkke from "@/components/sections/HvorforIkke";
 import SaadanVirkerDet from "@/components/sections/SaadanVirkerDet";
-import IPraksis from "@/components/sections/IPraksis";
-import Afgrænsning from "@/components/sections/Afgrænsning";
 import Sikkerhed from "@/components/sections/Sikkerhed";
 import Tillid from "@/components/sections/Tillid";
 import PrisOgCTA from "@/components/sections/PrisOgCTA";
@@ -48,14 +46,14 @@ import Footer from "@/components/sections/Footer";
 export const metadata: Metadata = {
   title: { absolute: "JournalKlar: AI-journalnotat til psykologer" },
   description:
-    "AI-journalnotat til psykologer: skriv egne noter efter sessionen, og få et struktureret udkast klar til gennemsyn. Ingen optagelse af sessionen. Fra 199 kr./md.",
+    "Du skriver eller indtaler dine egne noter efter sessionen, og JournalKlar sætter dem op som et journaludkast efter journalføringskravene. Ingen optagelse af sessionen. Fra 199 kr./md.",
   alternates: {
     canonical: "https://www.journalklar.dk",
   },
   openGraph: {
     title: "JournalKlar: AI-journalnotat til psykologer",
     description:
-      "AI-journalnotat til psykologer: skriv egne noter efter sessionen, og få et struktureret udkast klar til gennemsyn. Ingen optagelse af sessionen. Fra 199 kr./md.",
+      "Du skriver eller indtaler dine egne noter efter sessionen, og JournalKlar sætter dem op som et journaludkast efter journalføringskravene. Ingen optagelse af sessionen. Fra 199 kr./md.",
     url: "https://www.journalklar.dk",
   },
 };
@@ -72,13 +70,9 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Rule />
-        <ManifestStrip />
+        <HvorforIkke />
         <Rule />
         <SaadanVirkerDet />
-        <Rule />
-        <IPraksis />
-        <Rule />
-        <Afgrænsning />
         <Rule />
         <Sikkerhed />
         <Rule />
