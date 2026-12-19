@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import DPAAftaleContent from "@/components/DPAAftaleContent";
+import { CURRENT_DPA } from "@/lib/dpa-versions";
 
 export default function AccepterDPAPage() {
   const [accepted, setAccepted] = useState(false);
@@ -16,7 +17,7 @@ export default function AccepterDPAPage() {
 
     // TODO: POST /api/dpa/accept — gem i database med userId, version, timestamp, navn og CVR
     const payload = {
-      version: "1.0",
+      version: CURRENT_DPA.version,
       acceptedAt: new Date().toISOString(),
       name: name.trim(),
       cvr: cvr.trim() || undefined,
@@ -73,7 +74,7 @@ export default function AccepterDPAPage() {
               style={{ marginTop: "3px", width: "18px", height: "18px", flexShrink: 0, accentColor: "#1D3A2F" }}
             />
             <span style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "14px", fontWeight: 300, color: "#2C2C2C", lineHeight: 1.7 }}>
-              Jeg har læst og accepterer databehandleraftalen (version 1.0, maj 2026).
+              Jeg har læst og accepterer databehandleraftalen (version {CURRENT_DPA.version}, december 2026).
               Jeg bekræfter at jeg er dataansvarlig for mine klienters oplysninger og at jeg anvender
               JournalKlar som databehandler i henhold til ovenstående vilkår.
             </span>
