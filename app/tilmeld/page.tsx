@@ -56,9 +56,9 @@ function errorMessage(code: ApiErrorCode): React.ReactNode {
     case "MISSING_FIELDS":
       return "Udfyld venligst alle felter.";
     case "ERR_EMAIL":
-      return "Din konto er oprettet, men vi kunne ikke sende bekræftelsesmailen. Kontakt os på hej@journalklar.dk.";
+      return "Din konto er oprettet, men vi kunne ikke sende bekræftelsesmailen. Kontakt os på lars@journalklar.dk.";
     default:
-      return "Noget gik galt. Prøv igen, eller kontakt os på hej@journalklar.dk.";
+      return "Noget gik galt. Prøv igen, eller kontakt os på lars@journalklar.dk.";
   }
 }
 
