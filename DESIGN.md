@@ -449,8 +449,11 @@ Det er den eneste tilladte undtagelse fra "ingen andre fonte".
 
 ```
 Baggrund omkring mailen:  #F0F0F0
+Brandbjælke øverst:       Gul (--mark), samme bredde som mailens flade, padding 28px 48px (24px på mobil).
+                          Indeholder kun logoet.
 Mailens flade:            Hvid, max 580px bred, padding 40px 48px (24px på mobil)
-Logo:                     "JournalKlar" i grotesk-systemskrift, vægt 800, 20px, sort. Ingen billedfil.
+Logo:                     "JournalKlar" i grotesk-systemskrift, vægt 800, 20px, sort, i den gule bjælke.
+                          Ingen billedfil.
 Overskrift:               Grotesk-systemskrift, vægt 800, 26px, line-height 1.2, sort
 Brødtekst:                Serif-systemskrift (Georgia), 17px, line-height 1.6, #111
 Mærkater/fodnoter:        Mono-systemskrift, 13px, #595959, små bogstaver
@@ -459,7 +462,8 @@ Streg:                    1px #111
 Fod:                      Mono 13px, #595959: afsender, CVR og lars@journalklar.dk
 ```
 
-Ingen gul i mails. Mails handler om konto og abonnement, ikke om udkast, så der er intet, der "mangler".
+Gul bruges i mails kun som brandflade i bjælken øverst, ligesom den gule hero øverst på sitet. Gul bruges ikke
+til knapper, tekst, links eller markeringer i mails. (Besluttet af Lars 20. december 2026.)
 
 Den nuværende orange "eyebrow" (lille label i versaler over overskriften) udgår. Den er på listen over
 AI-standardvalg.
