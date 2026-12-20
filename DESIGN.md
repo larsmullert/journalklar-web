@@ -15,9 +15,8 @@ Præcedens: Ved konflikt med CLAUDE.md eller andre filer gælder DESIGN.md.
 
 Status: Dette er designsystem v2. Det afløser det tidligere system (parchment, evergreen, orange,
 Source Serif 4 + Source Sans 3). Systemet er tegnet som skitse i Claude Design ("D: Samlet forside")
-og godkendt af Lars i princippet. Sitet er endnu ikke bygget om: indtil en side er bygget om, ser den
-stadig ud som før. Sider bygges om én ad gangen, og hver ny side godkendes af Lars på en forhåndsvisning,
-før den går live.
+og godkendt af Lars. Pr. december 2026 er hele sitet bygget om til v2, og de gamle fonte, farver og
+komponenter er fjernet fra koden. Nye ændringer godkendes af Lars på en forhåndsvisning, før de går live.
 
 ---
 

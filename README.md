@@ -5,7 +5,7 @@ Et specialiseret journalværktøj til privatpraktiserende psykologer i Danmark.
 
 ## Tech stack
 - Next.js 16 (App Router) · TypeScript · Tailwind CSS
-- Google Fonts: Source Serif 4 + Source Sans 3
+- Fonte: Schibsted Grotesk + PT Serif + IBM Plex Mono (selvhostede i app/fonts)
 - Hosting: Vercel (auto-deploy via GitHub)
 
 ## Local dev
@@ -16,7 +16,6 @@ npm run dev
 ## Nøgledokumentation
 - CLAUDE.md — tech stack, designsystem, tone og regler for dette projekt
 - DESIGN.md — autoritativ designreference (farver, typografi, komponenter)
-- DESIGN_LOG.md — historisk log over designbeslutninger og ændringer
 - AGENTS.md — workflow-regler for autonome agenter
 
 ## Sidestruktur

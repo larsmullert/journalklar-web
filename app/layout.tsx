@@ -8,28 +8,7 @@ import SchemaOrg from "@/components/SchemaOrg";
 // Skrifttyperne ligger i app/fonts og hentes ikke fra Google under bygning.
 // Filerne er "latin"-delsættet (dækker æ, ø og å) og har den frie licens SIL OFL 1.1.
 // Kilde: npm-pakkerne @fontsource/*. Se app/fonts/README.md.
-const sourceSerif4 = localFont({
-  src: [
-    { path: "./fonts/source-serif-4-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/source-serif-4-latin-300-italic.woff2", weight: "300", style: "italic" },
-    { path: "./fonts/source-serif-4-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/source-serif-4-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-source-serif",
-  display: "swap",
-});
-
-const sourceSans3 = localFont({
-  src: [
-    { path: "./fonts/source-sans-3-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/source-sans-3-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/source-sans-3-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-source-sans",
-  display: "swap",
-});
-
-// Designsystem v2. De to Source-fonte ovenfor bruges kun af sider, der endnu ikke er bygget om.
+// Designsystem v2 (se DESIGN.md): Schibsted Grotesk, PT Serif og IBM Plex Mono.
 const schibstedGrotesk = localFont({
   src: [
     { path: "./fonts/schibsted-grotesk-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -96,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="da"
-      className={`${sourceSerif4.variable} ${sourceSans3.variable} ${schibstedGrotesk.variable} ${ptSerif.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${schibstedGrotesk.variable} ${ptSerif.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head>
         <SchemaOrg />
