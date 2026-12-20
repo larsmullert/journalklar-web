@@ -79,8 +79,8 @@ function JournalUdkast() {
         <p className="m-0 text-text-muted">[STAMDATA: Udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]</p>
         <p className="m-0">[DATO]. Første samtale.</p>
         <p className="m-0">
-          Klienten er en 34-årig mand henvist af egen læge med henblik på
-          behandling af depression. Han er aktuelt sygemeldt fra sit job som
+          Klienten er en 34-årig mand henvist af egen læge på grund af
+          depression. Han er aktuelt sygemeldt fra sit job som
           projektleder, sygemeldingen har varet tre måneder.
         </p>
         <p className="m-0">
@@ -229,7 +229,7 @@ export default function SaadanVirkerDetPage() {
               <Marker dark>JournalKlar skriver ikke journalen for dig.</Marker>
             </h2>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <p className={BODY}>Outputtet hedder altid &lsquo;udkast&rsquo;. JournalKlar strukturerer det du selv har skrevet, det erstatter ikke din faglige vurdering, dit kliniske blik eller dit ansvar for den endelige journal.</p>
+              <p className={BODY}>Outputtet hedder altid &quot;udkast&quot;. JournalKlar strukturerer det du selv har skrevet, det erstatter ikke din faglige vurdering, dit kliniske blik eller dit ansvar for den endelige journal.</p>
               <p className={BODY}>Det er et bevidst valg.</p>
             </div>
           </div>
