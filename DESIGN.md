@@ -321,13 +321,9 @@ som sitet, men i mindre skala og uden brandflader.
 
 ### Gul i appen
 
-I appen betyder gul "mangler". Gul bruges ikke til knapper, flader, logo eller markering af valgt
+I appen betyder gul **kun** "mangler". Gul bruges ikke til knapper, flader, logo eller markering af valgt
 tilstand. Det løser i appen det åbne punkt under "Brug af gul": markeringen beholder sin betydning der, hvor
 psykologen arbejder.
-
-Én undtagelse (besluttet af Lars 20. december 2026): ansvarslinjen nederst på arbejdsfladen, "JournalKlar er et
-AI-assisteret journalværktøj. Du er som psykolog selv ansvarlig for journalens indhold.", står med gul markering.
-Ingen andre steder i appen.
 
 Den nuværende orange markering (`orange-600`, `#E04500`) udgår helt.
 
