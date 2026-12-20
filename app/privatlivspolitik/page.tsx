@@ -149,7 +149,7 @@ export default function PrivatlivspolitikPage() {
                 <DataRow label="Hvad" value="E-mailadresse, praksisnavn og, når betaling er sat op, betalingsoplysninger. Når du accepterer databehandleraftalen, gemmes tidspunkt, version, IP-adresse og browsertype som dokumentation for accepten." />
                 <DataRow label="Formål" value="Oprette og administrere abonnement, sende kvitteringer." />
                 <DataRow label="Retsgrundlag" value="Opfyldelse af aftale (GDPR art. 6, stk. 1, litra b)." />
-                <DataRow label="Opbevaring" value="Abonnementets varighed + 5 år (bogføringsloven)." />
+                <DataRow label="Opbevaring" value="Så længe du har en konto. Slettes 30 dage efter opsigelse. Fakturaer opbevares i 5 år efter bogføringsloven." />
                 <DataRow label="Bemærkning" value="Kortoplysninger håndteres udelukkende af Quickpay og gemmes aldrig hos os." />
               </DataTable>
 
