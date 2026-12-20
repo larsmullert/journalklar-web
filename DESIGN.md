@@ -350,8 +350,8 @@ Tomme grupper vises ikke.
 Visningen ændrer ikke udkastets tekst. Redigering ("Rediger") viser teksten med klammerne, som den er.
 
 **"Kopiér alt" kopierer en ren tekst** med så lidt efterarbejde som muligt (besluttet af Lars 20. december 2026):
-`[IKKE I DINE NOTER]` fjernes, `[AI-tilføjet: ...]` bliver til selve formuleringen, "Bemærkning:"-linjer og
-markdown fjernes. `[MANGLER: ...]` og `[DATO]` bliver stående, fordi de skal udfyldes og ikke må forsvinde
+`[IKKE I DINE NOTER]` og `[STAMDATA]`-påmindelsen fjernes, `[AI-tilføjet: ...]` bliver til selve formuleringen,
+"Bemærkning:"-linjer og markdown fjernes. `[MANGLER: ...]` og `[DATO]` bliver stående, fordi de skal udfyldes og ikke må forsvinde
 ubemærket. Efter kopiering står der, hvor mange "mangler" der stadig er i teksten.
 `[DATO]` er en pladsholder og ingen markering.
 
