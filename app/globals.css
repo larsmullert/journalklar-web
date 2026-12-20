@@ -1,17 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* Farvetokens */
-  --color-parchment:    #F7F4EF;
-  --color-evergreen:    #1D3A2F;
-  --color-graphite:     #2C2C2C;
-  --color-orange:       #E04500;
-  --color-sand:         #E8E4DF;
-  --color-muted:        #6B6860;
-  --color-muted-light:  #A09890;
-  --color-body:         #505050;
-  --color-white:        #FFFFFF;
-
   /* Designsystem v2 (se DESIGN.md) */
   --color-ink:      #111111;
   --color-mark:     #FFC24B;
@@ -23,8 +12,6 @@
   --color-rule-dark:  #8A8A8A;
 
   /* Fonte */
-  --font-serif: var(--font-source-serif), Georgia, serif;
-  --font-sans:  var(--font-source-sans), system-ui, sans-serif;
   --font-grotesk:  var(--nf-grotesk), system-ui, sans-serif;
   --font-ptserif:  var(--nf-ptserif), Georgia, serif;
   --font-plexmono: var(--nf-plexmono), ui-monospace, monospace;

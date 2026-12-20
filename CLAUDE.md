@@ -14,7 +14,7 @@ appen på app.journalklar.dk. Statistik via GTM/GA4.
 Next.js 16 (App Router)
 TypeScript
 Tailwind CSS (konfigureret med custom tokens)
-Google Fonts: Schibsted Grotesk + PT Serif + IBM Plex Mono (via next/font/google)
+Fonte: Schibsted Grotesk + PT Serif + IBM Plex Mono (selvhostede i app/fonts via next/font/local)
 Vercel (hosting)
 ```
 
@@ -28,9 +28,8 @@ Se DESIGN.md for den autoritative og fulde designreference (designsystem v2, dec
 typografi, farver, spacing, komponenter og forbudte valg. Ved enhver konflikt mellem CLAUDE.md og
 DESIGN.md gælder DESIGN.md.
 
-Status: Sitet bygges om til v2 én side ad gangen. En side, der endnu ikke er bygget om, bruger stadig det
-gamle system (parchment, evergreen, Source Serif 4 + Source Sans 3), indtil den er godkendt og bygget.
-Nye og ombyggede sider følger kun v2.
+Status: Hele sitet er bygget om til v2 (december 2026). Det gamle system (parchment, evergreen, Source Serif 4 +
+Source Sans 3) er fjernet fra koden og må ikke genindføres.
 
 Kort fortalt:
 - Farver: sort (#111111), hvid, grå, og én markeringsfarve (gul, --mark). Aldrig creme, orange, grøn.
@@ -74,54 +73,16 @@ Ved konflikt gælder:
 
 ## Sidestruktur
 
-```
-Nav
-Hero                ← headline + sub + trust marker + CTA + screenshot-preview
-Genkendelse         ← problemet psykologen kender
-Tillid              ← hvem står bag
-SaadanVirkerDet     ← 3-trins grid
-Sikkerhed           ← dataflow-illustration + tekst
-IPraksis            ← app-illustration med eksempelindhold
-Afgrænsning         ← hvad produktet ikke er
-PrisOgCTA           ← pris + primær CTA
-Footer
-```
-
-Alle sider er bygget. Sitestruktur (pr. 2026-12-19, se `app/` for den aktuelle):
+Sider (se `app/` for den aktuelle liste):
 / (forside) · /tilgang · /sikkerhed · /saadan-virker-journalklar
 · /om · /faq · /blog (og /blog/[slug]) · /ai-journalforingsvaerktoj-sammenligning
 · /privatlivspolitik · /databehandleraftale · /handelsbetingelser · /cookiepolitik
 Tilmelding: /tilmeld · /databehandleraftale/accepter · /bekraeftelse
 
-/manifest eksisterer ikke i navigationen og er ikke live.
-/gdpr eksisterer ikke — juridiske sider hedder /privatlivspolitik,
-/databehandleraftale og /cookiepolitik.
-
-### Filstruktur
-
-```
-/app
-  layout.tsx
-  page.tsx
-  /om/page.tsx
-  /tilgang/page.tsx
-  /sikkerhed/page.tsx
-  /saadan-virker-journalklar/page.tsx
-  /faq/page.tsx
-  /privatlivspolitik/page.tsx
-  /databehandleraftale/page.tsx
-  /cookiepolitik/page.tsx
-/components
-  /sections
-    Nav.tsx · Hero.tsx · Genkendelse.tsx · Tillid.tsx
-    SaadanVirkerDet.tsx · Sikkerhed.tsx · IPraksis.tsx
-    Afgrænsning.tsx · PrisOgCTA.tsx · Footer.tsx
-  /ui
-    Button.tsx · SectionLabel.tsx · Divider.tsx
-    AppFrame.tsx · DataFlow.tsx
-/lib
-  constants.ts
-```
+Forsiden består af: HomeHero (components/home/HomeHero.tsx) og sektionerne i components/home/HomeSections.tsx
+(HomeStatement, HomeSteps, HomeApp, HomeQuestions, HomePrinciples, HomePris).
+Undersiderne bruger de fælles byggeklodser i components/pages/blocks.tsx.
+Fælles: components/sections/Nav.tsx, MobileMenu.tsx, Footer.tsx, components/CookieBanner.tsx.
 
 ---
 
