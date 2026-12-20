@@ -209,8 +209,8 @@ export default function TilmeldPage() {
                   style={inputStyle}
                 />
                 <p style={{
-                  fontFamily: "var(--nf-ptserif), Georgia, serif",
-                  fontSize: "12px",
+                  fontFamily: "var(--nf-plexmono), ui-monospace, monospace",
+                  fontSize: "13px",
                   fontWeight: 400,
                   color: "#595959",
                   marginTop: "5px",
@@ -276,7 +276,7 @@ export default function TilmeldPage() {
                   >
                     databehandleraftalen
                   </a>
-                  {": den beskriver hvordan vi håndterer dine oplysninger som databehandler"}
+                  {": den beskriver, hvordan JournalKlar behandler klientoplysninger på dine vegne"}
                 </span>
               </label>
 
@@ -371,17 +371,13 @@ export default function TilmeldPage() {
                   "Opretter konto…"
                 ) : (
                   <>
-                    Start din gratis prøveperiode
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" strokeWidth="1.3" />
-                      <polyline points="7.5,2.5 11,6 7.5,9.5" stroke="currentColor" strokeWidth="1.3" fill="none" />
-                    </svg>
+                    Prøv gratis i 30 dage
                   </>
                 )}
               </button>
 
               <p style={{
-                fontFamily: "var(--nf-ptserif), Georgia, serif",
+                fontFamily: "var(--nf-plexmono), ui-monospace, monospace",
                 fontSize: "13px",
                 fontWeight: 400,
                 color: "#595959",

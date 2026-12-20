@@ -10,7 +10,6 @@ import {
   H2_SMALL,
   LEAD,
   BODY,
-  Marker,
 } from "@/components/pages/blocks";
 
 export const metadata = {
@@ -42,7 +41,6 @@ function Dash({ children, dark = false }: { children: React.ReactNode; dark?: bo
   );
 }
 
-const H3_SM = "m-0 font-grotesk font-extrabold text-[22px] leading-[1.2] tracking-[-0.02em]";
 
 // ─── Data ───────────────────────────────────────────────────────────────
 
@@ -94,60 +92,11 @@ const steps: { num: string; title: string; text: string; chip: string }[] = [
   {
     num: "7",
     title: "Kun teknisk brugsmetadata gemmes",
-    text: "JournalKlar gemmer tidspunkt, svartid og tokenforbrug. Ikke klientnoter. Ikke journaludkast.",
+    text: "JournalKlar gemmer tidspunkt, svartid og tekstmængde, men ingen noter og ingen udkast.",
     chip: "bruger-id · svartid · tekstmængde · antal markeringer",
   },
 ];
 
-const systemCards: {
-  name: string;
-  sub?: string;
-  role: string;
-  region: string;
-  clientData: "midlertidigt" | "ingen";
-}[] = [
-  {
-    name: "JournalKlar-app",
-    role: "Generering, adgang og visning af journaludkast",
-    region: "Danmark",
-    clientData: "midlertidigt",
-  },
-  {
-    name: "Bedrock Sonnet",
-    sub: "AWS · AI-generering",
-    role: "Omsætter dine noter til et struktureret journaludkast",
-    region: "EU",
-    clientData: "midlertidigt",
-  },
-  {
-    name: "Bedrock Haiku",
-    sub: "AWS · Validering",
-    role: "Markerer formuleringer der ikke kan spores til dine noter",
-    region: "EU",
-    clientData: "midlertidigt",
-  },
-  {
-    name: "PostgreSQL 16",
-    sub: "Database",
-    role: "Login, abonnement og teknisk brugsmetadata: ingen journalnoter",
-    region: "GITC BasisVPS, Danmark",
-    clientData: "ingen",
-  },
-  {
-    name: "Alunta / Quickpay",
-    sub: "Betaling",
-    role: "Abonnementshåndtering og betalingstransaktioner",
-    region: "EU · PCI DSS",
-    clientData: "ingen",
-  },
-  {
-    name: "GITC BasisVPS",
-    sub: "Hosting · Albertslund",
-    role: "Infrastruktur, drift og krypteret forbindelse. Klientindhold kun i serverens hukommelse under generering",
-    region: "Danmark",
-    clientData: "midlertidigt",
-  },
-];
 
 const gemmerIkke = [
   "Rå journalnoter efter generering",
@@ -159,7 +108,7 @@ const gemmerIkke = [
 ];
 
 const gemmes = [
-  "Brugerprofil (navn, email)",
+  "Brugerprofil (e-mail, praksisnavn)",
   "Login- og sessionsdata",
   "Abonnementsstatus",
   "Brugsmetadata (tidspunkt, svartid, tokenforbrug, flag-antal)",
@@ -215,7 +164,6 @@ const leverandoerer: {
 
 // ─── Page ────────────────────────────────────────────────────────────────
 
-const garantiTones = ["bg-mark text-ink", "bg-ink text-white border-2 border-white", "bg-grey-200 text-ink", "bg-white text-ink border-2 border-ink"];
 
 export default function SikkerhedPage() {
   return (
@@ -228,7 +176,7 @@ export default function SikkerhedPage() {
             <div className="flex flex-col gap-8 max-w-[1000px]">
               <div className={`${MONO} text-[14px] text-text-soft`}>Data og fortrolighed</div>
               <h1 className={`${H1} text-white`}>
-                Sikkerhed, fortrolighed og data <Marker dark>på jordnær dansk</Marker>
+                Sikkerhed, fortrolighed og data på jordnær dansk
               </h1>
               <p className={`${LEAD} max-w-[760px]`}>
                 JournalKlar er bygget til psykologer, der arbejder med fortrolige klientoplysninger. Du skal kunne forstå, hvad der sker med dine data, ikke bare have tillid til, at vi håndterer det.
@@ -236,11 +184,11 @@ export default function SikkerhedPage() {
             </div>
             <div className="flex flex-col gap-5">
               <div className={`${MONO} text-[14px] text-text-soft`}>Fire løfter</div>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="flex flex-col max-w-[820px]">
                 {trustItems.map((item, i) => (
                   <div
                     key={item}
-                    className={`${garantiTones[i]} rounded-2xl p-6 min-h-[160px] flex items-end font-grotesk font-extrabold text-[24px] leading-[1.1] tracking-[-0.03em]`}
+                    className={`py-5 border-t border-rule-dark ${i === trustItems.length - 1 ? "border-b" : ""} font-grotesk font-medium text-[22px] md:text-[26px] leading-[1.25]`}
                   >
                     {item}
                   </div>
@@ -261,7 +209,7 @@ export default function SikkerhedPage() {
         <section className="bg-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="flex flex-col gap-5 max-w-[820px]">
-              <h2 className={`${H2} text-ink`}>JournalKlar optager <Marker>ikke samtalen.</Marker></h2>
+              <h2 className={`${H2} text-ink`}>JournalKlar optager ikke samtalen.</h2>
               <p className={LEAD}>
                 De fleste værktøjer på markedet optager samtalen og laver udkastet ud fra en transskription (se{" "}
                 <a href="/ai-journalforingsvaerktoj-sammenligning" className="text-ink underline underline-offset-4">oversigten</a>).
@@ -352,38 +300,8 @@ export default function SikkerhedPage() {
           </div>
         </section>
 
-        {/* 7. Systemoverblik */}
+        {/* 7. Underleverandører */}
         <section className="bg-white">
-          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-            <div className="flex flex-col gap-5 max-w-[820px]">
-              <h2 className={`${H2_SMALL}`}>Hvem rører data?</h2>
-              <p className={LEAD}>De systemer der behandler data, hvad de bruges til, og om klientindhold indgår.</p>
-            </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {systemCards.map((card) => (
-                <div key={card.name} className="border-2 border-ink rounded-2xl p-6 md:p-7 flex flex-col gap-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className={`${H3_SM} text-ink`}>{card.name}</div>
-                      {card.sub && <div className={`${MONO} text-[13px] text-text-muted mt-1`}>{card.sub}</div>}
-                    </div>
-                    <Badge tone={card.clientData === "ingen" ? "neutral" : "mark"}>
-                      {card.clientData === "ingen" ? "Ingen" : "Midlertidigt"}
-                    </Badge>
-                  </div>
-                  <p className="m-0 font-ptserif text-[17px] leading-[1.5]">{card.role}</p>
-                  <div className={`${MONO} text-[13px] text-text-muted`}>{card.region}</div>
-                </div>
-              ))}
-            </div>
-            <p className={`${MONO} m-0 text-[13px] text-text-muted`}>
-              &quot;Midlertidigt&quot; indikerer at klientindhold behandles under selve genereringen og ikke gemmes bagefter.
-            </p>
-          </div>
-        </section>
-
-        {/* 8. Underleverandører */}
-        <section className="bg-grey-200">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="flex flex-col gap-5 max-w-[820px]">
               <div className={`${MONO} text-[14px] text-text-muted`}>Leverandørgennemgang</div>
@@ -417,18 +335,18 @@ export default function SikkerhedPage() {
               </div>
             </div>
             <p className={`${MONO} m-0 text-[13px] text-text-muted max-w-[760px]`}>
-              ISAE 3402 er en uafhængig revisionserklæring, ikke en certificering. Erklæringen omfatter datacenteret (Adeo Datacenter), ikke GITC som selskab.
+              &quot;Midlertidigt&quot; betyder, at klientindhold behandles under selve genereringen og ikke gemmes bagefter. ISAE 3402 er en uafhængig revisionserklæring, ikke en certificering. Erklæringen omfatter datacenteret (Adeo Datacenter), ikke GITC som selskab.
             </p>
           </div>
         </section>
 
-        {/* 9. Dokumentation */}
+        {/* 8. Dokumentation */}
         <section id="databehandleraftale" className="bg-mark text-ink">
           <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
             <div className={`${MONO} text-[14px]`}>Dokumentation</div>
-            <h2 className={`${H2} text-ink max-w-[1000px]`}>Databehandleraftalen underskrives inden brug.</h2>
+            <h2 className={`${H2} text-ink max-w-[1000px]`}>Databehandleraftalen accepteres, før du går i gang.</h2>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <p className={BODY}>Inden du går i gang med JournalKlar, underskrives en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.</p>
+              <p className={BODY}>Når du opretter din konto, accepterer du en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.</p>
               <p className={BODY}>Aftalen dækker: behandlingsformål, datatyper, behandlingsgrundlag (GDPR art. 28), underleverandørernes rolle, opbevaringsperiode og slettepolitik. Du kan vise den til din fagforening eller den du samarbejder med om GDPR.</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">

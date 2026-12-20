@@ -9,9 +9,7 @@ import {
   H2_SMALL,
   LEAD,
   BODY,
-  Marker,
   Columns,
-  NumberCard,
   Row,
 } from "@/components/pages/blocks";
 
@@ -71,14 +69,14 @@ export default function TilgangPage() {
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-9`}>
             <div className={`${MONO} text-[14px] text-text-muted`}>JournalKlars tilgang</div>
             <h1 className={`${H1} max-w-[1040px]`}>
-              AI må gerne hjælpe med journalføring, men <Marker>ikke alt bør automatiseres.</Marker>
+              AI må gerne hjælpe med journalføring, men ikke alt bør automatiseres.
             </h1>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:gap-16 max-w-[1040px]">
               <p className={LEAD}>
                 JournalKlar er bygget ud fra et enkelt fagligt standpunkt: AI kan godt hjælpe psykologer med struktur,
                 overblik og formulering, men den første faglige selektion skal blive hos psykologen.
               </p>
-              <p className={`${BODY} border-l-4 border-ink pl-5`}>
+              <p className={BODY}>
                 Derfor optager JournalKlar ikke sessionen. Værktøjet transskriberer ikke samtalen. Det starter med dine
                 egne noter efter sessionen.
               </p>
@@ -117,7 +115,7 @@ export default function TilgangPage() {
               </div>
             </Columns>
             <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(28px,3.6vw,48px)] leading-[1.1] tracking-[-0.035em]">
-              Den vurdering bør ikke starte i en transskription. <Marker dark>Den bør starte hos psykologen.</Marker>
+              Den vurdering bør ikke starte i en transskription. Den bør starte hos psykologen.
             </p>
           </div>
         </section>
@@ -139,17 +137,9 @@ export default function TilgangPage() {
                 men ikke nødvendigvis relevant i journalen. Noget skal formuleres varsomt. Noget skal udelades.
               </p>
             </Columns>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <NumberCard n="#1" tone="mark">
-                Det er dig, der destillerer.
-              </NumberCard>
-              <NumberCard n="#2" tone="ink">
-                Det er dig, der vælger.
-              </NumberCard>
-              <NumberCard n="#3" tone="outline">
-                Det er dig, der foretager den første faglige bearbejdning.
-              </NumberCard>
-            </div>
+            <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(26px,3.2vw,44px)] leading-[1.12] tracking-[-0.035em]">
+              Det er dig, der destillerer, vælger og foretager den første faglige bearbejdning.
+            </p>
             <Columns>
               <p className={BODY}>
                 JournalKlar hjælper først bagefter. Når du har skrevet eller indtalt dine egne noter, kan systemet
@@ -242,7 +232,7 @@ export default function TilgangPage() {
         <section className="bg-ink text-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <h2 className={`${H2} text-white max-w-[980px]`}>
-              Vi vil gerne bruge AI. <Marker dark>Bare ikke ukritisk.</Marker>
+              Vi vil gerne bruge AI. Bare ikke ukritisk.
             </h2>
             <Columns>
               <div className="flex flex-col gap-5">

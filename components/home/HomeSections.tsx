@@ -38,11 +38,6 @@ export function HomeStatement() {
               klinisk relevant.
             </p>
           </div>
-          <div className={`flex-[0_1_260px] flex flex-col gap-7 ${MONO} text-[14px] leading-[1.5] text-text-soft`}>
-            <div className="border-t border-rule-dark pt-[10px]">ingen optagelse af sessionen</div>
-            <div className="border-t border-rule-dark pt-[10px]">dine egne ord er udgangspunktet</div>
-            <div className="border-t border-rule-dark pt-[10px]">du godkender altid selv</div>
-          </div>
         </div>
       </div>
     </section>
@@ -52,7 +47,7 @@ export function HomeStatement() {
 /* 3. Tre skridt */
 const steps = [
   { title: "Du skriver eller dikterer dine noter.", note: "stikord eller hvordan du plejer" },
-  { title: "JournalKlar sætter dem op som journaludkast.", note: "sekretærarbejdet" },
+  { title: "JournalKlar sætter dem op som journaludkast.", note: "sat op efter bekendtgørelsen" },
   { title: "Du gennemgår, retter og godkender.", note: "det er altid et udkast" },
 ];
 
@@ -67,8 +62,8 @@ export function HomeSteps() {
               key={s.title}
               className={`flex flex-wrap items-baseline gap-x-10 gap-y-2 py-[26px] border-t border-ink ${i === steps.length - 1 ? "border-b" : ""}`}
             >
-              <div className="flex-[1_1_420px] font-grotesk text-[24px] md:text-[30px] leading-[1.25] font-medium">{s.title}</div>
-              <div className={`flex-[0_1_300px] ${MONO} text-[14px] text-text-muted`}>{s.note}</div>
+              <div className="flex-[1_1_560px] font-grotesk text-[24px] md:text-[30px] leading-[1.25] font-medium">{s.title}</div>
+              <div className={`flex-[0_1_260px] ${MONO} text-[14px] text-text-muted`}>{s.note}</div>
             </div>
           ))}
         </div>
@@ -96,7 +91,7 @@ const appNotesLength = appNotes.join("\n").length;
 export function HomeApp() {
   return (
     <section className="bg-grey-100 text-ink">
-      <div className={`${WRAP} py-16 md:py-[88px] flex flex-col gap-8`}>
+      <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-8`}>
         <h2 className={`${H2} text-ink`}>Samme stil i appen.</h2>
         <div className="bg-white border border-ink" aria-hidden="true">
           <div className="min-h-[56px] border-b border-ink flex items-center justify-between px-5 md:px-7">
@@ -107,7 +102,7 @@ export function HomeApp() {
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="p-5 md:p-7 md:border-r border-ink flex flex-col gap-5">
+            <div className="p-5 md:p-7 md:border-r border-ink flex flex-col gap-5 md:justify-between">
               <div className="flex flex-col gap-[10px]">
                 <div className="font-grotesk text-[15px] font-medium">Sessiontype</div>
                 <div className="flex flex-wrap gap-2">
@@ -184,9 +179,14 @@ export function HomeQuestions() {
             </div>
           ))}
         </div>
-        <Link href="/sikkerhed" className={`self-start ${MONO} text-[15px] underline underline-offset-4`}>
-          Den tekniske side, til dig der vil se det hele
-        </Link>
+        <div className="flex flex-wrap gap-x-10 gap-y-3">
+          <Link href="/faq" className={`${MONO} text-[15px] underline underline-offset-4`}>
+            Flere spørgsmål og svar
+          </Link>
+          <Link href="/sikkerhed" className={`${MONO} text-[15px] underline underline-offset-4`}>
+            Den tekniske side, til dig der vil se det hele
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -203,7 +203,7 @@ const principles = [
 export function HomePrinciples() {
   return (
     <section className="bg-white text-ink">
-      <div className={`${WRAP} pt-16 md:pt-24 pb-16 md:pb-24 flex flex-col gap-10`}>
+      <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10 border-t border-ink`}>
         <div className="flex flex-col gap-5">
           <h2 className={H2_BIG}>Fire principper.</h2>
           <p className="m-0 max-w-[620px] font-ptserif text-[20px] md:text-[22px] leading-[1.55]">
@@ -254,6 +254,9 @@ export function HomePris() {
               <span className={`${MONO} text-[15px]`}>ex. moms pr. måned</span>
             </div>
           </div>
+        </div>
+        <div className={`${MONO} text-[14px] text-text-soft`}>
+          ingen binding · intet betalingskort ved opstart · databehandleraftale inkluderet
         </div>
       </div>
     </section>

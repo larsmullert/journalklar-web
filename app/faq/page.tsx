@@ -94,8 +94,8 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Er der databehandleraftale, og hvornår underskriver jeg den?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Du underskriver en databehandleraftale, inden du går i gang. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR." },
+      "name": "Er der databehandleraftale, og hvornår accepterer jeg den?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Du accepterer databehandleraftalen, når du opretter din konto. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR." },
     },
     {
       "@type": "Question",
@@ -127,7 +127,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Er der en gratis prøveperiode, og kræver den betalingskort?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, underskriver databehandleraftalen og er i gang." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, accepterer databehandleraftalen og er i gang." },
     },
     {
       "@type": "Question",
@@ -154,8 +154,6 @@ import {
   MONO,
   H1,
   LEAD,
-  BODY,
-  Marker,
 } from "@/components/pages/blocks";
 
 // ─── Types ──────────────────────────────────────────────────────────────
@@ -321,8 +319,8 @@ const categories: FAQCategory[] = [
         a: "Appen og databasen kører på dansk server i Albertslund hos GITC ApS. AI-behandlingen sker hos AWS, inden for EU.",
       },
       {
-        q: "Er der databehandleraftale, og hvornår underskriver jeg den?",
-        a: "Ja. Du underskriver en databehandleraftale, inden du går i gang. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR.",
+        q: "Er der databehandleraftale, og hvornår accepterer jeg den?",
+        a: "Ja. Du accepterer databehandleraftalen, når du opretter din konto. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR.",
       },
       {
         q: "Hvordan adskiller JournalKlar sig fra at bruge ChatGPT?",
@@ -363,7 +361,7 @@ const categories: FAQCategory[] = [
     items: [
       {
         q: "Er der en gratis prøveperiode, og kræver den betalingskort?",
-        a: "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, underskriver databehandleraftalen og er i gang.",
+        a: "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, accepterer databehandleraftalen og er i gang.",
       },
       {
         q: "Hvad koster JournalKlar?",
@@ -420,11 +418,9 @@ function AccordionItem({
         </span>
         <ChevronDown open={isOpen} />
       </button>
-      {isOpen && (
-        <div id={`faq-answer-${id}`} role="region" className="pb-6 max-w-[720px]">
-          <p className="m-0 font-ptserif text-[18px] leading-[1.6]">{item.a}</p>
-        </div>
-      )}
+      <div id={`faq-answer-${id}`} role="region" className={`pb-6 max-w-[720px] ${isOpen ? "" : "hidden"}`}>
+        <p className="m-0 font-ptserif text-[18px] leading-[1.6]">{item.a}</p>
+      </div>
     </div>
   );
 }
@@ -447,12 +443,10 @@ export default function FAQPage() {
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
             <div className={`${MONO} text-[14px] text-text-muted`}>FAQ</div>
             <h1 className={`${H1} max-w-[1000px]`}>
-              De spørgsmål du bør stille, <Marker>før du bruger AI i psykologisk praksis.</Marker>
+              De spørgsmål du bør stille, før du bruger AI i psykologisk praksis.
             </h1>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <p className={LEAD}>Når et AI-værktøj skal bruges i psykologisk praksis, er det ikke nok, at det virker smart. Du skal kunne forstå, hvad værktøjet gør, hvad det ikke gør, hvor data behandles, og hvor ansvaret ligger.</p>
-              <p className={BODY}>Her finder du svar på de spørgsmål, privatpraktiserende psykologer typisk bør stille, før de tager JournalKlar i brug.</p>
-              <p className={BODY}>JournalKlar er bygget med et enkelt udgangspunkt: dine egne noter først, AI som strukturhjælp bagefter, og altid dig som den fagligt ansvarlige.</p>
+              <p className={LEAD}>Du skal kunne forstå, hvad værktøjet gør, hvad det ikke gør, hvor data behandles, og hvor ansvaret ligger. Her er svarene.</p>
             </div>
             <p className={`${MONO} m-0 text-[14px] text-text-muted`}>
               Ingen optagelse af sessionen · Server i Albertslund · Altid et udkast
@@ -493,11 +487,14 @@ export default function FAQPage() {
             <p className="m-0 max-w-[820px] font-grotesk font-extrabold text-[clamp(24px,2.8vw,38px)] leading-[1.15] tracking-[-0.03em]">
               Hvis du er i tvivl om JournalKlar passer til din praksis eller har spørgsmål, du lige skal have et klokkeklart svar på, er du mere end velkommen til at skrive direkte.
             </p>
-            <div>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
-                href="mailto:lars@journalklar.dk"
+                href="/tilmeld"
                 className="inline-flex items-center min-h-[56px] px-8 rounded bg-ink text-white font-grotesk font-medium text-[18px] no-underline"
               >
+                Prøv gratis i 30 dage
+              </a>
+              <a href="mailto:lars@journalklar.dk" className="font-plexmono text-[15px] text-ink underline underline-offset-4">
                 Skriv til Lars
               </a>
             </div>
