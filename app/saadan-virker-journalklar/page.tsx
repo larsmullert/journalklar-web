@@ -10,7 +10,6 @@ import {
   H2_SMALL,
   LEAD,
   BODY,
-  Marker,
   Row,
 } from "@/components/pages/blocks";
 
@@ -121,26 +120,13 @@ export default function SaadanVirkerDetPage() {
       <main>
         {/* Åbning */}
         <section className="bg-white">
-          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10 md:flex-row md:gap-16 md:items-stretch`}>
-            <div className="md:flex-[1.5_1_0] flex flex-col gap-9">
+          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
+            <div className="max-w-[900px] flex flex-col gap-9">
               <div className={`${MONO} text-[14px] text-text-muted`}>Sådan virker det</div>
               <h1 className={H1}>
                 Fra dine noter til et journaludkast.
               </h1>
               <p className={LEAD}>JournalKlar er bygget til at passe ind i det du allerede gør efter en session. Du skriver dine noter. JournalKlar strukturerer dem. Du godkender udkastet og overfører til dit journalsystem.</p>
-            </div>
-            <div className="md:flex-[1_1_0] bg-ink text-white rounded-2xl p-7 md:p-8 flex flex-col gap-6">
-              <div className={`${MONO} text-[14px] text-text-soft`}>I praksis</div>
-              <ul className="m-0 p-0 list-none flex flex-col gap-4">
-                {[
-                  "Journaludkast umiddelbart efter sessionen","Skriv eller tal som psykolog, ikke som sekretær","Struktureret efter journalføringsbekendtgørelsen","Manglende oplysninger markeret automatisk","Du kopierer til dit eget journalsystem","Intet klientindhold gemmes",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3 font-ptserif text-[18px] leading-[1.45]">
-                    <span aria-hidden="true">—</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
@@ -202,22 +188,7 @@ export default function SaadanVirkerDetPage() {
               <p className={BODY}>Udkastet er altid et udgangspunkt, aldrig en færdig journal. Du afgør hvad der bliver til journal. Når du er tilfreds, kopierer du udkastet over i dit eget journalsystem.</p>
               <p className={BODY}>Udkastet findes kun på siden i din browser. Lukker eller genindlæser du siden, er det væk. På serveren er klientindholdet fjernet, så snart udkastet er sendt til dig.</p>
             </div>
-            <div className={FRAME}>
-              <AppTopBar />
-              <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="hidden md:block px-8 py-9 border-r-2 border-ink">
-                  <div className={FRAME_LABEL}>Rånoter efter sessionen</div>
-                  <RaaNoter />
-                </div>
-                <div className="px-6 py-8 md:px-8 md:py-9">
-                  <div className={FRAME_LABEL}>
-                    Journaludkast <Badge>Til godkendelse</Badge>
-                  </div>
-                  <JournalUdkast />
-                </div>
-              </div>
-            </div>
-            <p className={`${MONO} m-0 text-[13px] text-text-muted`}>Eksemplet er anonymiseret og konstrueret. JournalKlar skriver ikke journalen for dig: det laver et udkast, som du vurderer, redigerer og godkender.</p>
+            <p className={`${MONO} m-0 text-[13px] text-text-muted`}>Eksemplerne ovenfor er konstrueret og fiktive.</p>
           </div>
         </section>
 
@@ -226,7 +197,7 @@ export default function SaadanVirkerDetPage() {
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-8`}>
             <div className={`${MONO} text-[14px] text-text-soft`}>Vigtigt at vide</div>
             <h2 className={`${H2} text-white max-w-[1000px]`}>
-              <Marker dark>JournalKlar skriver ikke journalen for dig.</Marker>
+              JournalKlar skriver ikke journalen for dig.
             </h2>
             <div className="max-w-[760px] flex flex-col gap-5">
               <p className={BODY}>Outputtet hedder altid &lsquo;udkast&rsquo;. JournalKlar strukturerer det du selv har skrevet, det erstatter ikke din faglige vurdering, dit kliniske blik eller dit ansvar for den endelige journal.</p>
@@ -242,14 +213,6 @@ export default function SaadanVirkerDetPage() {
             <div className="flex flex-col">
               <Row title="1. Du skriver">Dine noter sendes krypteret til JournalKlars server i Albertslund.</Row>
               <Row title="2. AI strukturerer">En AI-model omsætter dine noter til et journaludkast. Inputtet bruges kun til at generere, ikke til modeltræning.</Row>
-              <div className="border-t-2 border-ink py-8 flex flex-col gap-4 max-w-[900px]">
-                <div className={`${MONO} text-[14px] text-text-muted`}>Kollegatesten</div>
-                <p className="m-0 font-grotesk font-extrabold text-[clamp(22px,2.4vw,32px)] leading-[1.2] tracking-[-0.03em]">
-                  <Marker>&ldquo;Hvad ville en kollega have brug for at vide, hvis de skulle overtage behandlingen af denne klient i morgen? Hverken mere eller mindre.&rdquo;</Marker>
-                </p>
-                <p className="m-0 font-ptserif text-[18px] leading-[1.55] font-bold">Det er det spørgsmål der styrer hvad JournalKlar skriver, og ikke skriver.</p>
-                <p className={BODY}>Dine egne noter er skrevet til dig. Korte, præcise, i din egen forkortelse, og de virker, fordi du selv var i rummet. En journal har en anden opgave. Den skal kunne læses af en, der ikke var der: en kollega, der overtager, dig selv om seks måneder, klienten, der beder om indsigt. JournalKlar laver det skift for dig, fra noter skrevet til dig selv, til en journal, andre kan følge. Ikke ved at tilføje noget. Ved at sætte det, du allerede har skrevet, op, så det kan læses.</p>
-              </div>
               <Row title="3. Hallucinationstjek">Et ekstra trin markerer formuleringer der ikke kan spores til dine noter.</Row>
               <Row title="4. Fjernet fra serveren" href="/sikkerhed" linkText="Læs den fulde tekniske gennemgang">Klientindholdet fjernes fra serveren umiddelbart efter du modtager udkastet.</Row>
               <div className="border-t-2 border-ink" />

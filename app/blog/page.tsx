@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Nav from '@/components/sections/Nav'
 import Footer from '@/components/sections/Footer'
-import { WRAP, MONO, H1, Marker } from '@/components/pages/blocks'
+import { WRAP, MONO, H1 } from '@/components/pages/blocks'
 
 export const metadata: Metadata = {
   title: 'Journalføring og AI: artikler til psykologer',
@@ -30,7 +30,7 @@ export default function BlogPage() {
           <div className={`${WRAP} pt-14 pb-12 md:pt-20 md:pb-16 flex flex-col gap-8`}>
             <div className={`${MONO} text-[14px] text-text-muted`}>Faglige artikler</div>
             <h1 className={`${H1} max-w-[1000px]`}>
-              Viden om <Marker>journalføring og AI</Marker>
+              Viden om journalføring og AI
             </h1>
           </div>
         </section>

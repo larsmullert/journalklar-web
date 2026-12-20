@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
    Forsiden har sine egne i components/home. */
 
 export const WRAP = "max-w-[1120px] mx-auto px-6 md:px-10";
-export const SECTION_Y = "py-16 md:py-[88px]";
+export const SECTION_Y = "py-16 md:py-[104px]";
 export const MONO = "font-plexmono";
 
 export const H1 =

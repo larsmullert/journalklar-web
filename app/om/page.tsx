@@ -11,7 +11,6 @@ import {
   H2_SMALL,
   LEAD,
   BODY,
-  Marker,
   Columns,
   Row,
 } from "@/components/pages/blocks";
@@ -88,6 +87,7 @@ const gennemsigtighed = [
     title: "Kontakt",
     text: "Skriv direkte, hvis noget er uklart.",
     href: "mailto:lars@journalklar.dk",
+    linkText: "Skriv til Lars",
   },
   {
     title: "Artikler",
@@ -112,13 +112,13 @@ export default function OmPage() {
               <div className="md:flex-[1.5_1_0] flex flex-col gap-9">
                 <div className={`${MONO} text-[14px] text-text-muted`}>Psykologen bag værktøjet</div>
                 <h1 className={H1}>
-                  Et dansk fagværktøj <Marker>med en psykolog bag.</Marker>
+                  Et dansk fagværktøj med en psykolog bag.
                 </h1>
                 <p className={LEAD}>
                   JournalKlar er udviklet af Lars Mullert Pedersen, psykolog, som et specialiseret værktøj til privatpraktiserende psykologers journalføringsarbejde.
                 </p>
               </div>
-              <div className="md:flex-[1_1_0] bg-ink text-white rounded-2xl overflow-hidden flex flex-col">
+              <div className="md:flex-[0_1_360px] bg-ink text-white overflow-hidden flex flex-col self-start">
                 <Image
                   src="/lars-mullert-pedersen.jpg"
                   alt="Lars Mullert Pedersen"
@@ -126,7 +126,7 @@ export default function OmPage() {
                   height={1333}
                   priority
                   sizes="(min-width: 768px) 420px, 100vw"
-                  className="block w-full h-auto"
+                  className="block w-full h-auto max-h-[420px] object-cover object-top"
                 />
                 <div className="flex flex-col gap-1 p-7 md:p-8">
                   <div className="font-grotesk font-extrabold text-[22px] tracking-[-0.02em]">Lars Mullert Pedersen</div>
@@ -163,7 +163,7 @@ export default function OmPage() {
             </Columns>
             <div className="flex flex-col gap-5 max-w-[900px]">
               <p className="m-0 font-grotesk font-extrabold text-[clamp(28px,3.6vw,48px)] leading-[1.1] tracking-[-0.035em]">
-                <Marker dark>Hvem skal lave den faglige vurdering og udvælgelse af, hvad der var vigtigt i samtalen?</Marker>
+                Hvem skal lave den faglige vurdering og udvælgelse af, hvad der var vigtigt i samtalen?
               </p>
               <p className="m-0 font-ptserif text-[20px] leading-[1.6]">Det skal du, selvfølgelig. Det er derfor JournalKlar starter med dine noter.</p>
             </div>

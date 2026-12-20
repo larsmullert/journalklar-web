@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import { MONO, H1, H2_SMALL, Marker } from "@/components/pages/blocks";
+import { MONO, H1, H2_SMALL } from "@/components/pages/blocks";
 
 const PAGE_UPDATED = "2026-12-20";
 const PAGE_UPDATED_DISPLAY = "20. december 2026";
@@ -328,7 +328,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
             <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Ressourceside</div>
             <h1 className={`${H1} max-w-[1000px] mb-8`}>
-              AI-værktøjer til journalføring <Marker>for psykologer i Danmark</Marker>
+              AI-værktøjer til journalføring for psykologer i Danmark
             </h1>
             <div className="max-w-[760px]">
               <p className="font-ptserif text-[18px] leading-[1.6] mb-6">
