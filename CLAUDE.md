@@ -138,7 +138,7 @@ AI-lag:        AWS Bedrock eu-central-1.
                Underleverandører beskrives på /sikkerhed.
 
 Hosting:       GITC BasisVPS, Albertslund
-Pris:          199 kr./md. eller 1.999 kr./år (ekskl. moms)
+Pris:          199 kr./md. (ekskl. moms). Ingen årsplan (besluttet december 2026)
 Prøveperiode:  30 dage gratis
 ```
 

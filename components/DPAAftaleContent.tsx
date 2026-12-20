@@ -214,30 +214,33 @@ export default function DPAAftaleContent() {
         ]}
       />
       <Body>
-        Følgende leverandører er tilknyttet abonnement og betaling og modtager IKKE klientindhold:
+        Følgende leverandører er tilknyttet konto, abonnement og betaling og modtager IKKE klientindhold:
       </Body>
       <Table
         headers={["Leverandør", "Rolle", "Region"]}
         rows={[
           ["Alunta ApS", "Abonnementsadministration", "Danmark"],
           ["Quickpay A/S", "Betalingsformidling", "Danmark"],
+          ["Resend (Plus Five Five, Inc.)", "Afsendelse af mails om konto og abonnement", "EU (afsendelse fra Irland)"],
         ]}
       />
       <Body>
         Databehandleren har indgået databehandleraftaler med GITC ApS og Amazon Web Services EMEA SARL. GITC ApS har indgået aftale med UpCloud Oy.
       </Body>
       <Body>
-        Ved ændringer i underdatabehandlere varsles den dataansvarlige på lars@journalklar.dk med
-        mindst 30 dages varsel. Den dataansvarlige kan i denne periode gøre indsigelse. Fortsættes
+        Ved ændringer i underdatabehandlere varsles den dataansvarlige pr. e-mail til den adresse,
+        kontoen er oprettet med, med mindst 30 dages varsel. Spørgsmål og indsigelser sendes til
+        lars@journalklar.dk. Den dataansvarlige kan i denne periode gøre indsigelse. Fortsættes
         brugen af JournalKlar efter fristens udløb anses ændringen for accepteret.
       </Body>
 
       {/* 9 */}
       <DPASection>9. Den registreredes rettigheder</DPASection>
       <Body>
-        Databehandleren bistår den dataansvarlige med at overholde forpligtelserne i henhold til
-        GDPR artikel 32-36, herunder indsigtsanmodninger og anmodninger om sletning fra registrerede
-        (klienter).
+        Databehandleren bistår den dataansvarlige med at besvare anmodninger fra registrerede
+        (klienter) efter GDPR kapitel III, fx om indsigt og sletning, jf. artikel 28, stk. 3, litra e.
+        Databehandleren bistår desuden med forpligtelserne i artikel 32-36 om sikkerhed, brud på
+        persondatasikkerheden og konsekvensanalyse, jf. litra f.
       </Body>
       <Body>
         Da klientindhold ikke gemmes efter generering, vil JournalKlar i de fleste tilfælde ikke
@@ -281,7 +284,7 @@ export default function DPAAftaleContent() {
       {/* Versionering */}
       <DPASection>Versionering</DPASection>
       <div style={{ borderTop: "1px solid #8A8A8A" }}>
-        <DataRow label="Version" value="1.1" />
+        <DataRow label="Version" value="1.2" />
         <DataRow label="Ikrafttrædelse" value="December 2026" />
         <DataRow label="Opdateres" value="Ved væsentlige ændringer i behandling eller underdatabehandlere." />
       </div>

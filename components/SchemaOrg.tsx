@@ -22,16 +22,6 @@ const softwareApplication = {
       },
       "description": "Månedligt abonnement",
     },
-    {
-      "@type": "Offer",
-      "price": "1999",
-      "priceCurrency": "DKK",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "billingDuration": "P1Y",
-      },
-      "description": "Årligt abonnement",
-    },
   ],
   "author": {
     "@type": "Person",
@@ -49,7 +39,7 @@ const softwareApplication = {
     "Strukturerer psykologens egne noter",
     "BEK 1361/2025-kompatibelt journaludkast",
     "Markerer manglende oplysninger",
-    "Zero data retention — intet gemmes eller logges",
+    "Klientindhold gemmes ikke efter generering",
     "Server i Danmark",
   ],
 };

@@ -119,7 +119,7 @@ const tableRows = [
     optager: "Nej · egne noter",
     data: "Danmark + EU · klientindhold gemmes ikke efter generering",
     maalgruppe: "Psykologspecifik",
-    pris: "199 kr/md eller 1.999 kr/år ekskl. moms. 30 dages gratis prøve",
+    pris: "199 kr/md ekskl. moms. 30 dages gratis prøve",
   },
   {
     name: "Stenoly",

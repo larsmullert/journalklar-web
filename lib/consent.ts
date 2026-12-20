@@ -18,24 +18,27 @@ export function getConsent(): ConsentState | null {
   }
 }
 
-export function saveConsent(statistics: boolean, marketing: boolean): void {
+// Marketingcookies bruges ikke (december 2026). Feltet "marketing" bevares i den gemte
+// værdi af hensyn til tidligere valg, men det er altid false, og annoncer-tilladelser
+// sendes altid som "denied".
+export function saveConsent(statistics: boolean): void {
   const state: ConsentState = {
     version: 1,
     timestamp: new Date().toISOString(),
     necessary: true,
     statistics,
-    marketing,
+    marketing: false,
   };
   localStorage.setItem(CONSENT_KEY, JSON.stringify(state));
-  applyConsentMode(statistics, marketing);
+  applyConsentMode(statistics);
 }
 
-export function applyConsentMode(statistics: boolean, marketing: boolean): void {
+export function applyConsentMode(statistics: boolean): void {
   if (typeof window === "undefined" || typeof (window as any).gtag !== "function") return;
   (window as any).gtag("consent", "update", {
     analytics_storage: statistics ? "granted" : "denied",
-    ad_storage: marketing ? "granted" : "denied",
-    ad_user_data: marketing ? "granted" : "denied",
-    ad_personalization: marketing ? "granted" : "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
   });
 }

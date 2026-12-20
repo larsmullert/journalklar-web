@@ -159,9 +159,9 @@ const systemCards: {
   {
     name: "GITC BasisVPS",
     sub: "Hosting · Albertslund",
-    role: "Infrastruktur, drift og krypteret forbindelse",
+    role: "Infrastruktur, drift og krypteret forbindelse. Klientindhold kun i serverens hukommelse under generering",
     region: "Danmark",
-    clientData: "ingen",
+    clientData: "midlertidigt",
   },
 ];
 
@@ -193,7 +193,7 @@ const leverandoerer: {
     navn: "GITC ApS",
     rolle: "App, database og infrastruktur",
     region: "Danmark",
-    klientindhold: "Ingen",
+    klientindhold: "Midlertidigt",
     dokumentation: {
       tekst: "Datacenter (Adeo Datacenter, Albertslund): ISAE 3402-revisionserklæring",
       href: "https://adeodc.dk/assets/pdf/ISAE-3402-2024.pdf",
@@ -216,6 +216,15 @@ const leverandoerer: {
     klientindhold: "Ingen",
     dokumentation: {
       tekst: "PCI DSS",
+    },
+  },
+  {
+    navn: "Resend (Plus Five Five, Inc.)",
+    rolle: "Mails om konto og abonnement",
+    region: "EU",
+    klientindhold: "Ingen",
+    dokumentation: {
+      tekst: "Afsendelse fra EU (Irland)",
     },
   },
 ];
@@ -411,7 +420,7 @@ export default function SikkerhedPage() {
             <div className="flex flex-col gap-5 max-w-[820px]">
               <div className={`${MONO} text-[14px] text-text-muted`}>Leverandørgennemgang</div>
               <h2 className={`${H2_SMALL}`}>Underleverandører</h2>
-              <p className={LEAD}>To leverandører behandler klientindhold som en del af JournalKlar: GITC (drift) og AWS (selve AI-genereringen). Hverken Alunta eller Quickpay modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.</p>
+              <p className={LEAD}>To leverandører behandler klientindhold som en del af JournalKlar: GITC (drift) og AWS (selve AI-genereringen). Hverken Alunta, Quickpay eller Resend modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.</p>
             </div>
             <div className="overflow-x-auto">
               <div className="min-w-[760px] bg-white border-2 border-ink">
@@ -465,7 +474,7 @@ export default function SikkerhedPage() {
                 Har du spørgsmål? Se alle svar →
               </Link>
             </div>
-            <p className={`${MONO} m-0 text-[13px]`}>Senest opdateret: juni 2026</p>
+            <p className={`${MONO} m-0 text-[13px]`}>Senest opdateret: december 2026</p>
           </div>
         </section>
       </main>

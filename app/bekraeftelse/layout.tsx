@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Konto oprettet",
+  title: "Tjek din mail",
   robots: { index: false, follow: false },
 };
 
