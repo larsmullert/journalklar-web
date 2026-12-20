@@ -138,7 +138,7 @@ export default function SaadanVirkerDetPage() {
               <StepLabel>Du skriver</StepLabel>
               <h3 className={H3}>Du skriver dine noter som du plejer.</h3>
               <p className={BODY}>Umiddelbart efter sessionen skriver eller indtaler du det du som psykolog vurderer er vigtigt: observationer, temaer, intervention, aftaler, plan. Skriv som psykolog, ikke som sekretær. Du skal ikke være din egen sekretær, det er JournalKlars arbejde. Det er dine faglige noter, ikke en færdig journal.</p>
-              <p className={BODY}>Diktering er ikke det samme som at optage sessionen. Når du dikterer, taler du dine egne noter ind efter sessionen er slut. Ingen optager samtalen. Ingen lytter med.</p>
+              <p className={BODY}>Diktering er ikke det samme som at optage sessionen. Når du dikterer, taler du dine egne noter ind, efter sessionen er slut, og talegenkendelsen kører på din egen computer.</p>
             </div>
             <div className={FRAME}>
               <AppTopBar />
