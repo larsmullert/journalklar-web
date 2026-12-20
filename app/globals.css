@@ -12,9 +12,22 @@
   --color-body:         #505050;
   --color-white:        #FFFFFF;
 
+  /* Designsystem v2 (se DESIGN.md) */
+  --color-ink:      #111111;
+  --color-mark:     #FFC24B;
+  --color-grey-100: #F0F0F0;
+  --color-grey-200: #ECECEC;
+  --color-grey-300: #E4E4E4;
+  --color-text-muted: #595959;
+  --color-text-soft:  #C9C9C9;
+  --color-rule-dark:  #8A8A8A;
+
   /* Fonte */
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-sans:  var(--font-source-sans), system-ui, sans-serif;
+  --font-grotesk:  var(--nf-grotesk), system-ui, sans-serif;
+  --font-ptserif:  var(--nf-ptserif), Georgia, serif;
+  --font-plexmono: var(--nf-plexmono), ui-monospace, monospace;
 }
 
 @layer base {

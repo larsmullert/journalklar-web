@@ -15,7 +15,7 @@ export default function MobileMenu() {
   const [navHeight, setNavHeight] = useState(0)
   const menuRef = useRef<HTMLDivElement>(null)
 
-  // Measure nav height so the dropdown can sit exactly below it
+  // Måler headerens højde, så menuen lægger sig lige under den
   useEffect(() => {
     const nav = document.querySelector('nav')
     if (!nav) return
@@ -26,7 +26,7 @@ export default function MobileMenu() {
     return () => observer.disconnect()
   }, [])
 
-  // Close on outside click
+  // Luk ved klik udenfor
   useEffect(() => {
     if (!open) return
     function handleClickOutside(e: MouseEvent) {
@@ -38,9 +38,19 @@ export default function MobileMenu() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [open])
 
+  const rowStyle = {
+    display: 'block',
+    padding: '1rem 1.5rem',
+    fontFamily: 'var(--font-grotesk), system-ui, sans-serif',
+    fontSize: 18,
+    fontWeight: 400,
+    color: '#FFFFFF',
+    textDecoration: 'none',
+    borderTop: '1px solid #8A8A8A',
+  } as const
+
   return (
     <div ref={menuRef} className="md:hidden">
-      {/* Hamburger button */}
       <button
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Luk menu' : 'Åbn menu'}
@@ -58,12 +68,11 @@ export default function MobileMenu() {
           padding: 0,
         }}
       >
-        <span style={{ display: 'block', width: 24, height: 2, backgroundColor: '#1D3A2F' }} />
-        <span style={{ display: 'block', width: 24, height: 2, backgroundColor: '#1D3A2F' }} />
-        <span style={{ display: 'block', width: 24, height: 2, backgroundColor: '#1D3A2F' }} />
+        <span style={{ display: 'block', width: 24, height: 2, backgroundColor: '#FFFFFF' }} />
+        <span style={{ display: 'block', width: 24, height: 2, backgroundColor: '#FFFFFF' }} />
+        <span style={{ display: 'block', width: 24, height: 2, backgroundColor: '#FFFFFF' }} />
       </button>
 
-      {/* Dropdown — fixed below the nav bar */}
       {open && navHeight > 0 && (
         <div
           style={{
@@ -71,30 +80,18 @@ export default function MobileMenu() {
             top: navHeight,
             left: 0,
             right: 0,
-            backgroundColor: '#F7F4EF',
-            borderBottom: '1px solid #E8E4DF',
+            backgroundColor: '#111111',
             zIndex: 499,
           }}
         >
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              style={{
-                display: 'block',
-                padding: '1rem 1.5rem',
-                fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-                fontSize: 16,
-                fontWeight: 300,
-                color: '#1D3A2F',
-                textDecoration: 'none',
-                borderBottom: '1px solid rgba(29, 58, 47, 0.12)',
-              }}
-            >
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} style={rowStyle}>
               {link.label}
             </Link>
           ))}
+          <a href="https://app.journalklar.dk" onClick={() => setOpen(false)} style={rowStyle}>
+            Log ind
+          </a>
         </div>
       )}
     </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Source_Serif_4, Source_Sans_3 } from "next/font/google";
+import { Source_Serif_4, Source_Sans_3, Schibsted_Grotesk, PT_Serif, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import CookieBanner from "@/components/CookieBanner";
 import SchemaOrg from "@/components/SchemaOrg";
@@ -17,6 +17,28 @@ const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   variable: "--font-source-sans",
+  display: "swap",
+});
+
+// Designsystem v2. De to Source-fonte ovenfor bruges kun af sider, der endnu ikke er bygget om.
+const schibstedGrotesk = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "800"],
+  variable: "--nf-grotesk",
+  display: "swap",
+});
+
+const ptSerif = PT_Serif({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--nf-ptserif",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--nf-plexmono",
   display: "swap",
 });
 
@@ -58,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="da"
-      className={`${sourceSerif4.variable} ${sourceSans3.variable} h-full antialiased`}
+      className={`${sourceSerif4.variable} ${sourceSans3.variable} ${schibstedGrotesk.variable} ${ptSerif.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head>
         <SchemaOrg />
