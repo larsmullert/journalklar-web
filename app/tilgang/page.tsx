@@ -76,7 +76,7 @@ export default function TilgangPage() {
                 JournalKlar er bygget ud fra et enkelt fagligt standpunkt: AI kan godt hjælpe psykologer med struktur,
                 overblik og formulering, men den første faglige selektion skal blive hos psykologen.
               </p>
-              <p className={`${BODY} border-l-4 border-ink pl-5`}>
+              <p className={BODY}>
                 Derfor optager JournalKlar ikke sessionen. Værktøjet transskriberer ikke samtalen. Det starter med dine
                 egne noter efter sessionen.
               </p>
