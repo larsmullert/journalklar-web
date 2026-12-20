@@ -1,55 +1,17 @@
 export default function AuthorBox() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: '1rem',
-        borderTop: '1px solid #E8E4DF',
-        paddingTop: '2rem',
-        marginTop: '2.5rem',
-      }}
-    >
+    <div className="flex items-start gap-4 border-t-2 border-ink pt-8 mt-10">
       <div
         aria-hidden="true"
-        style={{
-          flexShrink: 0,
-          width: 48,
-          height: 48,
-          backgroundColor: '#1D3A2F',
-          color: '#F7F4EF',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-          fontWeight: 500,
-          fontSize: 13,
-          letterSpacing: '0.05em',
-        }}
+        className="shrink-0 w-12 h-12 bg-ink text-white flex items-center justify-center font-plexmono text-[14px]"
       >
         LM
       </div>
       <div>
-        <p
-          style={{
-            fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-            fontWeight: 500,
-            color: '#1D3A2F',
-            fontSize: 15,
-            marginBottom: 4,
-          }}
-        >
+        <p className="m-0 mb-1 font-grotesk font-extrabold text-[18px] text-ink tracking-[-0.02em]">
           Lars Mullert Pedersen
         </p>
-        <p
-          style={{
-            fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-            fontWeight: 300,
-            color: '#6B6860',
-            fontSize: 14,
-            marginBottom: 0,
-          }}
-        >
+        <p className="m-0 font-ptserif text-[16px] leading-[1.5] text-text-muted">
           Cand.psych., Aalborg Universitet 2025. Grundlægger af JournalKlar.
         </p>
       </div>
