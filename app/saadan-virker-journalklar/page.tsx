@@ -11,7 +11,6 @@ import {
   LEAD,
   BODY,
   Marker,
-  NumberCard,
   Row,
 } from "@/components/pages/blocks";
 
@@ -220,28 +219,6 @@ export default function SaadanVirkerDetPage() {
               </div>
             </div>
             <p className={`${MONO} m-0 text-[13px] text-text-muted`}>Eksemplet er anonymiseret og konstrueret. JournalKlar skriver ikke journalen for dig: det laver et udkast, som du vurderer, redigerer og godkender.</p>
-          </div>
-        </section>
-
-        {/* Et muligt workflow */}
-        <section className="bg-grey-200">
-          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-            <h2 className={`${H2_SMALL} text-ink`}>En dag med fire til seks sessioner.</h2>
-            <p className={`${LEAD} max-w-[820px]`}>Psykologers journalføringsflow er meget forskelligt. Her er ét forslag til hvordan JournalKlar kan passe ind i en travl dag, ikke som en anbefaling, men som et konkret eksempel på hvad der kan fungere.</p>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              <NumberCard n="1" tone="mark">
-                <h3 className="m-0 text-inherit font-grotesk font-extrabold text-[22px] leading-[1.2] tracking-[-0.02em] mb-3">Umiddelbart efter hver session (2–3 min)</h3>
-                <p className="m-0 font-ptserif font-normal text-[16px] leading-[1.6] tracking-normal">Du har måske 10–15 minutter inden næste klient. Du åbner JournalKlar, skriver eller indtaler dine noter fra sessionen mens de stadig er friske, og genererer et udkast. Det gemmes ikke i JournalKlar, men du kan kopiere det direkte over i dit journalsystem som en kladde.</p>
-              </NumberCard>
-              <NumberCard n="2" tone="ink">
-                <h3 className="m-0 text-inherit font-grotesk font-extrabold text-[22px] leading-[1.2] tracking-[-0.02em] mb-3">Sidst på dagen (15–20 min)</h3>
-                <p className="m-0 font-ptserif font-normal text-[16px] leading-[1.6] tracking-normal">Når alle sessioner er færdige, har du allerede et udkast til hver journal liggende i dit journalsystem. I stedet for at skulle huske og rekonstruere seks sessioner fra bunden, gennemgår du, justerer og godkender dem én ad gangen. Det der mangler er allerede markeret.</p>
-              </NumberCard>
-              <NumberCard n="3" tone="outline">
-                <h3 className="m-0 text-inherit font-grotesk font-extrabold text-[22px] leading-[1.2] tracking-[-0.02em] mb-3">Resultatet</h3>
-                <p className="m-0 font-ptserif font-normal text-[16px] leading-[1.6] tracking-normal">To minutter pr. session umiddelbart efter. Én samlet gennemgang sidst på dagen. Journalerne skrives på den dag sessionen fandt sted, hvilket er i overensstemmelse med Dansk Psykologforenings anbefalinger om løbende journalføring.</p>
-              </NumberCard>
-            </div>
           </div>
         </section>
 

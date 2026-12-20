@@ -161,7 +161,7 @@ export function HomeApp() {
 const questions = [
   {
     q: "Optager I sessionen?",
-    a: "Nej. Du skriver eller dikterer selv dine noter bagefter. Diktering kører i browseren, men lyden kan behandles af Apple eller Google, afhængigt af din browser.",
+    a: "Nej. Du skriver eller dikterer selv dine noter bagefter. Diktering kører i browseren, men hvordan lyden præcis behandles, afhænger af din browser.",
   },
   { q: "Trænes AI'en på mine noter?", a: "Nej. Dine input bruges ikke til modeltræning." },
   { q: "Hvor bliver mine noter behandlet?", a: "Klientindhold behandles inden for EU. Resten står på siden om sikkerhed." },
