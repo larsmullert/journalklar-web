@@ -59,7 +59,8 @@ tidligere design ramte flere af dem:
 - serif i store overskrifter
 - terrakotta, orange, leret rød eller salviegrøn som accent
 - italic eller skiftende skrifttype på ét ord i en overskrift
-- lille kicker-label med spatiering og versaler over overskrifter
+- lille kicker-label med spatiering og versaler over overskrifter, og eyebrows over overskrifter i det hele taget
+  (også små mono-etiketter som "FAQ" eller "Dokumentation" over en overskrift). Besluttet december 2026.
 - kort med farvet streg i siden
 - tickere og løbende bånd
 - gradienter, glød, glasflader, tunge skygger
@@ -136,6 +137,10 @@ Gul er sidens eneste farve og bærer to ting:
 1. **"Mangler"-markeringen.** Det, der mangler i noterne, markeres i udkastet med gul baggrund
    ("Mangler: kræver stillingtagen"). Det er produktets signatur.
 2. **Brandfladen.** Hero, principkort #1, det gule prisKort og knappen "Start prøveperiode" i headeren.
+3. **Sidens løfte i en overskrift (sparsomt).** Højst én gul markering pr. side, og kun på de få ord, der er
+   sidens løfte. Test: hvilke tre ord ville du sige, hvis du kun måtte sige tre? Er der ikke et tydeligt svar,
+   får siden ingen markering. Pr. december 2026 bruges den kun på /om ("med en psykolog bag") og /sikkerhed
+   ("Fire løfter."). Besluttet af Lars 20. december 2026.
 
 Gul bruges ikke til brødtekst, links eller tynde streger. Er der gult på gul (fx "mangler" i en gul
 hero), skal markeringen sidde på hvid flade.
@@ -316,9 +321,13 @@ som sitet, men i mindre skala og uden brandflader.
 
 ### Gul i appen
 
-I appen betyder gul **kun** "mangler". Gul bruges ikke til knapper, flader, logo eller markering af valgt
+I appen betyder gul "mangler". Gul bruges ikke til knapper, flader, logo eller markering af valgt
 tilstand. Det løser i appen det åbne punkt under "Brug af gul": markeringen beholder sin betydning der, hvor
 psykologen arbejder.
+
+Én undtagelse (besluttet af Lars 20. december 2026): ansvarslinjen nederst på arbejdsfladen, "JournalKlar er et
+AI-assisteret journalværktøj. Du er som psykolog selv ansvarlig for journalens indhold.", står med gul markering.
+Ingen andre steder i appen.
 
 Den nuværende orange markering (`orange-600`, `#E04500`) udgår helt.
 

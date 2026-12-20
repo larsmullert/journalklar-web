@@ -441,7 +441,6 @@ export default function FAQPage() {
         {/* Åbning */}
         <section className="bg-white">
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
-            <div className={`${MONO} text-[14px] text-text-muted`}>FAQ</div>
             <h1 className={`${H1} max-w-[1000px]`}>
               De spørgsmål du bør stille, før du bruger AI i psykologisk praksis.
             </h1>

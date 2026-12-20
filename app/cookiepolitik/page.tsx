@@ -44,7 +44,6 @@ function Body({ children }: { children: React.ReactNode }) {
 function ContextHeading({ children }: { children: React.ReactNode }) {
   return (
     <div className="mt-14 mb-6 border-t-2 border-ink pt-5">
-      <p className="font-plexmono text-[14px] text-text-muted m-0 mb-2">Gælder for</p>
       <h2 className="m-0 font-grotesk font-extrabold text-[clamp(28px,3.4vw,40px)] leading-[1.08] tracking-[-0.035em] text-ink">
         {children}
       </h2>

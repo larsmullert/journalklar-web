@@ -10,6 +10,7 @@ import {
   H2_SMALL,
   LEAD,
   BODY,
+  Marker,
 } from "@/components/pages/blocks";
 
 export const metadata = {
@@ -174,7 +175,6 @@ export default function SikkerhedPage() {
         <section className="bg-ink text-white">
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-12`}>
             <div className="flex flex-col gap-8 max-w-[1000px]">
-              <div className={`${MONO} text-[14px] text-text-soft`}>Data og fortrolighed</div>
               <h1 className={`${H1} text-white`}>
                 Sikkerhed, fortrolighed og data på jordnær dansk
               </h1>
@@ -183,7 +183,9 @@ export default function SikkerhedPage() {
               </p>
             </div>
             <div className="flex flex-col gap-5">
-              <div className={`${MONO} text-[14px] text-text-soft`}>Fire løfter</div>
+              <h2 className={`${H2_SMALL} text-white`}>
+                <Marker dark>Fire løfter.</Marker>
+              </h2>
               <div className="flex flex-col max-w-[820px]">
                 {trustItems.map((item, i) => (
                   <div
@@ -223,7 +225,6 @@ export default function SikkerhedPage() {
         {/* 3. Ingen journaldatabase */}
         <section className="bg-ink text-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-            <div className={`${MONO} text-[14px] text-text-soft`}>Ingen journaldatabase</div>
             <h2 className={`${H2} text-white`}>Der er ingen journalnoter at hente.</h2>
             <div className="max-w-[760px] flex flex-col gap-5">
               <p className={BODY}>De fleste datasikkerhedsproblemer opstår fordi følsomme oplysninger er gemt et sted. Hos en leverandør, i en database, i en log.</p>
@@ -238,7 +239,6 @@ export default function SikkerhedPage() {
         <section className="bg-grey-200">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="flex flex-col gap-4">
-              <div className={`${MONO} text-[14px] text-text-muted`}>Indbygget kontrol</div>
               <h2 className={`${H2_SMALL}`}>Sådan sikrer vi, at det holder</h2>
             </div>
             <div className="max-w-[760px] flex flex-col gap-5">
@@ -304,7 +304,6 @@ export default function SikkerhedPage() {
         <section className="bg-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="flex flex-col gap-5 max-w-[820px]">
-              <div className={`${MONO} text-[14px] text-text-muted`}>Leverandørgennemgang</div>
               <h2 className={`${H2_SMALL}`}>Underleverandører</h2>
               <p className={LEAD}>To leverandører behandler klientindhold som en del af JournalKlar: GITC (drift) og AWS (selve AI-genereringen). Hverken Alunta, Quickpay eller Resend modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.</p>
             </div>
@@ -343,7 +342,6 @@ export default function SikkerhedPage() {
         {/* 8. Dokumentation */}
         <section id="databehandleraftale" className="bg-mark text-ink">
           <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
-            <div className={`${MONO} text-[14px]`}>Dokumentation</div>
             <h2 className={`${H2} text-ink max-w-[1000px]`}>Databehandleraftalen accepteres, før du går i gang.</h2>
             <div className="max-w-[760px] flex flex-col gap-5">
               <p className={BODY}>Når du opretter din konto, accepterer du en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.</p>

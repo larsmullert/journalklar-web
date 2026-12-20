@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import { MONO, H1, H2_SMALL } from "@/components/pages/blocks";
+import { H1, H2_SMALL } from "@/components/pages/blocks";
 
 const PAGE_UPDATED = "2026-12-20";
 const PAGE_UPDATED_DISPLAY = "20. december 2026";
@@ -326,7 +326,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 1. Intro ───────────────────────────────────────────────── */}
         <section className="bg-white">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Ressourceside</div>
             <h1 className={`${H1} max-w-[1000px] mb-8`}>
               AI-værktøjer til journalføring for psykologer i Danmark
             </h1>
@@ -351,7 +350,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 2. Oversigtstabel ──────────────────────────────────────── */}
         <section className="bg-grey-200">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Overblik</div>
             <h2 className={`${H2_SMALL} max-w-[440px]`}>12 værktøjer sammenlignet</h2>
             <p className="font-plexmono text-[12px] text-text-muted text-right mt-8 mb-3">
               Oplysningerne kontrolleres periodisk. Senest december 2026.
@@ -425,7 +423,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 3. Kort om hvert værktøj ───────────────────────────────── */}
         <section className="bg-white">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Kort om hvert værktøj</div>
             <h2 className={`${H2_SMALL} max-w-[480px]`}>Hvad udbyderen oplyser om sig selv</h2>
             <div className="mt-10 max-w-[760px] flex flex-col gap-10">
               {toolDetails.map((tool) => (
@@ -448,7 +445,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 4. Spørgsmål der er værd at stille ────────────────────── */}
         <section className="bg-grey-200">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Spørgsmål at stille</div>
             <h2 className={`${H2_SMALL} max-w-[600px]`}>
               Spørgsmål der er værd at stille, uanset hvilket værktøj du overvejer
             </h2>
@@ -496,7 +492,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 5. Hvor JournalKlar passer ind ────────────────────────── */}
         <section className="bg-white">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Hvor JournalKlar passer ind</div>
             <h2 className={`${H2_SMALL} max-w-[520px]`}>Post-session, ikke optagelsesbaseret</h2>
             <div className="mt-8 max-w-[760px]">
               <p className="font-ptserif text-[18px] leading-[1.6] mb-5">
@@ -517,7 +512,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 6. Ofte stillede spørgsmål ────────────────────────────── */}
         <section className="bg-grey-200">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Ofte stillede spørgsmål</div>
             <h2 className={`${H2_SMALL} max-w-[440px]`}>Spørgsmål og svar</h2>
             <div className="mt-10 max-w-[760px] flex flex-col gap-8">
 
@@ -572,7 +566,6 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
         {/* ── 7. Metode og opdatering ────────────────────────────────── */}
         <section className="bg-white">
           <div className="max-w-[1120px] mx-auto px-6 md:px-10 py-14 md:py-[80px]">
-            <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Metode og opdatering</div>
             <div className="max-w-[760px]">
               <p className="font-ptserif text-[18px] leading-[1.6] mb-8">
                 Oplysningerne på denne side er indsamlet fra de pågældende virksomheders egne hjemmesider og offentligt tilgængelige sider. Vi har ikke testet værktøjerne, og priser kan variere efter aftaletype, antal brugere og eventuelle kampagner. Linjen over tabellen angiver, hvornår oplysningerne sidst er kontrolleret samlet. Er du udbyder og mener, at en oplysning er forkert eller forældet, er du velkommen til at kontakte os, så retter vi den.
