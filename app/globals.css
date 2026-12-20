@@ -12,9 +12,22 @@
   --color-body:         #505050;
   --color-white:        #FFFFFF;
 
+  /* Designsystem v2 (se DESIGN.md) */
+  --color-ink:      #111111;
+  --color-mark:     #FFC24B;
+  --color-grey-100: #F0F0F0;
+  --color-grey-200: #ECECEC;
+  --color-grey-300: #E4E4E4;
+  --color-text-muted: #595959;
+  --color-text-soft:  #C9C9C9;
+  --color-rule-dark:  #8A8A8A;
+
   /* Fonte */
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-sans:  var(--font-source-sans), system-ui, sans-serif;
+  --font-grotesk:  var(--nf-grotesk), system-ui, sans-serif;
+  --font-ptserif:  var(--nf-ptserif), Georgia, serif;
+  --font-plexmono: var(--nf-plexmono), ui-monospace, monospace;
 }
 
 @layer base {
@@ -70,4 +83,41 @@
   p:last-child { margin-bottom: 0; }
 
   a { text-decoration: none; }
+}
+
+/* ---------- Designsystem v2: animationer til forsidens hero (se DESIGN.md § Motion) ---------- */
+@keyframes jk-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes jk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jk-mark { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes jk-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+.jk-t1 { animation: jk-type 1.2s steps(40, end) .5s both; }
+.jk-t2 { animation: jk-type 1.2s steps(40, end) 1.8s both; }
+.jk-t3 { animation: jk-type 1.2s steps(40, end) 3.1s both; }
+.jk-t4 { animation: jk-type .9s steps(30, end) 4.4s both; }
+.jk-t5 { animation: jk-type 1.2s steps(40, end) 5.4s both; }
+.jk-t6 { animation: jk-type 1.2s steps(40, end) 6.7s both; }
+.jk-t7 { animation: jk-type 1.2s steps(40, end) 8s both; }
+.jk-d1 { animation: jk-fade .8s ease 2.4s both; }
+.jk-d2 { animation: jk-fade .8s ease 3.6s both; }
+.jk-d3 { animation: jk-fade .8s ease 4.8s both; }
+.jk-d4 { animation: jk-fade .8s ease 6s both; }
+.jk-d5 { animation: jk-fade .8s ease 7.2s both; }
+.jk-d6 { animation: jk-fade .8s ease 8.4s both; }
+.jk-d7 { animation: jk-fade .6s ease 9.6s both; }
+.jk-d8 { animation: jk-fade .8s ease 10.4s both; }
+.jk-mark {
+  background-image: linear-gradient(var(--color-mark), var(--color-mark));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: jk-mark .8s ease 9.8s both;
+}
+.jk-caret {
+  display: inline-block; width: 8px; height: 16px; background: var(--color-ink);
+  vertical-align: -2px; animation: jk-caret 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jk-t1, .jk-t2, .jk-t3, .jk-t4, .jk-t5, .jk-t6, .jk-t7,
+  .jk-d1, .jk-d2, .jk-d3, .jk-d4, .jk-d5, .jk-d6, .jk-d7, .jk-d8,
+  .jk-mark, .jk-caret { animation: none; }
 }

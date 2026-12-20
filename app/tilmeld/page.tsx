@@ -16,12 +16,12 @@ type ApiErrorCode =
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "10px 14px",
-  fontFamily: "var(--font-source-sans, sans-serif)",
+  fontFamily: "var(--nf-ptserif), Georgia, serif",
   fontSize: "15px",
-  fontWeight: 300,
-  color: "#2C2C2C",
+  fontWeight: 400,
+  color: "#111111",
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E8E4DF",
+  border: "2px solid #111111",
   outline: "none",
   boxSizing: "border-box",
   borderRadius: 0,
@@ -29,10 +29,10 @@ const inputStyle: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = {
   display: "block",
-  fontFamily: "var(--font-source-sans, sans-serif)",
-  fontSize: "13px",
-  fontWeight: 500,
-  color: "#1D3A2F",
+  fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
+  fontSize: "14px",
+  fontWeight: 700,
+  color: "#111111",
   marginBottom: "6px",
 };
 
@@ -44,7 +44,7 @@ function errorMessage(code: ApiErrorCode): React.ReactNode {
           Der er allerede oprettet en konto med denne e-mail.{" "}
           <a
             href="https://app.journalklar.dk"
-            style={{ color: "#1D3A2F", borderBottom: "1px solid rgba(29,58,47,0.3)", textDecoration: "none" }}
+            style={{ color: "#111111", borderBottom: "1px solid #111111", textDecoration: "none" }}
           >
             Log ind her
           </a>
@@ -117,22 +117,22 @@ export default function TilmeldPage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "#F7F4EF" }}>
+    <main style={{ minHeight: "100vh", backgroundColor: "#FFFFFF" }}>
 
       {/* Minimal header — ingen fuld Nav på formularskærmbilleder */}
-      <div style={{ borderBottom: "1px solid #E8E4DF", padding: "20px 24px" }}>
+      <div style={{ borderBottom: "1px solid #8A8A8A", padding: "20px 24px" }}>
         <a
           href="/"
           style={{
-            fontFamily: "var(--font-source-serif, serif)",
+            fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
             fontSize: "19px",
-            fontWeight: 400,
-            color: "#1D3A2F",
+            fontWeight: 800,
+            color: "#111111",
             textDecoration: "none",
             letterSpacing: "-0.02em",
           }}
         >
-          JournalKla<span style={{ color: "#E04500" }}>r</span>
+          JournalKlar
         </a>
       </div>
 
@@ -141,22 +141,22 @@ export default function TilmeldPage() {
         {/* ─── Formular ─────────────────────────────────────────────── */}
         <>
             <p style={{
-              fontFamily: "var(--font-source-sans, sans-serif)",
+              fontFamily: "var(--nf-ptserif), Georgia, serif",
               fontSize: "11px",
-              fontWeight: 500,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#E04500",
+              fontWeight: 700,
+              letterSpacing: 0,
+              textTransform: "none",
+              color: "#111111",
               marginBottom: "12px",
             }}>
               Opret konto
             </p>
 
             <h1 style={{
-              fontFamily: "var(--font-source-serif, serif)",
+              fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
               fontSize: "clamp(26px, 3.5vw, 36px)",
-              fontWeight: 400,
-              color: "#1D3A2F",
+              fontWeight: 800,
+              color: "#111111",
               lineHeight: 1.2,
               marginBottom: "12px",
             }}>
@@ -164,10 +164,10 @@ export default function TilmeldPage() {
             </h1>
 
             <p style={{
-              fontFamily: "var(--font-source-sans, sans-serif)",
+              fontFamily: "var(--nf-ptserif), Georgia, serif",
               fontSize: "15px",
-              fontWeight: 300,
-              color: "#505050",
+              fontWeight: 400,
+              color: "#111111",
               lineHeight: 1.8,
               marginBottom: "40px",
             }}>
@@ -179,7 +179,7 @@ export default function TilmeldPage() {
               {/* E-mail */}
               <div style={{ marginBottom: "18px" }}>
                 <label htmlFor="email" style={labelStyle}>
-                  E-mail <span style={{ color: "#E04500" }}>*</span>
+                  E-mail <span style={{ color: "#111111" }}>*</span>
                 </label>
                 <input
                   id="email"
@@ -196,7 +196,7 @@ export default function TilmeldPage() {
               {/* Praksisnavn */}
               <div style={{ marginBottom: "18px" }}>
                 <label htmlFor="organizationName" style={labelStyle}>
-                  Praksisnavn <span style={{ color: "#E04500" }}>*</span>
+                  Praksisnavn <span style={{ color: "#111111" }}>*</span>
                 </label>
                 <input
                   id="organizationName"
@@ -209,10 +209,10 @@ export default function TilmeldPage() {
                   style={inputStyle}
                 />
                 <p style={{
-                  fontFamily: "var(--font-source-sans, sans-serif)",
+                  fontFamily: "var(--nf-ptserif), Georgia, serif",
                   fontSize: "12px",
-                  fontWeight: 300,
-                  color: "#8A8580",
+                  fontWeight: 400,
+                  color: "#595959",
                   marginTop: "5px",
                 }}>
                   Navnet på din klinik eller enkeltmandsvirksomhed
@@ -222,7 +222,7 @@ export default function TilmeldPage() {
               {/* Adgangskode */}
               <div style={{ marginBottom: "28px" }}>
                 <label htmlFor="password" style={labelStyle}>
-                  Adgangskode <span style={{ color: "#E04500" }}>*</span>
+                  Adgangskode <span style={{ color: "#111111" }}>*</span>
                 </label>
                 <input
                   id="password"
@@ -253,14 +253,14 @@ export default function TilmeldPage() {
                     width: "16px",
                     height: "16px",
                     flexShrink: 0,
-                    accentColor: "#1D3A2F",
+                    accentColor: "#111111",
                   }}
                 />
                 <span style={{
-                  fontFamily: "var(--font-source-sans, sans-serif)",
+                  fontFamily: "var(--nf-ptserif), Georgia, serif",
                   fontSize: "14px",
-                  fontWeight: 300,
-                  color: "#2C2C2C",
+                  fontWeight: 400,
+                  color: "#111111",
                   lineHeight: 1.7,
                 }}>
                   Jeg har læst og accepterer{" "}
@@ -269,8 +269,8 @@ export default function TilmeldPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      color: "#1D3A2F",
-                      borderBottom: "1px solid rgba(29,58,47,0.3)",
+                      color: "#111111",
+                      borderBottom: "1px solid #111111",
                       textDecoration: "none",
                     }}
                   >
@@ -297,14 +297,14 @@ export default function TilmeldPage() {
                     width: "16px",
                     height: "16px",
                     flexShrink: 0,
-                    accentColor: "#1D3A2F",
+                    accentColor: "#111111",
                   }}
                 />
                 <span style={{
-                  fontFamily: "var(--font-source-sans, sans-serif)",
+                  fontFamily: "var(--nf-ptserif), Georgia, serif",
                   fontSize: "14px",
-                  fontWeight: 300,
-                  color: "#2C2C2C",
+                  fontWeight: 400,
+                  color: "#111111",
                   lineHeight: 1.7,
                 }}>
                   Jeg accepterer{" "}
@@ -313,8 +313,8 @@ export default function TilmeldPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      color: "#1D3A2F",
-                      borderBottom: "1px solid rgba(29,58,47,0.3)",
+                      color: "#111111",
+                      borderBottom: "1px solid #111111",
                       textDecoration: "none",
                     }}
                   >
@@ -327,16 +327,16 @@ export default function TilmeldPage() {
               {/* Fejlbesked */}
               {state === "error" && apiError && (
                 <div style={{
-                  backgroundColor: "rgba(224,69,0,0.04)",
-                  border: "1px solid rgba(224,69,0,0.28)",
+                  backgroundColor: "#FFC24B",
+                  border: "2px solid #111111",
                   padding: "12px 16px",
                   marginBottom: "20px",
                 }}>
                   <p style={{
-                    fontFamily: "var(--font-source-sans, sans-serif)",
+                    fontFamily: "var(--nf-ptserif), Georgia, serif",
                     fontSize: "14px",
-                    fontWeight: 300,
-                    color: "#2C2C2C",
+                    fontWeight: 400,
+                    color: "#111111",
                     lineHeight: 1.65,
                     margin: 0,
                   }}>
@@ -351,14 +351,14 @@ export default function TilmeldPage() {
                 disabled={!canSubmit}
                 style={{
                   width: "100%",
-                  fontFamily: "var(--font-source-sans, sans-serif)",
-                  fontSize: "15px",
-                  fontWeight: 400,
+                  fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
+                  fontSize: "17px",
+                  fontWeight: 500,
                   padding: "15px 30px",
-                  backgroundColor: canSubmit ? "#1D3A2F" : "#E8E4DF",
-                  color: canSubmit ? "#FFFFFF" : "#8A8580",
+                  backgroundColor: canSubmit ? "#111111" : "#E4E4E4",
+                  color: canSubmit ? "#FFFFFF" : "#595959",
                   border: "none",
-                  borderRadius: 0,
+                  borderRadius: 4,
                   cursor: canSubmit ? "pointer" : "not-allowed",
                   lineHeight: 1.4,
                   display: "flex",
@@ -381,10 +381,10 @@ export default function TilmeldPage() {
               </button>
 
               <p style={{
-                fontFamily: "var(--font-source-sans, sans-serif)",
+                fontFamily: "var(--nf-ptserif), Georgia, serif",
                 fontSize: "13px",
-                fontWeight: 300,
-                color: "#8A8580",
+                fontWeight: 400,
+                color: "#595959",
                 textAlign: "center",
                 marginTop: "12px",
               }}>

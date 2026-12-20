@@ -1,21 +1,21 @@
 export default function BekraeftelsePage() {
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "#F7F4EF" }}>
+    <main style={{ minHeight: "100vh", backgroundColor: "#FFFFFF" }}>
 
       {/* Minimal header — samme som /tilmeld */}
-      <div style={{ borderBottom: "1px solid #E8E4DF", padding: "20px 24px" }}>
+      <div style={{ borderBottom: "1px solid #8A8A8A", padding: "20px 24px" }}>
         <a
           href="/"
           style={{
-            fontFamily: "var(--font-source-serif, serif)",
+            fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
             fontSize: "19px",
-            fontWeight: 400,
-            color: "#1D3A2F",
+            fontWeight: 800,
+            color: "#111111",
             textDecoration: "none",
             letterSpacing: "-0.02em",
           }}
         >
-          JournalKla<span style={{ color: "#E04500" }}>r</span>
+          JournalKlar
         </a>
       </div>
 
@@ -23,12 +23,12 @@ export default function BekraeftelsePage() {
 
         {/* Eyebrow */}
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "11px",
-          fontWeight: 500,
-          letterSpacing: "0.14em",
-          textTransform: "uppercase",
-          color: "#E04500",
+          fontWeight: 700,
+          letterSpacing: 0,
+          textTransform: "none",
+          color: "#111111",
           marginBottom: "12px",
         }}>
           Konto oprettet
@@ -36,10 +36,10 @@ export default function BekraeftelsePage() {
 
         {/* Heading */}
         <h1 style={{
-          fontFamily: "var(--font-source-serif, serif)",
+          fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
           fontSize: "clamp(28px, 3.5vw, 40px)",
-          fontWeight: 400,
-          color: "#1D3A2F",
+          fontWeight: 800,
+          color: "#111111",
           lineHeight: 1.2,
           marginBottom: "28px",
         }}>
@@ -48,10 +48,10 @@ export default function BekraeftelsePage() {
 
         {/* Body */}
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "16px",
-          fontWeight: 300,
-          color: "#505050",
+          fontWeight: 400,
+          color: "#111111",
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
@@ -60,10 +60,10 @@ export default function BekraeftelsePage() {
         </p>
 
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "16px",
-          fontWeight: 300,
-          color: "#505050",
+          fontWeight: 400,
+          color: "#111111",
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
@@ -72,8 +72,8 @@ export default function BekraeftelsePage() {
           <a
             href="https://app.journalklar.dk"
             style={{
-              color: "#1D3A2F",
-              borderBottom: "1px solid rgba(29,58,47,0.3)",
+              color: "#111111",
+              borderBottom: "1px solid #111111",
               textDecoration: "none",
             }}
           >
@@ -83,10 +83,10 @@ export default function BekraeftelsePage() {
         </p>
 
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "16px",
-          fontWeight: 300,
-          color: "#505050",
+          fontWeight: 400,
+          color: "#111111",
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
@@ -94,10 +94,10 @@ export default function BekraeftelsePage() {
         </p>
 
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "16px",
-          fontWeight: 300,
-          color: "#505050",
+          fontWeight: 400,
+          color: "#111111",
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
@@ -105,10 +105,10 @@ export default function BekraeftelsePage() {
         </p>
 
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "16px",
-          fontWeight: 300,
-          color: "#505050",
+          fontWeight: 400,
+          color: "#111111",
           lineHeight: 1.85,
           marginBottom: "0",
         }}>
@@ -119,30 +119,30 @@ export default function BekraeftelsePage() {
         {/* Sign-off */}
         <div style={{ marginTop: "40px" }}>
           <p style={{
-            fontFamily: "var(--font-source-sans, sans-serif)",
+            fontFamily: "var(--nf-ptserif), Georgia, serif",
             fontSize: "15px",
-            fontWeight: 300,
-            color: "#8A8580",
+            fontWeight: 400,
+            color: "#595959",
             lineHeight: 1.7,
             marginBottom: "16px",
           }}>
             Med venlig hilsen
           </p>
           <p style={{
-            fontFamily: "var(--font-source-serif, serif)",
+            fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
             fontSize: "17px",
-            fontWeight: 400,
-            color: "#1D3A2F",
+            fontWeight: 800,
+            color: "#111111",
             lineHeight: 1.4,
             marginBottom: "4px",
           }}>
             Lars Mullert Pedersen
           </p>
           <p style={{
-            fontFamily: "var(--font-source-sans, sans-serif)",
+            fontFamily: "var(--nf-ptserif), Georgia, serif",
             fontSize: "14px",
-            fontWeight: 300,
-            color: "#8A8580",
+            fontWeight: 400,
+            color: "#595959",
             lineHeight: 1.6,
           }}>
             Psykolog og grundlægger af JournalKlar
@@ -151,10 +151,10 @@ export default function BekraeftelsePage() {
 
         {/* PS */}
         <p style={{
-          fontFamily: "var(--font-source-sans, sans-serif)",
+          fontFamily: "var(--nf-ptserif), Georgia, serif",
           fontSize: "13px",
-          fontWeight: 300,
-          color: "#8A8580",
+          fontWeight: 400,
+          color: "#595959",
           lineHeight: 1.75,
           marginTop: "32px",
         }}>

@@ -1,39 +1,50 @@
+import Link from 'next/link'
 import MobileMenu from '@/components/sections/MobileMenu'
+
+const links = [
+  { label: 'Sådan virker det', href: '/saadan-virker-journalklar' },
+  { label: 'Tilgang', href: '/tilgang' },
+  { label: 'Sikkerhed', href: '/sikkerhed' },
+  { label: 'Bag om', href: '/om' },
+]
 
 export default function Nav() {
   return (
-    <nav className="sticky top-0 z-[500] bg-parchment/[0.94] backdrop-blur-[14px] border-b border-sand">
-      <div className="max-w-[1100px] mx-auto px-6 md:px-16 py-5 flex items-center justify-between">
+    <nav className="sticky top-0 z-[500] bg-ink text-white">
+      <div className="max-w-[1120px] mx-auto px-6 md:px-10 min-h-[72px] py-3 flex items-center justify-between gap-4">
 
-        <a href="/" className="font-serif text-evergreen text-[21px] font-normal tracking-[-0.02em]">
-          <span>JournalKla<span style={{ color: "#E04500" }}>r</span></span>
-        </a>
+        <Link href="/" className="font-grotesk text-[22px] font-extrabold tracking-[-0.02em] text-white">
+          JournalKlar
+        </Link>
 
-        <div className="flex items-center gap-6 md:gap-9">
-          <a href="/saadan-virker-journalklar" className="hidden md:block font-sans text-[14px] font-normal text-evergreen hover:text-evergreen transition-colors border-b pb-[2px]" style={{ borderColor: "#E04500" }}>
-            Sådan virker det
+        <div className="flex items-center gap-5 md:gap-8">
+          {links.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              className="hidden md:block font-grotesk text-[16px] font-normal text-white hover:underline underline-offset-4"
+            >
+              {label}
+            </a>
+          ))}
+          <a
+            href="https://app.journalklar.dk"
+            className="hidden md:block font-grotesk text-[16px] font-normal text-white hover:underline underline-offset-4"
+          >
+            Log ind
           </a>
-          <a href="/tilgang" className="hidden md:block font-sans text-[14px] font-normal text-evergreen hover:text-evergreen transition-colors">
-            Tilgang
-          </a>
-          <a href="/sikkerhed" className="hidden md:block font-sans text-[14px] font-normal text-evergreen hover:text-evergreen transition-colors">
-            Sikkerhed
-          </a>
-          <a href="/om" className="hidden md:block font-sans text-[14px] font-normal text-evergreen hover:text-evergreen transition-colors">
-            Bag om
-          </a>
-          <MobileMenu />
           <a
             href="/tilmeld"
             data-track="cta-tilmeld"
             data-location="nav"
-            className="inline-flex items-center bg-evergreen text-white font-sans text-[15px] font-normal px-[18px] py-[10px] hover:bg-[#152e23] transition-colors"
+            className="inline-flex items-center min-h-[44px] px-5 rounded-[4px] bg-mark text-ink font-grotesk text-[16px] font-medium hover:brightness-95 transition"
           >
             Start prøveperiode
           </a>
+          <MobileMenu />
         </div>
 
       </div>
     </nav>
-  );
+  )
 }

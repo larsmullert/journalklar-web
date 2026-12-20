@@ -14,7 +14,7 @@ export const metadata = {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-evergreen/60 mt-12 mb-5">
+    <h2 className="font-grotesk font-extrabold text-[26px] md:text-[30px] leading-[1.1] tracking-[-0.03em] text-ink mt-14 mb-5 border-t-2 border-ink pt-6">
       {children}
     </h2>
   );
@@ -23,9 +23,9 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 function SubHeading({ children, badge }: { children: React.ReactNode; badge?: string }) {
   return (
     <div className="flex items-center gap-3 mt-8 mb-3">
-      <span className="font-sans text-[14px] font-medium text-evergreen uppercase tracking-[0.06em]">{children}</span>
+      <span className="font-grotesk font-extrabold text-[19px] text-ink tracking-[-0.02em]">{children}</span>
       {badge && (
-        <span className="font-sans text-[11px] font-medium tracking-[0.08em] uppercase text-muted border border-sand px-2 py-0.5">
+        <span className="font-plexmono text-[12px] text-text-muted border border-ink px-2 py-0.5">
           {badge}
         </span>
       )}
@@ -35,7 +35,7 @@ function SubHeading({ children, badge }: { children: React.ReactNode; badge?: st
 
 function Body({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-sans text-[15px] font-light text-body leading-[1.85] mb-4">
+    <p className="font-ptserif text-[18px] text-ink leading-[1.65] mb-4">
       {children}
     </p>
   );
@@ -43,11 +43,9 @@ function Body({ children }: { children: React.ReactNode }) {
 
 function ContextHeading({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ marginTop: "48px", marginBottom: "24px", paddingBottom: "8px", borderBottom: "1px solid #E04500" }}>
-      <p style={{ fontSize: "11px", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#E04500", marginBottom: "8px" }}>
-        Gælder for
-      </p>
-      <h2 style={{ fontSize: "28px", fontWeight: 400, color: "#1D3A2F", fontFamily: "var(--font-source-sans, DM Sans, sans-serif)", margin: 0 }}>
+    <div className="mt-14 mb-6 border-t-2 border-ink pt-5">
+      <p className="font-plexmono text-[14px] text-text-muted m-0 mb-2">Gælder for</p>
+      <h2 className="m-0 font-grotesk font-extrabold text-[clamp(28px,3.4vw,40px)] leading-[1.08] tracking-[-0.035em] text-ink">
         {children}
       </h2>
     </div>
@@ -56,9 +54,9 @@ function ContextHeading({ children }: { children: React.ReactNode }) {
 
 function CookieRow({ name, description }: { name: string; description: string }) {
   return (
-    <div className="grid grid-cols-[160px_1fr] gap-4 py-3 border-b border-sand">
-      <code className="font-mono text-[13px] text-evergreen self-start pt-0.5">{name}</code>
-      <span className="font-sans text-[14px] font-light text-body leading-[1.7]">{description}</span>
+    <div className="grid grid-cols-[160px_1fr] gap-4 py-3 border-b border-rule-dark">
+      <code className="font-plexmono text-[13px] text-ink self-start pt-0.5">{name}</code>
+      <span className="font-ptserif text-[16px] text-ink leading-[1.6]">{description}</span>
     </div>
   );
 }
@@ -68,17 +66,17 @@ export default function CookiepolitikPage() {
     <>
       <Nav />
       <main>
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
+        <section className="bg-white">
+          <div className="max-w-[1120px] mx-auto px-6 md:px-10 pt-14 pb-20 md:pt-20 md:pb-[112px]">
             <div className="max-w-[680px]">
 
-              <h1 className="mb-6">Cookiepolitik</h1>
+              <h1 className="m-0 mb-8 text-ink font-grotesk font-extrabold text-[clamp(38px,5.2vw,72px)] leading-[1.02] tracking-[-0.045em]">Cookiepolitik</h1>
 
-              <p className="font-sans text-[17px] font-light text-body leading-[1.85] mb-4">
+              <p className="font-ptserif text-[20px] md:text-[22px] text-ink leading-[1.55] mb-4">
                 Vi forsøger at holde det enkelt. Denne side forklarer præcist hvilke cookies
                 journalklar.dk bruger, hvorfor, og hvad du kan gøre ved det.
               </p>
-              <p className="font-sans text-[15px] font-light text-body leading-[1.85] mb-0">
+              <p className="font-ptserif text-[18px] text-ink leading-[1.65] mb-0">
                 Cookies bruges KUN på journalklar.dk, marketingsitet.
                 app.journalklar.dk sætter ingen cookies og tracker ingen besøgende.
               </p>
@@ -93,7 +91,7 @@ export default function CookiepolitikPage() {
               <ContextHeading>journalklar.dk · marketingsitet</ContextHeading>
 
               <SubHeading badge="Altid aktiv">Nødvendige cookies</SubHeading>
-              <div className="border-t border-sand mb-4">
+              <div className="border-t border-rule-dark mb-4">
                 <CookieRow
                   name="jk_consent"
                   description="Gemmer dit cookievalg lokalt i din browser. Ingen data sendes til vores server. Udløber efter 12 måneder."
@@ -107,7 +105,7 @@ export default function CookiepolitikPage() {
                 fra, og hvor de forlader siden.
               </Body>
               <Body>
-                <strong className="font-medium text-evergreen">Vigtigt:</strong> Google Analytics 4 er ikke en traditionel databehandler vi har fuld
+                <strong className="font-bold text-ink">Vigtigt:</strong> Google Analytics 4 er ikke en traditionel databehandler vi har fuld
                 kontrol over. Google Ireland Limited er selvstændig dataansvarlig for en del af
                 de data de indsamler. Du accepterer dermed også Googles egne betingelser.
               </Body>
@@ -130,7 +128,7 @@ export default function CookiepolitikPage() {
 
               <ContextHeading>app.journalklar.dk · appen</ContextHeading>
               <SectionHeading>Hvad vi ikke gør</SectionHeading>
-              <ul className="font-sans text-[15px] font-light text-body leading-[1.85] space-y-1 list-none p-0 mb-4">
+              <ul className="font-ptserif text-[18px] text-ink leading-[1.65] space-y-1 list-none p-0 mb-4">
                 <li>— Vi bruger ikke cookies i JournalKlar-appen (app.journalklar.dk)</li>
                 <li>— Vi sælger ikke data til tredjeparter</li>
                 <li>— Vi bruger ikke cookies til at opbygge personprofiler</li>
@@ -150,16 +148,16 @@ export default function CookiepolitikPage() {
               </Body>
 
               <SectionHeading>Kontakt</SectionHeading>
-              <address className="font-sans text-[15px] font-light text-body leading-[1.85] not-italic">
+              <address className="font-ptserif text-[18px] text-ink leading-[1.65] not-italic">
                 Lars Mullert<br />
                 CVR: 35949542<br />
                 Anneberghøj 1,1 · 9000 Aalborg<br />
-                <a href="mailto:lars@journalklar.dk" className="text-evergreen border-b border-evergreen/30 hover:border-evergreen no-underline">
+                <a href="mailto:lars@journalklar.dk" className="text-ink underline underline-offset-4">
                   lars@journalklar.dk
                 </a>
               </address>
 
-              <p className="font-sans text-[13px] font-light text-muted mt-12">
+              <p className="font-plexmono text-[13px] text-text-muted mt-12">
                 Sidst opdateret: Maj 2026
               </p>
 

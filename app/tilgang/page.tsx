@@ -1,6 +1,19 @@
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import SectionLabel from "@/components/ui/SectionLabel";
+import {
+  WRAP,
+  SECTION_Y,
+  MONO,
+  H1,
+  H2,
+  H2_SMALL,
+  LEAD,
+  BODY,
+  Marker,
+  Columns,
+  NumberCard,
+  Row,
+} from "@/components/pages/blocks";
 
 export const metadata = {
   title: "AI og journalføring: psykologens ansvar",
@@ -16,19 +29,6 @@ export const metadata = {
     url: "https://www.journalklar.dk/tilgang",
   },
 };
-
-function Rule() {
-  return <hr className="border-none border-t border-sand m-0" />;
-}
-
-function ArrowRight({ color = "currentColor" }: { color?: string }) {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <line x1="1" y1="6" x2="11" y2="6" stroke={color} strokeWidth="1.3"/>
-      <polyline points="7.5,2.5 11,6 7.5,9.5" stroke={color} strokeWidth="1.3" fill="none"/>
-    </svg>
-  );
-}
 
 // ─── Data ───────────────────────────────────────────────────────────────
 
@@ -66,320 +66,255 @@ export default function TilgangPage() {
     <>
       <Nav />
       <main>
-
-        {/* ── 1. Hero ─────────────────────────────────────────────── */}
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[90px] md:px-16">
-          <div className="max-w-[1100px] mx-auto grid grid-cols-1 gap-10 md:grid-cols-[3fr_2fr] md:gap-14 items-stretch">
-
-            {/* Left: copy */}
-            <div className="flex flex-col justify-center">
-              <SectionLabel>JournalKlars tilgang</SectionLabel>
-              <h1 className="max-w-[560px] mb-5">
-                AI må gerne hjælpe med journalføring, men ikke alt bør automatiseres.
-              </h1>
-              <p className="font-sans text-[16px] font-light text-body max-w-[480px] leading-[1.85] mb-4">
-                JournalKlar er bygget ud fra et enkelt fagligt standpunkt: AI kan godt hjælpe psykologer med struktur, overblik og formulering, men den første faglige selektion skal blive hos psykologen.
+        {/* 1. Åbning */}
+        <section className="bg-white">
+          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-9`}>
+            <div className={`${MONO} text-[14px] text-text-muted`}>JournalKlars tilgang</div>
+            <h1 className={`${H1} max-w-[1040px]`}>
+              AI må gerne hjælpe med journalføring, men <Marker>ikke alt bør automatiseres.</Marker>
+            </h1>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:gap-16 max-w-[1040px]">
+              <p className={LEAD}>
+                JournalKlar er bygget ud fra et enkelt fagligt standpunkt: AI kan godt hjælpe psykologer med struktur,
+                overblik og formulering, men den første faglige selektion skal blive hos psykologen.
               </p>
-              <p className="font-sans text-[16px] font-light text-body max-w-[480px] leading-[1.85] mb-8">
-                Derfor optager JournalKlar ikke sessionen. Værktøjet transskriberer ikke samtalen. Det starter med dine egne noter efter sessionen.
+              <p className={`${BODY} border-l-4 border-ink pl-5`}>
+                Derfor optager JournalKlar ikke sessionen. Værktøjet transskriberer ikke samtalen. Det starter med dine
+                egne noter efter sessionen.
               </p>
-            </div>
-
-            {/* Right: statement card */}
-            <div className="flex items-center justify-start md:justify-center">
-              <div className="bg-evergreen px-9 py-10 w-full max-w-[300px]">
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-parchment/70 mb-7">
-                  Arbejdsdelingen
-                </div>
-                <div className="font-serif text-[28px] font-normal text-parchment leading-[1.35] tracking-[-0.01em]">
-                  Din vurdering.
-                </div>
-                <div className="font-serif text-[28px] font-normal text-parchment/70 leading-[1.35] tracking-[-0.01em] mb-7">
-                  Vores struktur.
-                </div>
-                <div className="w-8 h-px bg-parchment/20 mb-6" />
-                <p className="font-sans text-[13px] font-light text-parchment/90 leading-[1.7] m-0">
-                  Psykologens faglige skøn er første led. Ikke et efterbehandlingstrin.
-                </p>
-                <p className="font-sans text-[13px] font-light text-parchment/90 leading-[1.7] mt-4 mb-0">
-                  Det er arbejdsdelingen mellem en psykolog og en dygtig sekretær. Sekretæren vælger intet for dig og skriver intet, du ikke har sagt. Sekretæren tager det, du har vurderet, og sætter det rigtigt op. Den faglige selektion bliver hos dig. Opsætningen bliver vores.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* ── 2. To legitime AI-veje ──────────────────────────────── */}
-        <section className="bg-sand py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>To AI-veje</SectionLabel>
-            <h2 className="max-w-[520px]">Der findes mere end én måde at bruge AI i journalføring.</h2>
-
-            <div className="mt-9 max-w-[760px]">
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Mange AI-værktøjer til sundhedsfaglig dokumentation starter med at optage eller transskribere samtalen. Psykologen får derefter et færdigt forslag, som kan redigeres bagefter.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Det er en effektiv arbejdsgang, og vi forstår godt, hvorfor den er tiltrækkende.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Når næste klient venter, og journalen kan være klar på få minutter, er det svært ikke at se værdien.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-8">
-                JournalKlar bygger bare på en anden præmis.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                I psykologisk praksis handler journalføring ikke kun om at fastholde, hvad der blev sagt. Det handler også om at vurdere, hvad der var fagligt relevant. Hvad der skal med. Hvad der skal udelades. Hvad der skal formuleres nøgternt, præcist og forsvarligt.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-10">
-                Den vurdering bør ikke starte i en transskription. Den bør starte hos psykologen.
-              </p>
-
-              {/* Callout */}
-              <div className="border border-sand bg-white px-7 py-6">
-                <p className="font-sans text-[15px] font-light text-evergreen leading-[1.75] m-0">
-                  JournalKlar er ikke et argument mod AI. Det er et argument for at bruge AI på en måde, hvor psykologens faglige skøn bliver ved med at være første led.
-                </p>
-              </div>
             </div>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 3. Faglig efterbehandling ───────────────────────────── */}
-        <section className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Faglig efterbehandling</SectionLabel>
-            <h2 className="max-w-[600px]">
-              Det vigtigste arbejde sker ikke nødvendigvis i selve formuleringen.{" "}
-              <span className="italic text-evergreen/60">Det sker i udvælgelsen.</span>
+        {/* 2. To AI-veje */}
+        <section className="bg-ink text-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <h2 className={`${H2} text-white max-w-[980px]`}>
+              Der findes mere end én måde at bruge AI i journalføring.
             </h2>
-
-            <div className="mt-9 max-w-[760px]">
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Efter en session ved psykologen mere, end der kan stå i journalen.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Der har været ord, pauser, skift i kontakt, affekt, undgåelser, timing, kropslig uro, tilbageholdenhed, fremskridt, gentagelser og små forskydninger, som først får betydning, når de holdes op imod forløbet som helhed.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-8">
-                Ikke alt skal journalføres.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-10">
-                Noget er klinisk centralt. Noget er kontekst. Noget er vigtigt i relationen, men ikke nødvendigvis relevant i journalen. Noget skal formuleres varsomt. Noget skal udelades.
-              </p>
-
-              {/* Pull quote */}
-              <blockquote className="my-8 bg-evergreen px-8 py-7 border-0 m-0">
-                <p className="font-serif text-[20px] font-normal text-parchment leading-[1.6] tracking-[-0.01em] m-0 mb-2">
-                  Det er dig, der destillerer.
+            <Columns>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>
+                  Mange AI-værktøjer til sundhedsfaglig dokumentation starter med at optage eller transskribere
+                  samtalen. Psykologen får derefter et færdigt forslag, som kan redigeres bagefter.
                 </p>
-                <p className="font-serif text-[20px] font-normal text-parchment leading-[1.6] tracking-[-0.01em] m-0 mb-2">
-                  Det er dig, der vælger.
+                <p className={BODY}>Det er en effektiv arbejdsgang, og vi forstår godt, hvorfor den er tiltrækkende.</p>
+                <p className={BODY}>
+                  Når næste klient venter, og journalen kan være klar på få minutter, er det svært ikke at se værdien.
                 </p>
-                <p className="font-serif text-[20px] font-normal text-parchment leading-[1.6] tracking-[-0.01em] m-0">
-                  Det er dig, der foretager den første faglige bearbejdning.
+                <p className={BODY}>JournalKlar bygger bare på en anden præmis.</p>
+              </div>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>
+                  I psykologisk praksis handler journalføring ikke kun om at fastholde, hvad der blev sagt. Det handler
+                  også om at vurdere, hvad der var fagligt relevant. Hvad der skal med. Hvad der skal udelades. Hvad der
+                  skal formuleres nøgternt, præcist og forsvarligt.
                 </p>
-              </blockquote>
-
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5 mt-10">
-                JournalKlar hjælper først bagefter. Når du har skrevet eller indtalt dine egne noter, kan systemet hjælpe med at strukturere dem til et journaludkast.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Det er ikke fordi AI ikke kan formulere. Det kan den godt.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85]">
-                Spørgsmålet er, hvem der skal vælge, hvad der er værd at formulere.
-              </p>
-            </div>
+                <p className={`${MONO} text-[15px] leading-[1.6] text-text-soft border-t border-rule-dark pt-4`}>
+                  JournalKlar er ikke et argument mod AI. Det er et argument for at bruge AI på en måde, hvor
+                  psykologens faglige skøn bliver ved med at være første led.
+                </p>
+              </div>
+            </Columns>
+            <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(28px,3.6vw,48px)] leading-[1.1] tracking-[-0.035em]">
+              Den vurdering bør ikke starte i en transskription. <Marker dark>Den bør starte hos psykologen.</Marker>
+            </p>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 4. Ingen optagelse ──────────────────────────────────── */}
-        <section className="bg-sand py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Ingen optagelse</SectionLabel>
-            <h2 className="max-w-[480px]">Vi har ikke bygget JournalKlar til at lytte med.</h2>
-
-            <div className="mt-9 max-w-[720px]">
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                JournalKlar optager ikke sessionen. Det er ikke en teknisk begrænsning. Det er et bevidst valg.
+        {/* 3. Faglig efterbehandling */}
+        <section className="bg-grey-200">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <h2 className={`${H2} text-ink max-w-[1000px]`}>
+              Det vigtigste arbejde sker ikke nødvendigvis i selve formuleringen. Det sker i udvælgelsen.
+            </h2>
+            <Columns>
+              <p className={BODY}>
+                Efter en session ved psykologen mere, end der kan stå i journalen. Der har været ord, pauser, skift i
+                kontakt, affekt, undgåelser, timing, kropslig uro, tilbageholdenhed, fremskridt, gentagelser og små
+                forskydninger, som først får betydning, når de holdes op imod forløbet som helhed.
               </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Den psykologiske samtale er et fortroligt rum. Ikke bare fordi der bliver sagt følsomme ting, men fordi rummet i sig selv er en del af arbejdet.
+              <p className={BODY}>
+                Ikke alt skal journalføres. Noget er klinisk centralt. Noget er kontekst. Noget er vigtigt i relationen,
+                men ikke nødvendigvis relevant i journalen. Noget skal formuleres varsomt. Noget skal udelades.
               </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Når et system optager hele samtalen, bliver alt potentielt til data: det relevante, det irrelevante, det foreløbige, det sårbare, det misforståelige og det, som aldrig skulle have været journalført.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                JournalKlar arbejder med mindre.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Det arbejder kun med det, psykologen selv vælger at skrive eller indtale efter sessionen.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Det er ikke det samme som at optage sessionen. Diktering sker efter sessionen er slut: det er psykologens egne ord, ikke en optagelse af det fortrolige rum.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-12">
-                Det betyder, at den første afgrænsning sker før AI-behandlingen, ikke bagefter.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-12">
-                Det samme gælder for klientoplysninger generelt: JournalKlar behandler dem i det tidsrum det tager at generere udkastet. Ikke længere.
-              </p>
+            </Columns>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <NumberCard n="#1" tone="mark">
+                Det er dig, der destillerer.
+              </NumberCard>
+              <NumberCard n="#2" tone="ink">
+                Det er dig, der vælger.
+              </NumberCard>
+              <NumberCard n="#3" tone="outline">
+                Det er dig, der foretager den første faglige bearbejdning.
+              </NumberCard>
             </div>
+            <Columns>
+              <p className={BODY}>
+                JournalKlar hjælper først bagefter. Når du har skrevet eller indtalt dine egne noter, kan systemet
+                hjælpe med at strukturere dem til et journaludkast.
+              </p>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>Det er ikke fordi AI ikke kan formulere. Det kan den godt.</p>
+                <p className={BODY}>Spørgsmålet er, hvem der skal vælge, hvad der er værd at formulere.</p>
+              </div>
+            </Columns>
+          </div>
+        </section>
 
-            <p className="font-sans text-[14px] font-light text-muted max-w-[680px]">
+        {/* 4. Ingen optagelse */}
+        <section className="bg-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <h2 className={`${H2} text-ink max-w-[900px]`}>Vi har ikke bygget JournalKlar til at lytte med.</h2>
+            <Columns>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>
+                  JournalKlar optager ikke sessionen. Det er ikke en teknisk begrænsning. Det er et bevidst valg.
+                </p>
+                <p className={BODY}>
+                  Den psykologiske samtale er et fortroligt rum. Ikke bare fordi der bliver sagt følsomme ting, men
+                  fordi rummet i sig selv er en del af arbejdet.
+                </p>
+                <p className={BODY}>
+                  Når et system optager hele samtalen, bliver alt potentielt til data: det relevante, det irrelevante,
+                  det foreløbige, det sårbare, det misforståelige og det, som aldrig skulle have været journalført.
+                </p>
+                <p className={BODY}>JournalKlar arbejder med mindre.</p>
+              </div>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>
+                  Det arbejder kun med det, psykologen selv vælger at skrive eller indtale efter sessionen.
+                </p>
+                <p className={BODY}>
+                  Det er ikke det samme som at optage sessionen. Diktering sker efter sessionen er slut: det er
+                  psykologens egne ord, ikke en optagelse af det fortrolige rum.
+                </p>
+                <p className={BODY}>
+                  Det betyder, at den første afgrænsning sker før AI-behandlingen, ikke bagefter.
+                </p>
+                <p className={BODY}>
+                  Det samme gælder for klientoplysninger generelt: JournalKlar behandler dem i det tidsrum det tager at
+                  generere udkastet. Ikke længere.
+                </p>
+              </div>
+            </Columns>
+            <p className={`${MONO} text-[16px] leading-[1.6] border-l-4 border-ink pl-5 max-w-[680px] m-0`}>
               Det er ikke kun et datasikkerhedsvalg. Det er et fagligt valg.
             </p>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 5. Sådan er JournalKlar bygget ──────────────────────── */}
-        <section className="bg-sand py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>JournalKlar i Praksis</SectionLabel>
-            <h2 className="max-w-[480px]">Sådan er JournalKlar instrueret.</h2>
-
-            <div className="mt-9 max-w-[680px]">
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-0">
-                Når du sender dine noter til JournalKlar, modtager systemet ikke bare dine noter. Det modtager også præcise faglige instruktioner der beskriver hvad JournalKlar skal gøre, hvad det ikke må gøre og hvilke principper der styrer outputtet.
-              </p>
+        {/* 5. Sådan er JournalKlar instrueret */}
+        <section className="bg-grey-200">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <h2 className={`${H2} text-ink max-w-[900px]`}>Sådan er JournalKlar instrueret.</h2>
+            <p className={`${LEAD} max-w-[820px]`}>
+              Når du sender dine noter til JournalKlar, modtager systemet ikke bare dine noter. Det modtager også præcise
+              faglige instruktioner der beskriver hvad JournalKlar skal gøre, hvad det ikke må gøre og hvilke principper
+              der styrer outputtet.
+            </p>
+            <div className="flex flex-col">
+              <Row title="Kollegatesten">
+                JournalKlar skriver efter ét spørgsmål: hvad ville en kollega have brug for at vide, hvis de skulle
+                overtage behandlingen af denne klient i morgen? Hverken mere eller mindre.
+              </Row>
+              <Row title="Klientgenkendelighed">
+                Klientens egne ord og udtryk bevares. Ikke omskrives til klinisk sprog.
+              </Row>
+              <Row title="Bøjning: ikke oversættelse">
+                JournalKlar må gerne bøje dine ord fra talesprog til skriftsprog. Det må ikke oversætte din kliniske
+                vurdering til noget andet.
+              </Row>
+              <Row title="Markering af mangler">
+                <p className="m-0 mb-4">
+                  Nogle oplysninger er juridisk nødvendige. Informeret samtykke. Grundlag for videregivelse. Stamdata.
+                  Mangler de, markerer JournalKlar det tydeligt med [MANGLER]: det kræver din aktive stillingtagen.
+                </p>
+                <p className="m-0">
+                  Andre oplysninger indgår typisk i en session, men fraværet kan være et bevidst fagligt valg. En faglig
+                  vurdering. En behandlingsplan-status. Her skriver JournalKlar [IKKE I DINE NOTER]: ikke som en fejl,
+                  men som en påmindelse. Du afgør om det skal med.
+                </p>
+              </Row>
+              <div className="border-t-2 border-ink" />
             </div>
-
-            <div className="mt-14 max-w-[680px] flex flex-col" style={{ gap: 32 }}>
-
-              <div>
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange" style={{ marginBottom: 8 }}>
-                  Kollegatesten
-                </div>
-                <p className="font-sans text-[16px] font-normal text-body leading-[1.85] m-0">
-                  JournalKlar skriver efter ét spørgsmål: hvad ville en kollega have brug for at vide, hvis de skulle overtage behandlingen af denne klient i morgen? Hverken mere eller mindre.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange" style={{ marginBottom: 8 }}>
-                  Klientgenkendelighed
-                </div>
-                <p className="font-sans text-[16px] font-normal text-body leading-[1.85] m-0">
-                  Klientens egne ord og udtryk bevares. Ikke omskrives til klinisk sprog.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange" style={{ marginBottom: 8 }}>
-                  Bøjning: ikke oversættelse
-                </div>
-                <p className="font-sans text-[16px] font-normal text-body leading-[1.85] m-0">
-                  JournalKlar må gerne bøje dine ord fra talesprog til skriftsprog. Det må ikke oversætte din kliniske vurdering til noget andet.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange" style={{ marginBottom: 8 }}>
-                  Markering af mangler
-                </div>
-                <p className="font-sans text-[16px] font-normal text-body leading-[1.85] mb-5">
-                  Nogle oplysninger er juridisk nødvendige. Informeret samtykke. Grundlag for videregivelse. Stamdata. Mangler de, markerer JournalKlar det tydeligt med [MANGLER]: det kræver din aktive stillingtagen.
-                </p>
-                <p className="font-sans text-[16px] font-normal text-body leading-[1.85] m-0">
-                  Andre oplysninger indgår typisk i en session, men fraværet kan være et bevidst fagligt valg. En faglig vurdering. En behandlingsplan-status. Her skriver JournalKlar [IKKE I DINE NOTER]: ikke som en fejl, men som en påmindelse. Du afgør om det skal med.
-                </p>
-              </div>
-
-            </div>
-
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 6. Standpunktet ─────────────────────────────────────── */}
-        <section className="bg-evergreen py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Standpunktet</SectionLabel>
-            <h2 className="max-w-[480px] text-parchment">
-              Vi vil gerne bruge AI.{" "}
-              <span className="italic text-parchment/60">Bare ikke ukritisk.</span>
+        {/* 6. Standpunktet */}
+        <section className="bg-ink text-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <h2 className={`${H2} text-white max-w-[980px]`}>
+              Vi vil gerne bruge AI. <Marker dark>Bare ikke ukritisk.</Marker>
             </h2>
+            <Columns>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>JournalKlar er bygget, fordi AI kan gøre noget reelt nyttigt for psykologer.</p>
+                <p className={BODY}>
+                  Det kan spare tid. Det kan skabe struktur. Det kan mindske friktion i en dokumentationsopgave, som
+                  mange oplever som tung, gentagende og svær at få gjort ordentligt i en travl hverdag.
+                </p>
+                <p className={`${BODY} font-bold`}>Men effektivitet er ikke et neutralt mål.</p>
+                <p className={BODY}>
+                  Når et værktøj gør det meget let at sige &quot;godt nok&quot;, skal vi være særligt opmærksomme på,
+                  hvilke dele af arbejdet der bliver lettere at springe over.
+                </p>
+              </div>
+              <div className="flex flex-col gap-5">
+                <p className={BODY}>
+                  I journalføring er den faglige efterbehandling ikke en luksus. Den er en del af arbejdet.
+                </p>
+                <p className={BODY}>
+                  Derfor har vi bygget JournalKlar sådan, at AI først kommer ind efter psykologens egen selektion.
+                </p>
+                <p className={BODY}>
+                  Ikke for at gøre journalføring automatisk. <strong>Men for at gøre det lettere at gøre ordentligt.</strong>
+                </p>
+              </div>
+            </Columns>
+            <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(26px,3.2vw,44px)] leading-[1.12] tracking-[-0.035em]">
+              Outputtet fra JournalKlar er altid et journaludkast. Ikke en journal. Ikke en vurdering. Ikke en beslutning.
+            </p>
+          </div>
+        </section>
 
-            <div className="mt-9 max-w-[760px]">
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                JournalKlar er bygget, fordi AI kan gøre noget reelt nyttigt for psykologer.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                Det kan spare tid. Det kan skabe struktur. Det kan mindske friktion i en dokumentationsopgave, som mange oplever som tung, gentagende og svær at få gjort ordentligt i en travl hverdag.
-              </p>
-              <p className="font-sans text-[15px] font-normal text-parchment leading-[1.85] mb-5">
-                Men effektivitet er ikke et neutralt mål.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                Når et værktøj gør det meget let at sige "godt nok", skal vi være særligt opmærksomme på, hvilke dele af arbejdet der bliver lettere at springe over.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                I journalføring er den faglige efterbehandling ikke en luksus. Den er en del af arbejdet.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                Derfor har vi bygget JournalKlar sådan, at AI først kommer ind efter psykologens egen selektion.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                Ikke for at gøre journalføring automatisk.{" "}
-                <span className="font-normal text-parchment">Men for at gøre det lettere at gøre ordentligt.</span>
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-12">
-                Outputtet fra JournalKlar er altid et journaludkast. Ikke en journal. Ikke en vurdering. Ikke en beslutning.
-              </p>
-
-              {/* Signature card */}
-              <div className="border border-parchment/20 bg-white px-7 py-7 max-w-[400px]">
-                <div className="font-serif text-[17px] font-normal text-evergreen tracking-[-0.01em] mb-2">
-                  JournalKlar
-                </div>
-                <div className="font-sans text-[14px] font-light text-muted">
-                  Din vurdering. Vores struktur.
-                </div>
+        {/* 7. Arbejdsdelingen */}
+        <section className="bg-mark text-ink">
+          <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8 md:flex-row md:items-end md:gap-16`}>
+            <div className="md:flex-[1.3_1_560px] flex flex-col gap-5">
+              <div className={`${MONO} text-[14px]`}>Arbejdsdelingen</div>
+              <div className="font-grotesk font-extrabold text-[clamp(44px,5.4vw,76px)] leading-[0.98] tracking-[-0.045em]">
+                Din vurdering.
+                <br />
+                Vores struktur.
               </div>
             </div>
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* ── 7. Videre læsning ───────────────────────────────────── */}
-        <section className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Videre læsning</SectionLabel>
-            <h2 className="max-w-[440px]">Undersøg selv, hvordan JournalKlar er bygget.</h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-              {videreLinks.map(({ title, text, linkText, href }) => (
-                <a
-                  key={title}
-                  href={href}
-                  className="group border border-sand bg-white [border-top:2px_solid_rgba(29,58,47,0.2)] p-6 md:p-8 flex flex-col justify-between gap-6"
-                >
-                  <div>
-                    <div className="font-sans text-[15px] font-normal text-evergreen mb-3">{title}</div>
-                    <p className="font-sans text-[14px] font-light text-body leading-[1.7] m-0">{text}</p>
-                  </div>
-                  <div className="flex items-center gap-[8px] font-sans text-[13px] font-normal text-evergreen border-b border-evergreen/20 pb-[2px] self-start group-hover:border-evergreen transition-colors">
-                    {linkText}
-                    <ArrowRight />
-                  </div>
-                </a>
-              ))}
+            <div className="md:flex-[1_1_380px] flex flex-col gap-4">
+              <p className={BODY}>Psykologens faglige skøn er første led. Ikke et efterbehandlingstrin.</p>
+              <p className={BODY}>
+                Det er arbejdsdelingen mellem en psykolog og en dygtig sekretær. Sekretæren vælger intet for dig og
+                skriver intet, du ikke har sagt. Sekretæren tager det, du har vurderet, og sætter det rigtigt op. Den
+                faglige selektion bliver hos dig. Opsætningen bliver vores.
+              </p>
             </div>
           </div>
         </section>
 
+        {/* 8. Videre læsning */}
+        <section className="bg-white">
+          <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-7`}>
+            <h2 className={H2_SMALL}>Undersøg selv, hvordan JournalKlar er bygget.</h2>
+            <div className="flex flex-col">
+              {videreLinks.map(({ title, text, linkText, href }) => (
+                <Row key={title} title={title} href={href} linkText={linkText}>
+                  {text}
+                </Row>
+              ))}
+              <div className="border-t-2 border-ink" />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
