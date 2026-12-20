@@ -12,7 +12,7 @@ Det betyder ikke nødvendigvis, at der er tale om dramatisk anderledes krav. Men
 
 Denne artikel gennemgår, hvad bekendtgørelsen faktisk kræver. Ikke mere, ikke mindre.
 
-En vigtig præcisering inden vi begynder: Styrelsen for Patientsikkerhed arbejder på en fagspecifik vejledning til psykologer. Per maj 2026 er denne vejledning endnu ikke udgivet. De fortolkninger der gives nedenfor, er baseret direkte på bekendtgørelsens ordlyd. Hvor noget er en rimelig fortolkning snarere end et klart krav, er det markeret.
+En vigtig præcisering inden vi begynder: Styrelsen for Patientsikkerhed arbejder på en fagspecifik vejledning til psykologer. Pr. december 2026 er denne vejledning endnu ikke udgivet. De fortolkninger der gives nedenfor, er baseret direkte på bekendtgørelsens ordlyd. Hvor noget er en rimelig fortolkning snarere end et klart krav, er det markeret.
 
 ---
 

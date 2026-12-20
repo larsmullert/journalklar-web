@@ -174,16 +174,16 @@ export default function OmPage() {
         <section className="bg-grey-200">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <h2 className={`${H2_SMALL} max-w-[1000px]`}>
-              Vi er blevet dårligere til at finde vej, fordi vi bruger GPS. Vi er blevet dårligere til hovedregning, fordi vi bruger lommeregner.
+              Hvad sker der med en faglighed, vi holder op med at bruge?
             </h2>
             <Columns>
               <div className="flex flex-col gap-5">
                 <p className={BODY}>Det er ikke et argument mod teknologi. Men det er et spørgsmål vi bør stille til AI i psykologers journalarbejde.</p>
-                <p className={BODY}>En klassisk tech-founder ser journalføring som et effektiviseringsproblem, der gælder alle sundhedsfagpersoner. Jeg kan ikke sige, hvad der er rigtigt for andre fag, men for psykologer er efterbehandlingen af en session (der hvor du samler op, udvælger og formulerer din forståelse af klienten) ikke sekretærarbejde. Det er faglig efterbehandling. Det er en faglig muskel, vi ikke bevidst bør lade sygne hen.</p>
+                <p className={BODY}>Journalføring bliver ofte set som et effektiviseringsproblem, der er ens for alle sundhedsfag. Jeg kan ikke sige, hvad der er rigtigt for andre fag, men for psykologer er efterbehandlingen af en session (der hvor du samler op, udvælger og formulerer din forståelse af klienten) ikke sekretærarbejde. Det er faglig efterbehandling. Det er en faglig muskel, vi ikke bevidst bør lade sygne hen.</p>
               </div>
               <div className="flex flex-col gap-5">
                 <p className="m-0 font-grotesk font-extrabold text-[clamp(24px,2.6vw,34px)] leading-[1.15] tracking-[-0.03em]">
-                  Derfor starter JournalKlar med dine egne noter. Ikke med en optagelse.
+                  Derfor starter JournalKlar med dine egne noter.
                 </p>
               </div>
             </Columns>

@@ -53,7 +53,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Hvorfor starter JournalKlar med mine egne noter og ikke en optagelse af sessionen?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Fordi den faglige efterbehandling af en session, der hvor du samler op, udvælger og formulerer din forståelse af klienten og samtalen, ikke bør outsources til en algoritme. Hvis AI'en optager og transskriberer samtalen og derefter udvælger det vigtige, risikerer du at blive passiv redaktør af en maskines forståelse. JournalKlar starter med dit faglige skøn. Ikke med en optagelse." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Fordi den faglige efterbehandling af en session, der hvor du samler op, udvælger og formulerer din forståelse af klienten og samtalen, ikke bør outsources til en algoritme. Hvis AI'en optager og transskriberer samtalen og derefter udvælger det vigtige, risikerer du at blive passiv redaktør af en maskines forståelse. Derfor starter JournalKlar med dit faglige skøn." },
     },
     // Journalføringskrav og BEK 1361/2025
     {
@@ -74,7 +74,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Vejledningen til de nye journalføringskrav er forsinket. Hvad gælder i mellemtiden?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Fra 1. januar 2026 gælder den nye journalføringsbekendtgørelse. Den fagspecifikke vejledning fra Styrelsen for Patientsikkerhed er dog forsinket. Dansk Psykologforening anbefaler at journalføre som hidtil og altid journalføre ved tvivl. JournalKlar er bygget til at understøtte bekendtgørelsens krav som de foreligger nu." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Fra 1. januar 2026 gælder den nye journalføringsbekendtgørelse. Den fagspecifikke vejledning fra Styrelsen for Patientsikkerhed er dog forsinket og er pr. december 2026 ikke udgivet. Dansk Psykologforening anbefaler at journalføre som hidtil og altid journalføre ved tvivl. JournalKlar er bygget til at understøtte bekendtgørelsens krav som de foreligger nu." },
     },
     // Data, sikkerhed og fortrolighed
     {
@@ -100,7 +100,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Hvordan adskiller JournalKlar sig fra at bruge ChatGPT?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tre afgørende forskelle. For det første er ChatGPT, Gemini, Claude og lignende generelle AI-tjenester ikke bygget til sundhedsfaglig dokumentation. Der er ingen databehandleraftale, ingen journalspecifik struktur og ingen markering af manglende oplysninger. For det andet bruger generelle AI-tjenester som udgangspunkt dine input til at forbedre modellerne. Det er grunden til at det ikke er lovligt at indtaste klientoplysninger i dem. I JournalKlar er det kontraktuelt fastsat at input ikke bruges til træning. For det tredje gemmer JournalKlar ikke klientindhold efter generering. Generelle AI-tjenester gemmer samtalerne." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Tre forskelle. Generelle AI-tjenester som ChatGPT og Gemini er ikke bygget til journalføring: der er ingen journalstruktur og ingen markering af mangler, og i de almindelige udgaver ingen databehandleraftale. Uden databehandleraftale må du ikke indtaste klientoplysninger. Nogle af tjenesterne bruger også som udgangspunkt dit input til at forbedre deres modeller. JournalKlar bruger selv en sprogmodel, Claude fra Anthropic, men via AWS i EU, med databehandleraftale og et kontraktligt forbud mod træning på dit input. Og JournalKlar gemmer ikke klientindhold efter generering." },
     },
     // Arbejdsgang i praksis
     {
@@ -231,7 +231,7 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Hvorfor starter JournalKlar med mine egne noter og ikke en optagelse af sessionen?",
-        a: "Fordi den faglige efterbehandling af en session, der hvor du samler op, udvælger og formulerer din forståelse af klienten og samtalen, ikke bør outsources til en algoritme. Hvis AI'en optager og transskriberer samtalen og derefter udvælger det vigtige, risikerer du at blive passiv redaktør af en maskines forståelse. JournalKlar starter med dit faglige skøn. Ikke med en optagelse.",
+        a: "Fordi den faglige efterbehandling af en session, der hvor du samler op, udvælger og formulerer din forståelse af klienten og samtalen, ikke bør outsources til en algoritme. Hvis AI'en optager og transskriberer samtalen og derefter udvælger det vigtige, risikerer du at blive passiv redaktør af en maskines forståelse. Derfor starter JournalKlar med dit faglige skøn.",
       },
     ],
   },
@@ -274,7 +274,7 @@ const categories: FAQCategory[] = [
         q: "Vejledningen til de nye journalføringskrav er forsinket. Hvad gælder i mellemtiden?",
         a: (
           <>
-            Fra 1. januar 2026 gælder den nye journalføringsbekendtgørelse. Den fagspecifikke vejledning fra Styrelsen for Patientsikkerhed er dog forsinket. Dansk Psykologforening anbefaler at journalføre som hidtil og altid journalføre ved tvivl. JournalKlar er bygget til at understøtte bekendtgørelsens krav som de foreligger nu. Læs mere om situationen hos Dansk Psykologforening:{" "}
+            Fra 1. januar 2026 gælder den nye journalføringsbekendtgørelse. Den fagspecifikke vejledning fra Styrelsen for Patientsikkerhed er dog forsinket og er pr. december 2026 ikke udgivet. Dansk Psykologforening anbefaler at journalføre som hidtil og altid journalføre ved tvivl. JournalKlar er bygget til at understøtte bekendtgørelsens krav som de foreligger nu. Læs mere om situationen hos Dansk Psykologforening:{" "}
             <a
               href="https://www.dp.dk/raadgivning/lovgivning/ny-autorisationsmodel/journalfoeringspligt/udarbejdelse/"
               target="_blank"
@@ -328,9 +328,9 @@ const categories: FAQCategory[] = [
         q: "Hvordan adskiller JournalKlar sig fra at bruge ChatGPT?",
         a: (
           <>
-            <span className="block mb-4">Tre afgørende forskelle. For det første er ChatGPT, Gemini, Claude og lignende generelle AI-tjenester ikke bygget til sundhedsfaglig dokumentation. Der er ingen databehandleraftale, ingen journalspecifik struktur og ingen markering af manglende oplysninger.</span>
-            <span className="block mb-4">For det andet bruger generelle AI-tjenester som udgangspunkt dine input til at forbedre modellerne. Det er grunden til at det ikke er lovligt at indtaste klientoplysninger i dem. I JournalKlar er det kontraktuelt fastsat at input ikke bruges til træning.</span>
-            <span className="block">For det tredje gemmer JournalKlar ikke klientindhold efter generering. Generelle AI-tjenester gemmer samtalerne.</span>
+            <span className="block mb-4">Tre forskelle. Generelle AI-tjenester som ChatGPT og Gemini er ikke bygget til journalføring: der er ingen journalstruktur og ingen markering af mangler, og i de almindelige udgaver ingen databehandleraftale. Uden databehandleraftale må du ikke indtaste klientoplysninger.</span>
+            <span className="block mb-4">Nogle af tjenesterne bruger også som udgangspunkt dit input til at forbedre deres modeller. JournalKlar bruger selv en sprogmodel, Claude fra Anthropic, men via AWS i EU, med databehandleraftale og et kontraktligt forbud mod træning på dit input.</span>
+            <span className="block">Og JournalKlar gemmer ikke klientindhold efter generering.</span>
             <span className="block mt-4"><a href="/blog/journalfoering-faglig-efterbehandling" className="text-ink underline underline-offset-4">Artiklen om selektion vs. redigering forklarer distinktionen</a>.</span>
           </>
         ),
@@ -502,7 +502,7 @@ export default function FAQPage() {
               </a>
             </div>
             <p className={`${MONO} m-0 text-[14px]`}>
-              JournalKlar er et arbejdsredskab. Ikke en automatisk journalfører. Alle udkast kræver din aktive gennemgang og godkendelse.
+              JournalKlar er et arbejdsredskab. Alle udkast kræver din gennemgang og godkendelse.
             </p>
           </div>
         </section>
