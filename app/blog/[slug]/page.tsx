@@ -4,6 +4,7 @@ import ArticleSchema from '@/components/blog/ArticleSchema'
 import AuthorBox from '@/components/blog/AuthorBox'
 import Nav from '@/components/sections/Nav'
 import Footer from '@/components/sections/Footer'
+import { MONO } from '@/components/pages/blocks'
 
 export async function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }))
@@ -51,7 +52,7 @@ export default async function ArticlePage({
   return (
     <>
       <Nav />
-      <main style={{ backgroundColor: '#F7F4EF', minHeight: '100vh' }}>
+      <main className="bg-white">
         <ArticleSchema
           title={article.title}
           seo_description={article.seo_description}
@@ -59,27 +60,15 @@ export default async function ArticlePage({
           slug={slug}
         />
 
-        <article
-          style={{
-            maxWidth: 680,
-            margin: '0 auto',
-            padding: '4rem 1.5rem 8rem',
-          }}
-        >
+        <article className="max-w-[760px] mx-auto px-6 md:px-10 pt-14 pb-24 md:pt-20 md:pb-32">
           {/* HEADER */}
-          <header style={{ marginBottom: '3rem' }}>
-            <p
-              style={{
-                fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-                fontSize: 13,
-                fontWeight: 300,
-                color: '#6B6860',
-                marginBottom: '1.25rem',
-              }}
-            >
+          <header className="mb-12 flex flex-col gap-6">
+            <p className={`${MONO} m-0 text-[14px] text-text-muted`}>
               {article.dato} · {article.laese_tid}
             </p>
-            <h1>{article.title}</h1>
+            <h1 className="m-0 text-ink font-grotesk font-extrabold text-[clamp(34px,5vw,60px)] leading-[1.05] tracking-[-0.04em]">
+              {article.title}
+            </h1>
           </header>
 
           {/* BRØDTEKST */}
@@ -100,18 +89,7 @@ export default async function ArticlePage({
           )}
 
           {/* AI-TRANSPARENSLINJE */}
-          <p
-            style={{
-              fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-              fontSize: 14,
-              fontStyle: 'italic',
-              fontWeight: 300,
-              color: '#6B6860',
-              borderTop: '1px solid #E8E4DF',
-              paddingTop: '1.5rem',
-              marginTop: '2rem',
-            }}
-          >
+          <p className={`${MONO} m-0 mt-8 border-t-2 border-ink pt-6 text-[14px] text-text-muted`}>
             Denne artikel er skrevet i samarbejde med Claude (Anthropic). Faglig
             vurdering, kildevalg og endelig godkendelse er foretaget af Lars
             Mullert Pedersen.
