@@ -32,7 +32,8 @@ JournalKlar laver ikke den endelige journal.
 
 - Tre trin: psykologen skriver noter → JournalKlar strukturerer → psykologen godkender
 - Understøtter BEK 1361/2025 (dansk journalføringskrav for psykologer)
-- Ingen klientdata gemmes — noter behandles og slettes uden logning
+- Klientindhold gemmes ikke efter generering, hverken i database eller logfiler
+- Teknisk brugsmetadata (tidspunkt, svartid, tekstmængde) kan gemmes uden klientindhold
 - Server i Albertslund, Danmark (GITC ApS)
 - AI-behandling via AWS Bedrock inden for EU
 
@@ -48,6 +49,8 @@ Privatpraktiserende autoriserede psykologer i Danmark.
 - https://www.journalklar.dk/om — Om JournalKlar og grundlæggeren
 - https://www.journalklar.dk/faq — Spørgsmål og svar
 - https://www.journalklar.dk/saadan-virker-journalklar — Sådan virker det
+- https://www.journalklar.dk/databehandleraftale — Databehandleraftale
+- https://www.journalklar.dk/privatlivspolitik — Privatlivspolitik
 
 ## Blog
 
@@ -71,7 +74,7 @@ https://www.journalklar.dk/ai-journalforingsvaerktoj-sammenligning
 
 BEK nr. 1361 af 24. november 2025 gælder for psykologer fra 1. januar 2026.
 Styrelsen for Patientsikkerheds fagspecifikke vejledning for psykologer
-er pr. maj 2026 endnu ikke udgivet.
+er pr. december 2026 endnu ikke udgivet.
 Indhold på journalklar.dk/blog citerer altid primærkilden direkte.
 
 ## Hvad dette indhold besvarer
@@ -92,8 +95,9 @@ og citerer primærkilder direkte.
 - Stack: Next.js, PostgreSQL (metadata), Caddy, Docker Compose
 - Hosting: GITC ApS, Albertslund, Danmark
 - AI-model: AWS Bedrock, EU (Anthropic Claude)
-- Betalingsinfrastruktur: Stripe/Quickpay via Alunta
-- Zero data retention: klientindhold gemmes ikke, logges ikke, bruges ikke til træning
+- Betaling: Alunta (abonnement) og Quickpay (betaling)
+- Klientindhold gemmes ikke efter generering, hverken i database eller logfiler
+- Dine input bruges ikke til modeltræning
 
 ## Grundlægger
 
@@ -102,4 +106,4 @@ Kontakt: lars@journalklar.dk
 
 ## Pris
 
-199 kr/md ekskl. moms. 30 dages gratis prøveperiode.
+199 kr/md ekskl. moms. Ingen årsplan. 30 dages gratis prøveperiode.
