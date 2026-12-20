@@ -66,7 +66,7 @@ export default function HandelsbetingelserPage() {
                   Handelsbetingelser for JournalKlar
                 </h1>
                 <p className="font-ptserif text-[18px] text-text-muted leading-[1.55] m-0">
-                  Version 1.1 · 21. december 2026 · CVR-nummer: 35949542
+                  Version 1.1 · 20. december 2026 · CVR-nummer: 35949542
                 </p>
               </div>
               <div className="print-hide flex-shrink-0 pt-2">
