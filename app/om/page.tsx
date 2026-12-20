@@ -111,7 +111,7 @@ export default function OmPage() {
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
             <div className="flex flex-col gap-9 md:flex-row md:items-stretch md:gap-16">
               <div className="md:flex-[1.5_1_0] flex flex-col gap-9">
-                <h1 className={H1}>
+                <h1 className={`${H1} leading-[1.16]!`}>
                   Et dansk fagværktøj <Marker>med en psykolog bag.</Marker>
                 </h1>
                 <p className={LEAD}>
