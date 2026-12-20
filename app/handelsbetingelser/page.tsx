@@ -11,8 +11,8 @@ export const metadata = {
 
 function Section({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ marginTop: "40px", marginBottom: "16px", paddingBottom: "8px", borderBottom: "1px solid #E04500" }}>
-      <h2 style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "18px", fontWeight: 500, color: "#1D3A2F", margin: 0 }}>
+    <div style={{ marginTop: "40px", marginBottom: "16px", paddingBottom: "8px", borderBottom: "2px solid #111111" }}>
+      <h2 style={{ fontFamily: "var(--nf-grotesk), system-ui, sans-serif", fontSize: "26px", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, color: "#111111", margin: 0 }}>
         {children}
       </h2>
     </div>
@@ -21,7 +21,7 @@ function Section({ children }: { children: React.ReactNode }) {
 
 function Body({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "15px", fontWeight: 300, color: "#505050", lineHeight: 1.85, marginBottom: "12px" }}>
+    <p style={{ fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "18px", fontWeight: 400, color: "#111111", lineHeight: 1.65, marginBottom: "12px" }}>
       {children}
     </p>
   );
@@ -29,7 +29,7 @@ function Body({ children }: { children: React.ReactNode }) {
 
 function Bullets({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "15px", fontWeight: 300, color: "#505050", lineHeight: 1.85, listStyle: "none", padding: 0, marginBottom: "12px" }}>
+    <ul style={{ fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "18px", fontWeight: 400, color: "#111111", lineHeight: 1.65, listStyle: "none", padding: 0, marginBottom: "12px" }}>
       {items.map((item, i) => (
         <li key={i} style={{ marginBottom: "4px" }}>— {item}</li>
       ))}
@@ -53,19 +53,19 @@ export default function HandelsbetingelserPage() {
 
       <Nav />
       <main>
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
+        <section className="bg-white">
+          <div className="max-w-[1120px] mx-auto px-6 md:px-10 pt-14 pb-20 md:pt-20 md:pb-[112px]">
 
             {/* Header-række */}
             <div className="flex items-start justify-between gap-8 mb-10">
               <div>
-                <p className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase mb-3" style={{ color: "#E04500" }}>
+                <p className="font-plexmono text-[14px] text-text-muted mb-4 m-0">
                   Handelsbetingelser
                 </p>
-                <h1 className="mb-3">
+                <h1 className="m-0 mb-5 text-ink font-grotesk font-extrabold text-[clamp(34px,4.6vw,60px)] leading-[1.04] tracking-[-0.04em]">
                   Handelsbetingelser for JournalKlar
                 </h1>
-                <p className="font-sans text-[15px] font-light text-muted leading-[1.7]">
+                <p className="font-ptserif text-[18px] text-text-muted leading-[1.55] m-0">
                   Version 1.0 — [indsæt dato] · CVR-nummer: 35949542
                 </p>
               </div>
@@ -153,7 +153,7 @@ export default function HandelsbetingelserPage() {
               Opsigelse sker via din kontoprofil eller ved henvendelse til os på{" "}
               <a
                 href="mailto:lars@journalklar.dk"
-                style={{ color: "#1D3A2F", borderBottom: "1px solid rgba(29,58,47,0.3)", textDecoration: "none" }}
+                className="text-ink underline underline-offset-4"
               >
                 lars@journalklar.dk
               </a>
@@ -183,7 +183,7 @@ export default function HandelsbetingelserPage() {
               Læs vores fulde privatlivspolitik på{" "}
               <a
                 href="/privatlivspolitik"
-                style={{ color: "#1D3A2F", borderBottom: "1px solid rgba(29,58,47,0.3)", textDecoration: "none" }}
+                className="text-ink underline underline-offset-4"
               >
                 journalklar.dk/privatlivspolitik
               </a>
@@ -224,14 +224,14 @@ export default function HandelsbetingelserPage() {
               <br />
               <a
                 href="mailto:lars@journalklar.dk"
-                style={{ color: "#1D3A2F", borderBottom: "1px solid rgba(29,58,47,0.3)", textDecoration: "none" }}
+                className="text-ink underline underline-offset-4"
               >
                 lars@journalklar.dk
               </a>
               {" "}·{" "}
               <a
                 href="/"
-                style={{ color: "#1D3A2F", borderBottom: "1px solid rgba(29,58,47,0.3)", textDecoration: "none" }}
+                className="text-ink underline underline-offset-4"
               >
                 journalklar.dk
               </a>
