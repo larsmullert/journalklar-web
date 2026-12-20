@@ -226,7 +226,7 @@ export default function CookieBanner() {
         position: "fixed",
         bottom: "16px",
         left: "50%",
-        width: "auto",
+        width: "calc(100% - 32px)",
         maxWidth: "860px",
         minWidth: 0,
         zIndex: 9999,
@@ -241,7 +241,8 @@ export default function CookieBanner() {
     >
       <div
         style={{
-          width: "fit-content",
+          width: "100%",
+          boxSizing: "border-box",
           margin: "0 auto",
           padding: "16px 24px",
         }}
