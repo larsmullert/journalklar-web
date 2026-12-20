@@ -31,7 +31,7 @@ function Toggle({
         width: "44px",
         height: "24px",
         borderRadius: "12px",
-        backgroundColor: checked ? "#1D3A2F" : "#E8E4DF",
+        backgroundColor: checked ? "#111111" : "#E4E4E4",
         border: "none",
         cursor: disabled ? "default" : "pointer",
         position: "relative",
@@ -64,26 +64,27 @@ const btnBase: React.CSSProperties = {
   fontWeight: 500,
   border: "none",
   cursor: "pointer",
-  padding: "8px 18px",
+  padding: "10px 18px",
   lineHeight: 1.4,
+  borderRadius: "4px",
 };
 
 const btnPrimary: React.CSSProperties = {
   ...btnBase,
-  backgroundColor: "#1D3A2F",
+  backgroundColor: "#111111",
   color: "#FFFFFF",
 };
 
 const btnSecondary: React.CSSProperties = {
   ...btnBase,
-  backgroundColor: "#E8E4DF",
-  color: "#1D3A2F",
+  backgroundColor: "#E4E4E4",
+  color: "#111111",
 };
 
 const btnGhost: React.CSSProperties = {
   ...btnBase,
   backgroundColor: "transparent",
-  color: "#2C2C2C",
+  color: "#111111",
   padding: "8px 4px",
 };
 
@@ -111,7 +112,7 @@ function CategoryRow({
         gap: "24px",
         paddingTop: "16px",
         paddingBottom: "16px",
-        borderBottom: "1px solid #E8E4DF",
+        borderBottom: "1px solid #E4E4E4",
       }}
     >
       <div>
@@ -120,7 +121,7 @@ function CategoryRow({
             fontFamily: "inherit",
             fontSize: "14px",
             fontWeight: 500,
-            color: "#1D3A2F",
+            color: "#111111",
             marginBottom: "4px",
           }}
         >
@@ -131,7 +132,7 @@ function CategoryRow({
                 marginLeft: "8px",
                 fontSize: "11px",
                 fontWeight: 400,
-                color: "#8A8580",
+                color: "#595959",
                 textTransform: "uppercase",
                 letterSpacing: "0.1em",
               }}
@@ -142,10 +143,10 @@ function CategoryRow({
         </div>
         <div
           style={{
-            fontFamily: "inherit",
-            fontSize: "13px",
-            fontWeight: 300,
-            color: "#505050",
+            fontFamily: "var(--nf-ptserif), Georgia, serif",
+            fontSize: "15px",
+            fontWeight: 400,
+            color: "#595959",
             lineHeight: 1.6,
           }}
         >
@@ -225,12 +226,13 @@ export default function CookieBanner() {
         position: "fixed",
         bottom: "16px",
         left: "50%",
-        width: "auto",
+        width: "calc(100% - 32px)",
         maxWidth: "860px",
         minWidth: 0,
         zIndex: 9999,
         backgroundColor: "#FFFFFF",
-        borderTop: "1px solid #E8E4DF",
+        border: "2px solid #111111",
+        fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
         transform: visible
           ? "translateX(-50%) translateY(0)"
           : "translateX(-50%) translateY(calc(100% + 48px))",
@@ -239,7 +241,8 @@ export default function CookieBanner() {
     >
       <div
         style={{
-          width: "fit-content",
+          width: "100%",
+          boxSizing: "border-box",
           margin: "0 auto",
           padding: "16px 24px",
         }}
@@ -258,9 +261,9 @@ export default function CookieBanner() {
               <div
                 style={{
                   fontFamily: "inherit",
-                  fontSize: "15px",
-                  fontWeight: 600,
-                  color: "#1D3A2F",
+                  fontSize: "18px",
+                  fontWeight: 800,
+                  color: "#111111",
                   marginBottom: "10px",
                   lineHeight: 1.4,
                 }}
@@ -270,10 +273,10 @@ export default function CookieBanner() {
 
               <div
                 style={{
-                  fontFamily: "inherit",
-                  fontSize: "13px",
-                  fontWeight: 300,
-                  color: "#2C2C2C",
+                  fontFamily: "var(--nf-ptserif), Georgia, serif",
+                  fontSize: "15px",
+                  fontWeight: 400,
+                  color: "#111111",
                   lineHeight: 1.7,
                   marginBottom: "6px",
                 }}
@@ -283,10 +286,10 @@ export default function CookieBanner() {
               </div>
               <div
                 style={{
-                  fontFamily: "inherit",
-                  fontSize: "13px",
-                  fontWeight: 300,
-                  color: "#2C2C2C",
+                  fontFamily: "var(--nf-ptserif), Georgia, serif",
+                  fontSize: "15px",
+                  fontWeight: 400,
+                  color: "#111111",
                   lineHeight: 1.7,
                   marginBottom: "6px",
                 }}
@@ -301,9 +304,9 @@ export default function CookieBanner() {
                     fontFamily: "inherit",
                     fontSize: "13px",
                     fontWeight: 400,
-                    color: "#1D3A2F",
+                    color: "#111111",
                     textDecoration: "none",
-                    borderBottom: "1px solid rgba(29,58,47,0.3)",
+                    borderBottom: "1px solid rgba(17,17,17,0.5)",
                     paddingBottom: "1px",
                   }}
                 >
@@ -343,10 +346,10 @@ export default function CookieBanner() {
             {/* Titel */}
             <div
               style={{
-                fontFamily: "var(--font-source-serif, serif)",
-                fontSize: "18px",
-                fontWeight: 400,
-                color: "#1D3A2F",
+                fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
+                fontSize: "20px",
+                fontWeight: 800,
+                color: "#111111",
                 marginBottom: "4px",
                 lineHeight: 1.3,
               }}
@@ -362,9 +365,9 @@ export default function CookieBanner() {
                   fontFamily: "inherit",
                   fontSize: "13px",
                   fontWeight: 400,
-                  color: "#1D3A2F",
+                  color: "#111111",
                   textDecoration: "none",
-                  borderBottom: "1px solid rgba(29,58,47,0.3)",
+                  borderBottom: "1px solid rgba(17,17,17,0.5)",
                   paddingBottom: "1px",
                 }}
               >
