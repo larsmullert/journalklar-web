@@ -80,7 +80,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Bliver mine noter gemt i JournalKlar?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nej. Dine noter behandles kun for at generere journaludkastet. Når udkastet er leveret, gemmes klientindholdet ikke i JournalKlar. Intet gemmes, intet logges, intet bruges til træning." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Nej. Dine noter behandles kun for at generere journaludkastet. Når udkastet er leveret, gemmes klientindholdet ikke i JournalKlar. Driftslogs indeholder ikke klientindhold, og dine input bruges ikke til modeltræning." },
     },
     {
       "@type": "Question",
@@ -148,7 +148,15 @@ const faqSchema = {
 };
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import SectionLabel from "@/components/ui/SectionLabel";
+import {
+  WRAP,
+  SECTION_Y,
+  MONO,
+  H1,
+  LEAD,
+  BODY,
+  Marker,
+} from "@/components/pages/blocks";
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -164,10 +172,6 @@ type FAQCategory = {
 
 // ─── Helpers ────────────────────────────────────────────────────────────
 
-function Rule() {
-  return <hr className="border-none border-t border-sand m-0" />;
-}
-
 function ChevronDown({ open }: { open: boolean }) {
   return (
     <svg
@@ -180,7 +184,7 @@ function ChevronDown({ open }: { open: boolean }) {
     >
       <polyline
         points="2,5 7,10 12,5"
-        stroke="#1D3A2F"
+        stroke="#111111"
         strokeWidth="1.4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -243,14 +247,14 @@ const categories: FAQCategory[] = [
               href="https://www.retsinformation.dk/eli/lta/2025/1361"
               target="_blank"
               rel="noopener"
-              className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
+              className="text-ink underline underline-offset-4"
             >
               retsinformation.dk
             </a>
             .{" "}
             <a
               href="/blog/bek-1361-journalnotat-krav"
-              className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
+              className="text-ink underline underline-offset-4"
             >
               Vi har skrevet en grundig gennemgang af kravene
             </a>
@@ -275,7 +279,7 @@ const categories: FAQCategory[] = [
               href="https://www.dp.dk/raadgivning/lovgivning/ny-autorisationsmodel/journalfoeringspligt/udarbejdelse/"
               target="_blank"
               rel="noopener"
-              className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
+              className="text-ink underline underline-offset-4"
             >
               Udarbejdelse af journaler
             </a>
@@ -284,14 +288,14 @@ const categories: FAQCategory[] = [
               href="https://www.dp.dk/raadgivning/lovgivning/ny-autorisationsmodel/journalfoeringspligt/"
               target="_blank"
               rel="noopener"
-              className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
+              className="text-ink underline underline-offset-4"
             >
               Journalføringspligt
             </a>
             .{" "}
             <a
               href="/blog/ai-journalnotat-psykolog-lovligt"
-              className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
+              className="text-ink underline underline-offset-4"
             >
               Vi gennemgår hvad bekendtgørelsen faktisk siger
             </a>
@@ -306,7 +310,7 @@ const categories: FAQCategory[] = [
     items: [
       {
         q: "Bliver mine noter gemt i JournalKlar?",
-        a: "Nej. Dine noter behandles kun for at generere journaludkastet. Når udkastet er leveret, gemmes klientindholdet ikke i JournalKlar. Intet gemmes, intet logges, intet bruges til træning.",
+        a: "Nej. Dine noter behandles kun for at generere journaludkastet. Når udkastet er leveret, gemmes klientindholdet ikke i JournalKlar. Driftslogs indeholder ikke klientindhold, og dine input bruges ikke til modeltræning.",
       },
       {
         q: "Trænes AI-modellen på mine input?",
@@ -327,7 +331,7 @@ const categories: FAQCategory[] = [
             <span className="block mb-4">Tre afgørende forskelle. For det første er ChatGPT, Gemini, Claude og lignende generelle AI-tjenester ikke bygget til sundhedsfaglig dokumentation. Der er ingen databehandleraftale, ingen journalspecifik struktur og ingen markering af manglende oplysninger.</span>
             <span className="block mb-4">For det andet bruger generelle AI-tjenester som udgangspunkt dine input til at forbedre modellerne. Det er grunden til at det ikke er lovligt at indtaste klientoplysninger i dem. I JournalKlar er det kontraktuelt fastsat at input ikke bruges til træning.</span>
             <span className="block">For det tredje gemmer JournalKlar ikke klientindhold efter generering. Generelle AI-tjenester gemmer samtalerne.</span>
-            <span className="block mt-4"><a href="/blog/journalfoering-faglig-efterbehandling" className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors">Artiklen om selektion vs. redigering forklarer distinktionen</a>.</span>
+            <span className="block mt-4"><a href="/blog/journalfoering-faglig-efterbehandling" className="text-ink underline underline-offset-4">Artiklen om selektion vs. redigering forklarer distinktionen</a>.</span>
           </>
         ),
       },
@@ -378,7 +382,7 @@ const categories: FAQCategory[] = [
               href="https://alunta.com/da/"
               target="_blank"
               rel="noopener"
-              className="text-evergreen border-b border-evergreen/30 hover:border-evergreen transition-colors"
+              className="text-ink underline underline-offset-4"
             >
               Alunta.com
             </a>
@@ -404,27 +408,21 @@ function AccordionItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="border-b border-sand">
+    <div className="border-b-2 border-ink">
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={`faq-answer-${id}`}
-        className="w-full flex items-start justify-between gap-6 py-5 text-left"
+        className="w-full flex items-start justify-between gap-6 py-5 text-left bg-transparent cursor-pointer"
       >
-        <span className="font-sans text-[15px] font-normal text-evergreen leading-[1.5]">
+        <span className="font-grotesk font-extrabold text-[19px] md:text-[22px] text-ink leading-[1.25] tracking-[-0.02em]">
           {item.q}
         </span>
         <ChevronDown open={isOpen} />
       </button>
       {isOpen && (
-        <div
-          id={`faq-answer-${id}`}
-          role="region"
-          className="pb-6 max-w-[620px]"
-        >
-          <p className="font-sans text-[15px] font-light text-body leading-[1.8] m-0">
-            {item.a}
-          </p>
+        <div id={`faq-answer-${id}`} role="region" className="pb-6 max-w-[720px]">
+          <p className="m-0 font-ptserif text-[18px] leading-[1.6]">{item.a}</p>
         </div>
       )}
     </div>
@@ -435,7 +433,6 @@ function AccordionItem({
 
 export default function FAQPage() {
   const [openId, setOpenId] = useState<string | null>(null);
-
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
@@ -445,46 +442,33 @@ export default function FAQPage() {
       <JsonLd data={faqSchema} />
       <Nav />
       <main>
-
-        {/* ── Hero ────────────────────────────────────────────────── */}
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[90px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <div className="max-w-[640px]">
-              <SectionLabel>FAQ</SectionLabel>
-              <h1 className="mb-5">
-                De spørgsmål du bør stille, før du bruger AI i psykologisk praksis.
-              </h1>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Når et AI-værktøj skal bruges i psykologisk praksis, er det ikke nok, at det virker smart. Du skal kunne forstå, hvad værktøjet gør, hvad det ikke gør, hvor data behandles, og hvor ansvaret ligger.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-5">
-                Her finder du svar på de spørgsmål, privatpraktiserende psykologer typisk bør stille, før de tager JournalKlar i brug.
-              </p>
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-0">
-                JournalKlar er bygget med et enkelt udgangspunkt: dine egne noter først, AI som strukturhjælp bagefter, og altid dig som den fagligt ansvarlige.
-              </p>
+        {/* Åbning */}
+        <section className="bg-white">
+          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
+            <div className={`${MONO} text-[14px] text-text-muted`}>FAQ</div>
+            <h1 className={`${H1} max-w-[1000px]`}>
+              De spørgsmål du bør stille, <Marker>før du bruger AI i psykologisk praksis.</Marker>
+            </h1>
+            <div className="max-w-[760px] flex flex-col gap-5">
+              <p className={LEAD}>Når et AI-værktøj skal bruges i psykologisk praksis, er det ikke nok, at det virker smart. Du skal kunne forstå, hvad værktøjet gør, hvad det ikke gør, hvor data behandles, og hvor ansvaret ligger.</p>
+              <p className={BODY}>Her finder du svar på de spørgsmål, privatpraktiserende psykologer typisk bør stille, før de tager JournalKlar i brug.</p>
+              <p className={BODY}>JournalKlar er bygget med et enkelt udgangspunkt: dine egne noter først, AI som strukturhjælp bagefter, og altid dig som den fagligt ansvarlige.</p>
             </div>
-            <p className="font-sans text-[13px] font-normal text-evergreen tracking-[0.04em] text-center mt-8 mb-0">
-              Ingen optagelse af sessionen{" "}
-              <span className="text-evergreen/40">·</span>
-              {" "}Server i Albertslund{" "}
-              <span className="text-evergreen/40">·</span>
-              {" "}Altid et udkast
+            <p className={`${MONO} m-0 text-[14px] text-text-muted`}>
+              Ingen optagelse af sessionen · Server i Albertslund · Altid et udkast
             </p>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── FAQ ─────────────────────────────────────────────────── */}
-        <section className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
+        {/* Spørgsmål */}
+        <section className="bg-grey-200">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-14`}>
             {categories.map((cat, ci) => (
-              <div key={cat.label} className={ci < categories.length - 1 ? "mb-16" : ""}>
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange mb-5">
+              <div key={cat.label} className="flex flex-col gap-5">
+                <h2 className="m-0 text-ink font-grotesk font-extrabold text-[clamp(28px,3vw,40px)] leading-[1.1] tracking-[-0.035em]">
                   {cat.label}
-                </div>
-                <div className="border-t border-sand">
+                </h2>
+                <div className="border-t-2 border-ink">
                   {cat.items.map((item, qi) => {
                     const id = `${ci}-${qi}`;
                     return (
@@ -503,31 +487,25 @@ export default function FAQPage() {
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── Afslutning ──────────────────────────────────────────── */}
-        <section className="bg-sand py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <div className="max-w-[660px] mx-auto text-center">
-              <p className="font-sans text-[16px] font-light text-body leading-[1.85] mb-8">
-                Hvis du er i tvivl om JournalKlar passer til din praksis eller har spørgsmål, du lige skal have et klokkeklart svar på, er du mere end velkommen til at skrive direkte.
-              </p>
+        {/* Afslutning */}
+        <section className="bg-mark text-ink">
+          <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
+            <p className="m-0 max-w-[820px] font-grotesk font-extrabold text-[clamp(24px,2.8vw,38px)] leading-[1.15] tracking-[-0.03em]">
+              Hvis du er i tvivl om JournalKlar passer til din praksis eller har spørgsmål, du lige skal have et klokkeklart svar på, er du mere end velkommen til at skrive direkte.
+            </p>
+            <div>
               <a
                 href="mailto:lars@journalklar.dk"
-                className="inline-flex items-center gap-[6px] text-evergreen font-sans text-[15px] font-normal border-b border-evergreen/30 pb-[2px] hover:border-evergreen transition-colors"
+                className="inline-flex items-center min-h-[56px] px-8 rounded bg-ink text-white font-grotesk font-medium text-[18px] no-underline"
               >
                 Skriv til Lars
               </a>
             </div>
-
-            <div className="border-t border-sand mt-12 pt-8">
-              <p className="font-sans text-[13px] font-normal text-muted text-center m-0">
-                JournalKlar er et arbejdsredskab. Ikke en automatisk journalfører. Alle udkast kræver din aktive gennemgang og godkendelse.
-              </p>
-            </div>
+            <p className={`${MONO} m-0 text-[14px]`}>
+              JournalKlar er et arbejdsredskab. Ikke en automatisk journalfører. Alle udkast kræver din aktive gennemgang og godkendelse.
+            </p>
           </div>
         </section>
-
       </main>
       <Footer />
     </>
