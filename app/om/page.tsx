@@ -1,6 +1,7 @@
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
 import Link from "next/link";
+import Image from "next/image";
 import {
   WRAP,
   SECTION_Y,
@@ -29,18 +30,25 @@ const personSchema = {
   "@type": "Person",
   "name": "Lars Mullert Pedersen",
   "jobTitle": "Psykolog og grundlægger",
-  "description": "Cand.psych., Aalborg Universitet 2025. Grundlægger af JournalKlar.",
+  "description": "Psykolog i Region Nordjylland. Cand.psych., Aalborg Universitet 2025. Grundlægger af JournalKlar.",
+  "image": "https://www.journalklar.dk/lars-mullert-pedersen.jpg",
   "url": "https://www.journalklar.dk/om",
   "email": "lars@journalklar.dk",
   "alumniOf": {
     "@type": "CollegeOrUniversity",
     "name": "Aalborg Universitet",
   },
-  "worksFor": {
-    "@type": "Organization",
-    "name": "JournalKlar",
-    "url": "https://www.journalklar.dk",
-  },
+  "worksFor": [
+    {
+      "@type": "Organization",
+      "name": "Region Nordjylland",
+    },
+    {
+      "@type": "Organization",
+      "name": "JournalKlar",
+      "url": "https://www.journalklar.dk",
+    },
+  ],
 };
 
 export const metadata = {
@@ -110,11 +118,20 @@ export default function OmPage() {
                   JournalKlar er udviklet af Lars Mullert Pedersen, psykolog, som et specialiseret værktøj til privatpraktiserende psykologers journalføringsarbejde.
                 </p>
               </div>
-              <div className="md:flex-[1_1_0] bg-ink text-white rounded-2xl p-7 md:p-8 flex flex-col justify-between gap-12 min-h-[280px]">
-                <div className="font-grotesk font-extrabold text-[clamp(56px,7vw,96px)] leading-none tracking-[-0.045em]">LMP</div>
-                <div className="flex flex-col gap-1">
+              <div className="md:flex-[1_1_0] bg-ink text-white rounded-2xl overflow-hidden flex flex-col">
+                <Image
+                  src="/lars-mullert-pedersen.jpg"
+                  alt="Lars Mullert Pedersen"
+                  width={1000}
+                  height={1333}
+                  priority
+                  sizes="(min-width: 768px) 420px, 100vw"
+                  className="block w-full h-auto"
+                />
+                <div className="flex flex-col gap-1 p-7 md:p-8">
                   <div className="font-grotesk font-extrabold text-[22px] tracking-[-0.02em]">Lars Mullert Pedersen</div>
-                  <div className={`${MONO} text-[14px] leading-[1.6] text-text-soft`}>Psykolog, cand.psych., Aalborg Universitet</div>
+                  <div className={`${MONO} text-[14px] leading-[1.6] text-text-soft`}>Psykolog i Region Nordjylland</div>
+                  <div className={`${MONO} text-[14px] leading-[1.6] text-text-soft`}>Cand.psych., Aalborg Universitet</div>
                   <div className={`${MONO} text-[14px] leading-[1.6] text-text-soft`}>Grundlægger af JournalKlar</div>
                   <div className={`${MONO} text-[14px] leading-[1.6] text-text-soft`}>Aalborg, Danmark</div>
                 </div>
