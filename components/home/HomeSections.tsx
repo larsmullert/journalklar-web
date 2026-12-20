@@ -74,7 +74,7 @@ export function HomeSteps() {
         </div>
         <p className={`${BODY} max-w-[620px]`}>
           Det, der mangler i dine noter, markeres i udkastet, som her:{" "}
-          <span className="bg-mark px-[6px] py-[2px] [box-decoration-break:clone]">Mangler: din vurdering af risiko.</span>{" "}
+          <span className="bg-mark px-[6px] py-[2px] [box-decoration-break:clone]">Mangler: bekræft om informeret samtykke indgik.</span>{" "}
           Du afgør selv, om og hvad der skal stå.
         </p>
       </div>
@@ -140,10 +140,10 @@ export function HomeApp() {
               <div className="font-ptserif text-[16px] leading-[1.55] flex flex-col gap-3">
                 <div className="text-text-muted">[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]</div>
                 <div className="text-text-muted">[DATO]. Første samtale.</div>
-                <div>Klienten er en 34-årig mand henvist af egen læge med henblik på behandling af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder.</div>
+                <div>Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder.</div>
                 <div>Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning.</div>
                 <div>Ingen selvmordsrisiko, spurgt direkte.</div>
-                <div>Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han fremstår motiveret for det aktuelle forløb.</div>
+                <div>Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han er motiveret for forløbet.</div>
                 <div>Klienten er informeret om journalføring og rammerne for forløbet.</div>
                 <Mangler>Bekræft om informeret samtykke til tavshedspligt og oplysningspligt indgik i informationen.</Mangler>
                 <div>Der er aftalt en kognitiv adfærdsterapeutisk tilgang over ti sessioner som udgangspunkt. Næste session er aftalt om en uge.</div>

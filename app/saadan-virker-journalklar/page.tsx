@@ -79,8 +79,8 @@ function JournalUdkast() {
         <p className="m-0 text-text-muted">[STAMDATA: Udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]</p>
         <p className="m-0">[DATO]. Første samtale.</p>
         <p className="m-0">
-          Klienten er en 34-årig mand henvist af egen læge med henblik på
-          behandling af depression. Han er aktuelt sygemeldt fra sit job som
+          Klienten er en 34-årig mand henvist af egen læge på grund af
+          depression. Han er aktuelt sygemeldt fra sit job som
           projektleder, sygemeldingen har varet tre måneder.
         </p>
         <p className="m-0">
@@ -91,8 +91,7 @@ function JournalUdkast() {
         <p className="m-0">Ingen selvmordsrisiko, spurgt direkte.</p>
         <p className="m-0">
           Klienten har tidligere haft et psykologforløb for ca. fem år siden og
-          beskriver det som en god oplevelse. Han fremstår motiveret for det
-          aktuelle forløb.
+          beskriver det som en god oplevelse. Han er motiveret for forløbet.
         </p>
         <p className="m-0">Klienten er informeret om journalføring og rammerne for forløbet.</p>
       </div>
@@ -126,7 +125,7 @@ export default function SaadanVirkerDetPage() {
             <div className="md:flex-[1.5_1_0] flex flex-col gap-9">
               <div className={`${MONO} text-[14px] text-text-muted`}>Sådan virker det</div>
               <h1 className={H1}>
-                Fra dine noter til et journaludkast. <Marker>På få minutter.</Marker>
+                Fra dine noter til et journaludkast.
               </h1>
               <p className={LEAD}>JournalKlar er bygget til at passe ind i det du allerede gør efter en session. Du skriver dine noter. JournalKlar strukturerer dem. Du godkender udkastet og overfører til dit journalsystem.</p>
             </div>
@@ -149,8 +148,8 @@ export default function SaadanVirkerDetPage() {
         {/* Arbejdsgangen */}
         <section className="bg-grey-200">
           <div className={`${WRAP} py-14 md:py-[72px] flex flex-col gap-5`}>
-            <h2 className={`${H2} text-ink`}>Tre trin. <Marker>Ingen oplæring.</Marker></h2>
-            <p className={LEAD}>Det tager to minutter at lære. Derefter er det bare en del af din arbejdsdag.</p>
+            <h2 className={`${H2} text-ink`}>Tre trin.</h2>
+            <p className={LEAD}>Du skriver. JournalKlar sætter op. Du godkender.</p>
           </div>
         </section>
 
@@ -180,7 +179,7 @@ export default function SaadanVirkerDetPage() {
               <StepLabel>JournalKlar strukturerer</StepLabel>
               <h3 className={H3}>JournalKlar omsætter dine noter til et struktureret journaludkast.</h3>
               <p className={BODY}>Dine noter omsættes til et journaludkast baseret på journalføringsbekendtgørelsens krav. Manglende oplysninger markeres tydeligt, så du aktivt tager stilling.</p>
-              <p className={BODY}>Inden du ser udkastet, kører JournalKlar et ekstra sikkerhedstrin. Noget vi har døbt et &lsquo;hallucinationstjek&rsquo;. Det markerer formuleringer der ikke tydeligt kan spores til dine rånoter. Det sker lynhurtigt, så det er ikke noget du lægger mærke til.</p>
+              <p className={BODY}>Inden du ser udkastet, kører JournalKlar et ekstra sikkerhedstrin. Vi kalder det et hallucinationstjek. Det markerer formuleringer, der ikke tydeligt kan spores til dine rånoter.</p>
             </div>
             <div className={FRAME}>
               <AppTopBar />
@@ -201,7 +200,7 @@ export default function SaadanVirkerDetPage() {
               <StepLabel>Du godkender</StepLabel>
               <h3 className={H3}>Du læser igennem, retter og overfører til dit journalsystem.</h3>
               <p className={BODY}>Udkastet er altid et udgangspunkt, aldrig en færdig journal. Du afgør hvad der bliver til journal. Når du er tilfreds, kopierer du udkastet over i dit eget journalsystem.</p>
-              <p className={BODY}>JournalKlar gemmer ikke udkastet efter du har lukket siden.</p>
+              <p className={BODY}>Udkastet findes kun på siden i din browser. Lukker eller genindlæser du siden, er det væk. På serveren er klientindholdet fjernet, så snart udkastet er sendt til dig.</p>
             </div>
             <div className={FRAME}>
               <AppTopBar />
@@ -230,8 +229,8 @@ export default function SaadanVirkerDetPage() {
               <Marker dark>JournalKlar skriver ikke journalen for dig.</Marker>
             </h2>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <p className={BODY}>Outputtet hedder altid &lsquo;udkast&rsquo;. JournalKlar strukturerer det du selv har skrevet, det erstatter ikke din faglige vurdering, dit kliniske blik eller dit ansvar for den endelige journal.</p>
-              <p className={BODY}>Det er en bevidst afgrænsning. Ikke en begrænsning.</p>
+              <p className={BODY}>Outputtet hedder altid &quot;udkast&quot;. JournalKlar strukturerer det du selv har skrevet, det erstatter ikke din faglige vurdering, dit kliniske blik eller dit ansvar for den endelige journal.</p>
+              <p className={BODY}>Det er et bevidst valg.</p>
             </div>
           </div>
         </section>
@@ -242,7 +241,7 @@ export default function SaadanVirkerDetPage() {
             <h2 className={`${H2_SMALL} text-ink`}>Hvad sker der præcist?</h2>
             <div className="flex flex-col">
               <Row title="1. Du skriver">Dine noter sendes krypteret til JournalKlars server i Albertslund.</Row>
-              <Row title="2. AI strukturerer">En AI-model omsætter dine noter til et journaludkast. Inputtet bruges kun til at generere, ikke til modeltræning. JournalKlars bearbejdning tager typisk 10–15 sekunder.</Row>
+              <Row title="2. AI strukturerer">En AI-model omsætter dine noter til et journaludkast. Inputtet bruges kun til at generere, ikke til modeltræning.</Row>
               <div className="border-t-2 border-ink py-8 flex flex-col gap-4 max-w-[900px]">
                 <div className={`${MONO} text-[14px] text-text-muted`}>Kollegatesten</div>
                 <p className="m-0 font-grotesk font-extrabold text-[clamp(22px,2.4vw,32px)] leading-[1.2] tracking-[-0.03em]">
@@ -252,7 +251,7 @@ export default function SaadanVirkerDetPage() {
                 <p className={BODY}>Dine egne noter er skrevet til dig. Korte, præcise, i din egen forkortelse, og de virker, fordi du selv var i rummet. En journal har en anden opgave. Den skal kunne læses af en, der ikke var der: en kollega, der overtager, dig selv om seks måneder, klienten, der beder om indsigt. JournalKlar laver det skift for dig, fra noter skrevet til dig selv, til en journal, andre kan følge. Ikke ved at tilføje noget. Ved at sætte det, du allerede har skrevet, op, så det kan læses.</p>
               </div>
               <Row title="3. Hallucinationstjek">Et ekstra trin markerer formuleringer der ikke kan spores til dine noter.</Row>
-              <Row title="4. Intet gemmes" href="/sikkerhed" linkText="Læs den fulde tekniske gennemgang">Klientindholdet fjernes fra serveren umiddelbart efter du modtager udkastet.</Row>
+              <Row title="4. Fjernet fra serveren" href="/sikkerhed" linkText="Læs den fulde tekniske gennemgang">Klientindholdet fjernes fra serveren umiddelbart efter du modtager udkastet.</Row>
               <div className="border-t-2 border-ink" />
             </div>
           </div>
@@ -262,7 +261,7 @@ export default function SaadanVirkerDetPage() {
         <section className="bg-mark text-ink">
           <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
             <h2 className={`${H2} text-ink`}>Prøv det i 30 dage.</h2>
-            <p className={`${LEAD} max-w-[620px]`}>Det tager to minutter at komme i gang. Ingen binding. Ingen betalingskort ved opstart.</p>
+            <p className={`${LEAD} max-w-[620px]`}>Ingen binding. Intet betalingskort ved opstart.</p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
                 href="/tilmeld"

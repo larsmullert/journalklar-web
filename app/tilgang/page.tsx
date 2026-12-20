@@ -111,8 +111,8 @@ export default function TilgangPage() {
                   skal formuleres nøgternt, præcist og forsvarligt.
                 </p>
                 <p className={`${MONO} text-[15px] leading-[1.6] text-text-soft border-t border-rule-dark pt-4`}>
-                  JournalKlar er ikke et argument mod AI. Det er et argument for at bruge AI på en måde, hvor
-                  psykologens faglige skøn bliver ved med at være første led.
+                  JournalKlar er bygget til at bruge AI på en måde, hvor psykologens faglige skøn bliver ved med
+                  at komme først.
                 </p>
               </div>
             </Columns>
@@ -170,7 +170,7 @@ export default function TilgangPage() {
             <Columns>
               <div className="flex flex-col gap-5">
                 <p className={BODY}>
-                  JournalKlar optager ikke sessionen. Det er ikke en teknisk begrænsning. Det er et bevidst valg.
+                  JournalKlar optager ikke sessionen, og det er et bevidst valg.
                 </p>
                 <p className={BODY}>
                   Den psykologiske samtale er et fortroligt rum. Ikke bare fordi der bliver sagt følsomme ting, men
@@ -187,8 +187,7 @@ export default function TilgangPage() {
                   Det arbejder kun med det, psykologen selv vælger at skrive eller indtale efter sessionen.
                 </p>
                 <p className={BODY}>
-                  Det er ikke det samme som at optage sessionen. Diktering sker efter sessionen er slut: det er
-                  psykologens egne ord, ikke en optagelse af det fortrolige rum.
+                  Diktering sker, efter sessionen er slut. Det er psykologens egne ord, ikke det fortrolige rum.
                 </p>
                 <p className={BODY}>
                   Det betyder, at den første afgrænsning sker før AI-behandlingen, ikke bagefter.
@@ -199,9 +198,6 @@ export default function TilgangPage() {
                 </p>
               </div>
             </Columns>
-            <p className={`${MONO} text-[16px] leading-[1.6] border-l-4 border-ink pl-5 max-w-[680px] m-0`}>
-              Det er ikke kun et datasikkerhedsvalg. Det er et fagligt valg.
-            </p>
           </div>
         </section>
 
@@ -220,7 +216,7 @@ export default function TilgangPage() {
                 overtage behandlingen af denne klient i morgen? Hverken mere eller mindre.
               </Row>
               <Row title="Klientgenkendelighed">
-                Klientens egne ord og udtryk bevares. Ikke omskrives til klinisk sprog.
+                Har du skrevet klientens egne ord og udtryk, bevares de. JournalKlar oversætter dem ikke til klinisk sprog.
               </Row>
               <Row title="Bøjning: ikke oversættelse">
                 JournalKlar må gerne bøje dine ord fra talesprog til skriftsprog. Det må ikke oversætte din kliniske
@@ -274,7 +270,7 @@ export default function TilgangPage() {
               </div>
             </Columns>
             <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(26px,3.2vw,44px)] leading-[1.12] tracking-[-0.035em]">
-              Outputtet fra JournalKlar er altid et journaludkast. Ikke en journal. Ikke en vurdering. Ikke en beslutning.
+              Det, JournalKlar leverer, er altid et udkast. Vurderingen og beslutningen er din.
             </p>
           </div>
         </section>
@@ -285,16 +281,16 @@ export default function TilgangPage() {
             <div className="md:flex-[1.3_1_560px] flex flex-col gap-5">
               <div className={`${MONO} text-[14px]`}>Arbejdsdelingen</div>
               <div className="font-grotesk font-extrabold text-[clamp(44px,5.4vw,76px)] leading-[0.98] tracking-[-0.045em]">
-                Din vurdering.
+                Du vurderer.
                 <br />
-                Vores struktur.
+                Vi sætter op.
               </div>
             </div>
             <div className="md:flex-[1_1_380px] flex flex-col gap-4">
-              <p className={BODY}>Psykologens faglige skøn er første led. Ikke et efterbehandlingstrin.</p>
+              <p className={BODY}>Psykologens faglige skøn kommer først. Opsætningen kommer bagefter.</p>
               <p className={BODY}>
-                Det er arbejdsdelingen mellem en psykolog og en dygtig sekretær. Sekretæren vælger intet for dig og
-                skriver intet, du ikke har sagt. Sekretæren tager det, du har vurderet, og sætter det rigtigt op. Den
+                Det er arbejdsdelingen mellem en psykolog og en dygtig sekretær. Sekretæren vælger ikke for dig. Formulerer
+                den noget, du ikke selv har skrevet, bliver det markeret, så du kan tjekke det. Sekretæren tager det, du har vurderet, og sætter det rigtigt op. Den
                 faglige selektion bliver hos dig. Opsætningen bliver vores.
               </p>
             </div>

@@ -68,7 +68,7 @@ const faqSchema = {
       name: "Er der AI-værktøjer der specifikt forholder sig til BEK 1361?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Kun i begrænset omfang. De gennemgåede værktøjer henviser generelt til GDPR og sundhedslovgivning, og enkelte nævner Psykologloven og Journalføringsbekendtgørelsen, men ingen af dem forholder sig specifikt til BEK 1361 eller den specifikke overgang for psykologer pr. 1. januar 2026.",
+        text: "Kun i begrænset omfang. De gennemgåede værktøjer henviser generelt til GDPR og sundhedslovgivning, og enkelte nævner Psykologloven og journalføringsbekendtgørelsen (BEK 1361) ved navn, men vi har ikke fundet nogen, der beskriver, hvordan deres udkast er bygget op efter den, eller forholder sig til overgangen for psykologer pr. 1. januar 2026.",
       },
     },
     {
@@ -544,7 +544,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                   Er der AI-værktøjer der specifikt forholder sig til BEK 1361?
                 </p>
                 <p className="font-ptserif text-[18px] leading-[1.6] m-0">
-                  Kun i begrænset omfang. De gennemgåede værktøjer henviser generelt til GDPR og sundhedslovgivning, og enkelte nævner Psykologloven og Journalføringsbekendtgørelsen, men ingen af dem forholder sig specifikt til BEK 1361 eller den specifikke overgang for psykologer pr. 1. januar 2026.
+                  Kun i begrænset omfang. De gennemgåede værktøjer henviser generelt til GDPR og sundhedslovgivning, og enkelte nævner Psykologloven og journalføringsbekendtgørelsen (BEK 1361) ved navn, men vi har ikke fundet nogen, der beskriver, hvordan deres udkast er bygget op efter den, eller forholder sig til overgangen for psykologer pr. 1. januar 2026.
                 </p>
               </div>
 

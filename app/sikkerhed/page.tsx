@@ -50,7 +50,7 @@ const trustItems = [
   "Ingen optagelse af sessionen",
   "Ingen AI-træning på dine input",
   "Dansk server i Albertslund",
-  "Journalnoter gemmes ikke efter generering",
+  "Dine noter gemmes ikke efter generering",
 ];
 
 
@@ -83,36 +83,20 @@ const steps: { num: string; title: string; text: string; chip: string }[] = [
     num: "5",
     title: "Udkastet kontrolleres for mulige AI-tilføjelser",
     text: "Et ekstra valideringstrin markerer formuleringer, der ikke tydeligt kan spores til dine noter.",
-    chip: "Bedrock Haiku · Hallucinationsvalidering",
+    chip: "Bedrock Haiku · tjek for AI-tilføjelser",
   },
   {
     num: "6",
     title: "Du får udkastet tilbage",
     text: "Udkastet vises i din browser. Klientindholdet gemmes ikke i JournalKlar efter genereringen.",
-    chip: "No-cache · No-store · hukommelse ryddet",
+    chip: "Ingen kopi i browserens cache · hukommelsen ryddes",
   },
   {
     num: "7",
     title: "Kun teknisk brugsmetadata gemmes",
     text: "JournalKlar gemmer tidspunkt, svartid og tokenforbrug. Ikke klientnoter. Ikke journaludkast.",
-    chip: "userId · svartid · tokens · flag_count",
+    chip: "bruger-id · svartid · tekstmængde · antal markeringer",
   },
-];
-
-const transcriberItems = [
-  "Optager hele sessionen",
-  "Transskriberer samtalen",
-  "AI'en vælger hvad der er fagligt vigtigt",
-  "Mere data i omløb",
-  "Fagligt ansvar uklart",
-];
-
-const journalklarItems = [
-  "Du skriver dine egne noter",
-  "Ingen lydoptagelse",
-  "Du vælger hvad der er fagligt vigtigt",
-  "Mindre data i omløb",
-  "Fagligt ansvar hos dig",
 ];
 
 const systemCards: {
@@ -251,7 +235,7 @@ export default function SikkerhedPage() {
               </p>
             </div>
             <div className="flex flex-col gap-5">
-              <div className={`${MONO} text-[14px] text-text-soft`}>Fire garantier</div>
+              <div className={`${MONO} text-[14px] text-text-soft`}>Fire løfter</div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {trustItems.map((item, i) => (
                   <div
@@ -278,55 +262,39 @@ export default function SikkerhedPage() {
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="flex flex-col gap-5 max-w-[820px]">
               <h2 className={`${H2} text-ink`}>JournalKlar optager <Marker>ikke samtalen.</Marker></h2>
-              <p className={LEAD}>Mange AI-værktøjer til sundhedsfaglig dokumentation starter med at optage eller transskribere hele samtalen. JournalKlar er bygget anderledes.</p>
+              <p className={LEAD}>
+                De fleste værktøjer på markedet optager samtalen og laver udkastet ud fra en transskription (se{" "}
+                <a href="/ai-journalforingsvaerktoj-sammenligning" className="text-ink underline underline-offset-4">oversigten</a>).
+                JournalKlar starter i stedet med dine egne noter. Det betyder mindre data i omløb, og at udvælgelsen er din.
+              </p>
+              <p className={LEAD}>Valget handler om dataminimering, fagligt ansvar og respekt for klientens fortrolighed.</p>
             </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="bg-ink text-white rounded-2xl p-7 md:p-8 flex flex-col gap-6">
-                <div className={`${MONO} text-[14px] text-text-soft`}>JournalKlar</div>
-                <ul className="m-0 p-0 list-none flex flex-col gap-4">
-                  {journalklarItems.map((item) => (
-                    <Dash key={item} dark>{item}</Dash>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-white text-ink border-2 border-ink rounded-2xl p-7 md:p-8 flex flex-col gap-6">
-                <div className={`${MONO} text-[14px] text-text-muted`}>Transskriptionsbaseret AI</div>
-                <ul className="m-0 p-0 list-none flex flex-col gap-4">
-                  {transcriberItems.map((item) => (
-                    <Dash key={item}>{item}</Dash>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(24px,2.6vw,36px)] leading-[1.15] tracking-[-0.03em] text-ink">
-              Det er ikke kun et teknisk valg. Det er et psykologfagligt valg om dataminimering, fagligt ansvar og respekt for klientens fortrolighed.
-            </p>
           </div>
         </section>
 
-        {/* 3. Der er ikke noget at hacke */}
+        {/* 3. Ingen journaldatabase */}
         <section className="bg-ink text-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-            <div className={`${MONO} text-[14px] text-text-soft`}>Ingen data at hacke</div>
-            <h2 className={`${H2} text-white`}>Der er ikke noget at hacke.</h2>
+            <div className={`${MONO} text-[14px] text-text-soft`}>Ingen journaldatabase</div>
+            <h2 className={`${H2} text-white`}>Der er ingen journalnoter at hente.</h2>
             <div className="max-w-[760px] flex flex-col gap-5">
               <p className={BODY}>De fleste datasikkerhedsproblemer opstår fordi følsomme oplysninger er gemt et sted. Hos en leverandør, i en database, i en log.</p>
               <p className={BODY}>JournalKlar er bygget anderledes.</p>
-              <p className={BODY}>Dine noter sendes til JournalKlar for at generere et udkast. Når udkastet er leveret, fjernes klientindholdet fra serveren. Der er ingen database med journalnotater. Der er ingen log med klientoplysninger. Klientindhold gemmes ikke som journalindhold efter generering.</p>
+              <p className={BODY}>Dine noter sendes til JournalKlar for at generere et udkast. Når udkastet er leveret, fjernes klientindholdet fra serveren. I databasen ligger e-mail, praksisnavn og brugsmetadata. Ingen noter og ingen udkast. Klientindhold gemmes ikke efter generering, hverken i database eller logfiler.</p>
               <p className={BODY}>Den mest effektive beskyttelse af klientoplysninger er JournalKlars tilgang: at undlade at gemme dem.</p>
             </div>
           </div>
         </section>
 
-        {/* 4. Verificerbar beskyttelse */}
+        {/* 4. Indbygget kontrol */}
         <section className="bg-grey-200">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="flex flex-col gap-4">
-              <div className={`${MONO} text-[14px] text-text-muted`}>Verificerbar beskyttelse</div>
-              <h2 className={`${H2_SMALL}`}>Sådan ved du, at det passer</h2>
+              <div className={`${MONO} text-[14px] text-text-muted`}>Indbygget kontrol</div>
+              <h2 className={`${H2_SMALL}`}>Sådan sikrer vi, at det holder</h2>
             </div>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <p className={BODY}>Du skal ikke bare tage vores ord for det. De vigtigste løfter på denne side, at dine noter fjernes efter hver generering, at der ikke ligger klientindhold i logfiler, og at forsøg på at manipulere systemet afvises inden noterne sendes videre, er bygget ind som faste, automatiske tjek i koden.</p>
+              <p className={BODY}>De vigtigste løfter på denne side, at dine noter fjernes efter hver generering, at der ikke ligger klientindhold i logfiler, og at forsøg på at manipulere systemet afvises inden noterne sendes videre, er bygget ind som faste, automatiske tjek i koden.</p>
               <p className={BODY}>Tjekkene køres hver gang JournalKlar opdateres. Beskyttelsen afhænger altså ikke af, om nogen husker at gøre det rigtigt i en travl hverdag. Den er en del af måden systemet er bygget på.</p>
             </div>
           </div>

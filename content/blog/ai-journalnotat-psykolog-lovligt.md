@@ -66,9 +66,9 @@ Det er et krav til output, ikke til arbejdsproces. En AI-genereret tekst, der er
 
 ## Den manglende vejledning
 
-Styrelsen for Patientsikkerhed har på stps.dk oplyst, at de i løbet af 2026 vil udgive en nærmere vejledning om autoriserede psykologers journalføringspligt. Pr. maj 2026 er den ikke udgivet. Ingen officiel myndighed har på nuværende tidspunkt vejledt specifikt om brugen af AI-redskaber i psykologers journalføring.
+Styrelsen for Patientsikkerhed har på stps.dk oplyst, at de i løbet af 2026 vil udgive en nærmere vejledning om autoriserede psykologers journalføringspligt. Pr. december 2026 er den ikke udgivet. Ingen officiel myndighed har på nuværende tidspunkt vejledt specifikt om brugen af AI-redskaber i psykologers journalføring.
 
-Dansk Psykolog Forening anbefaler, at psykologer fortsætter med at journalføre som hidtil, og altid journalfører, hvis de er i tvivl om, hvad der gælder. Det er DPs officielle position per maj 2026, ikke en vejledning fra STPS.
+Dansk Psykolog Forening anbefaler, at psykologer fortsætter med at journalføre som hidtil, og altid journalfører, hvis de er i tvivl om, hvad der gælder. Det var DPs officielle position, da artiklen blev skrevet i maj 2026, og det er ikke en vejledning fra STPS.
 
 Det praktiske billede er altså dette: der er ingen lovhjemmel mod at bruge AI, men der er heller ingen officiel vejledning om, hvad der konkret kræves for at gøre det forsvarligt. Bekendtgørelsens generelle principper (ansvar hos psykologen, fagligt skøn om nødvendighed, tilpasning til den konkrete session) er det der gælder.
 
@@ -78,7 +78,7 @@ Det praktiske billede er altså dette: der er ingen lovhjemmel mod at bruge AI, 
 
 Spørgsmålet om AI og lovlighed rummer mere end BEK 1361. Journaloplysninger er særlige kategorier af personoplysninger efter GDPR artikel 9. Brugen af ethvert eksternt digitalt redskab til behandling af den slags data kræver et behandlingsgrundlag og som udgangspunkt en databehandleraftale med leverandøren.
 
-Det er et selvstændigt spørgsmål, adskilt fra spørgsmålet om bekendtgørelsens krav til journalindholdet. En AI-løsning kan være lovlig i BEK 1361-forstand og alligevel skabe problemer under GDPR, hvis databehandlingen ikke er dokumenteret korrekt. Det uddybes i en kommende artikel om databehandleraftaler på journalklar.dk/blog.
+Det er et selvstændigt spørgsmål, adskilt fra spørgsmålet om bekendtgørelsens krav til journalindholdet. En AI-løsning kan være lovlig i BEK 1361-forstand og alligevel skabe problemer under GDPR, hvis databehandlingen ikke er dokumenteret korrekt. Læs mere om databehandleraftalen på journalklar.dk/sikkerhed.
 
 ---
 

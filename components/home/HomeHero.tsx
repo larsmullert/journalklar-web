@@ -2,22 +2,22 @@ import Link from "next/link";
 
 // Eksempel-indhold (fiktivt). Noterne er brudt i korte linjer, så skrive-animationen kan køre linje for linje.
 const noteBlocks = [
-  ["Første samtale. Mand, 34. Henvist af læge", "pga. depression. Sygemeldt 3 mdr fra job"],
-  ["som projektleder. Nedsat energi, søvn,", "tab af lyst. Haft det sådan ca. 6 mdr."],
-  ["Udløst af samlivskonflikt og høj", "arbejdsbelastning. Ingen selvmordsrisiko,"],
-  ["spurgt direkte. Tidligere set psykolog"],
-  ["for 5 år siden, god oplevelse. Motiveret."],
-  ["Aftalte KAT, 10 sessioner. Næste tid om"],
-  ["1 uge. Informeret om journalføring og rammer."],
+  ["Første samtale. Mand, 34. Henvist af læge", "pga. depression. Sygemeldt 3 mdr fra job som"],
+  ["projektleder. Beskriver nedsat energi,", "søvnproblemer, tab af lyst. Haft det sådan"],
+  ["ca. 6 mdr. Udløst af samlivskonflikt og høj", "arbejdsbelastning. Ingen selvmordsrisiko,"],
+  ["spurgt direkte. Tidligere set psykolog for 5"],
+  ["år siden, god oplevelse. Motiveret for"],
+  ["forløb. Aftalte KAT-baseret tilgang, 10", "sessioner som udgangspunkt. Næste tid om 1"],
+  ["uge. Informeret om journalføring og rammer."],
 ];
 
 const draftParagraphs: { cls: string; text: string; soft?: boolean }[] = [
   { cls: "jk-d1", text: "[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]", soft: true },
   { cls: "jk-d1", text: "[DATO]. Første samtale.", soft: true },
-  { cls: "jk-d2", text: "Klienten er en 34-årig mand henvist af egen læge med henblik på behandling af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder." },
+  { cls: "jk-d2", text: "Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder." },
   { cls: "jk-d3", text: "Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning." },
   { cls: "jk-d4", text: "Ingen selvmordsrisiko, spurgt direkte." },
-  { cls: "jk-d5", text: "Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han fremstår motiveret for det aktuelle forløb." },
+  { cls: "jk-d5", text: "Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han er motiveret for forløbet." },
   { cls: "jk-d6", text: "Klienten er informeret om journalføring og rammerne for forløbet." },
 ];
 

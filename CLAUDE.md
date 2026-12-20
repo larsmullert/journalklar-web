@@ -134,7 +134,7 @@ Lovgrundlag:   BEK nr. 1361 af 24/11/2025
 Kerneforskel:  Post-session only — ingen optagelse eller transcription under session
 AI-lag:        AWS Bedrock eu-central-1.
                Dine input bruges ikke til modeltræning.
-               Klientindhold gemmes ikke som journalindhold efter generering.
+               Klientindhold gemmes ikke efter generering (hverken i database eller logfiler).
                Underleverandører beskrives på /sikkerhed.
 
 Hosting:       GITC BasisVPS, Albertslund
@@ -174,7 +174,7 @@ Brug ikke:
 - automatisk og uden undtagelse
 
 Brug hellere:
-- klientindhold gemmes ikke som journalindhold efter generering
+- klientindhold gemmes ikke efter generering, hverken i database eller logfiler
 - dine input bruges ikke til modeltræning
 - klientindhold behandles inden for EU
 - teknisk brugsmetadata kan gemmes uden klientindhold
