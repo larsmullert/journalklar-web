@@ -34,15 +34,15 @@ const softwareApplicationSchema = {
     },
   },
 };
-import Hero from "@/components/sections/Hero";
-import ManifestStrip from "@/components/sections/ManifestStrip";
-import SaadanVirkerDet from "@/components/sections/SaadanVirkerDet";
-import IPraksis from "@/components/sections/IPraksis";
-import Afgrænsning from "@/components/sections/Afgrænsning";
-import Sikkerhed from "@/components/sections/Sikkerhed";
-import Tillid from "@/components/sections/Tillid";
-import PrisOgCTA from "@/components/sections/PrisOgCTA";
-import FAQ from "@/components/sections/FAQ";
+import HomeHero from "@/components/home/HomeHero";
+import {
+  HomeStatement,
+  HomeSteps,
+  HomeApp,
+  HomeQuestions,
+  HomePrinciples,
+  HomePris,
+} from "@/components/home/HomeSections";
 import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
@@ -60,33 +60,19 @@ export const metadata: Metadata = {
   },
 };
 
-function Rule() {
-  return <hr className="border-none border-t border-sand m-0" />;
-}
-
 export default function Home() {
   return (
     <>
       <JsonLd data={softwareApplicationSchema} />
       <Nav />
       <main className="flex-1">
-        <Hero />
-        <Rule />
-        <ManifestStrip />
-        <Rule />
-        <SaadanVirkerDet />
-        <Rule />
-        <IPraksis />
-        <Rule />
-        <Afgrænsning />
-        <Rule />
-        <Sikkerhed />
-        <Rule />
-        <Tillid />
-        <Rule />
-        <PrisOgCTA />
-        <Rule />
-        <FAQ />
+        <HomeHero />
+        <HomeStatement />
+        <HomeSteps />
+        <HomeApp />
+        <HomeQuestions />
+        <HomePrinciples />
+        <HomePris />
       </main>
       <Footer />
     </>
