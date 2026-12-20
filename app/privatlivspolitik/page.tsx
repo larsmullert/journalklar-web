@@ -137,7 +137,7 @@ export default function PrivatlivspolitikPage() {
 
               <SubHeading>Besøgsstatistik</SubHeading>
               <DataTable>
-                <DataRow label="Hvad" value="Anonymiserede besøgsdata (sidevisninger, trafikkilde, enhedstype)." />
+                <DataRow label="Hvad" value="Besøgsdata knyttet til en tilfældig id i din browser (sidevisninger, trafikkilde, enhedstype)." />
                 <DataRow label="Formål" value="Forstå hvordan marketingsitet bruges så vi kan forbedre det." />
                 <DataRow label="Retsgrundlag" value="Samtykke (GDPR art. 6, stk. 1, litra a)." />
                 <DataRow label="Opbevaring" value="14 måneder (styret af Google Analytics)." />
@@ -146,7 +146,7 @@ export default function PrivatlivspolitikPage() {
 
               <SubHeading>Tilmelding og betaling</SubHeading>
               <DataTable>
-                <DataRow label="Hvad" value="Navn, e-mailadresse, betalingsoplysninger." />
+                <DataRow label="Hvad" value="E-mailadresse, praksisnavn og, når betaling er sat op, betalingsoplysninger. Når du accepterer databehandleraftalen, gemmes tidspunkt, version, IP-adresse og browsertype som dokumentation for accepten." />
                 <DataRow label="Formål" value="Oprette og administrere abonnement, sende kvitteringer." />
                 <DataRow label="Retsgrundlag" value="Opfyldelse af aftale (GDPR art. 6, stk. 1, litra b)." />
                 <DataRow label="Opbevaring" value="Abonnementets varighed + 5 år (bogføringsloven)." />
@@ -161,14 +161,23 @@ export default function PrivatlivspolitikPage() {
                 <DataRow label="Opbevaring" value="Slettes når henvendelsen er afsluttet og ikke længere relevant." />
               </DataTable>
 
+              <SubHeading>Henvendelser fra os</SubHeading>
+              <DataTable>
+                <DataRow label="Hvad" value="Din e-mailadresse, når vi skriver for at høre, hvordan du oplever JournalKlar." />
+                <DataRow label="Formål" value="Forbedre JournalKlar." />
+                <DataRow label="Retsgrundlag" value="Legitim interesse (GDPR art. 6, stk. 1, litra f)." />
+                <DataRow label="Bemærkning" value="Du kan altid bede os om ikke at skrive til dig af den grund." />
+              </DataTable>
+
               {/* ── Leverandører marketingsite ── */}
               <SectionHeading>Leverandører · journalklar.dk</SectionHeading>
-              <Body>Følgende tredjepart modtager data i forbindelse med journalklar.dk:</Body>
+              <Body>Følgende leverandører modtager data i forbindelse med journalklar.dk:</Body>
               <Table
                 headers={["Leverandør", "Formål", "Data", "Region"]}
                 rows={[
-                  ["Google Ireland Limited", "Besøgsstatistik (kun ved samtykke)", "Anonymiserede besøgsdata", "EU"],
-                  ["Alunta ApS", "Abonnementsadministration", "Navn, email, abonnementsstatus", "Danmark"],
+                  ["Vercel Inc.", "Drift af journalklar.dk og tilmeldingsformularen", "IP-adresse og tekniske logs. Ved tilmelding: e-mail, praksisnavn og adgangskode, som sendes krypteret videre til appen", "Tilmelding behandles i Frankfurt (EU). Vercel er et amerikansk selskab, certificeret under EU-US Data Privacy Framework"],
+                  ["Google Ireland Limited", "Besøgsstatistik (kun ved samtykke)", "Besøgsdata knyttet til en tilfældig browser-id", "EU"],
+                  ["Alunta ApS", "Abonnementsadministration", "E-mail, praksisnavn, abonnementsstatus", "Danmark"],
                   ["Quickpay A/S", "Betalingsformidling", "Betalingsoplysninger", "Danmark"],
                 ]}
               />
@@ -199,32 +208,34 @@ export default function PrivatlivspolitikPage() {
 
               <SubHeading>Brugerprofil</SubHeading>
               <DataTable>
-                <DataRow label="Hvad" value="Navn, e-mailadresse, abonnementsstatus." />
+                <DataRow label="Hvad" value="E-mailadresse, praksisnavn, abonnementsstatus." />
                 <DataRow label="Formål" value="Login, adgangskontrol og abonnementsstyring." />
                 <DataRow label="Retsgrundlag" value="Opfyldelse af aftale (GDPR art. 6, stk. 1, litra b)." />
-                <DataRow label="Opbevaring" value="Abonnementets varighed + 5 år (bogføringsloven)." />
+                <DataRow label="Opbevaring" value="Så længe du har en konto. Slettes 30 dage efter opsigelse. Fakturaer opbevares i 5 år efter bogføringsloven." />
               </DataTable>
 
               {/* ── Leverandører app ── */}
               <SectionHeading>Leverandører · app.journalklar.dk</SectionHeading>
               <Body>
-                Følgende leverandører behandler data som en del af appen.
-                Ingen af disse leverandører modtager data fra journalklar.dk (marketingsitet).
+                Følgende leverandører behandler data som en del af appen. Tilmeldinger fra
+                journalklar.dk sendes videre til appen; ellers modtager disse leverandører ikke
+                data fra journalklar.dk.
               </Body>
               <Table
                 headers={["Leverandør", "Rolle", "Klientindhold", "Region"]}
                 rows={[
-                  ["GITC ApS", "Serverhosting, database, backup", "Ingen", "Albertslund, Danmark"],
+                  ["GITC ApS", "Serverhosting, database, backup", "Midlertidigt i serverens hukommelse under generering, gemmes ikke", "Albertslund, Danmark"],
                   ["UpCloud Oy (GITC's underleverandør)", "Krypteret backupkopi", "Ingen", "Lagring i Ballerup, Danmark"],
                   ["AWS EMEA SARL", "AI-behandling via Bedrock (EU)", "Midlertidigt under generering", "EU"],
                   ["Alunta ApS", "Abonnementsadministration", "Ingen", "Danmark"],
                   ["Quickpay A/S", "Betalingsformidling", "Ingen", "Danmark"],
+                  ["Resend (Plus Five Five, Inc.)", "Afsendelse af mails om konto og abonnement", "Ingen", "Afsendelse fra EU (Irland)"],
                 ]}
               />
               <Body>
                 "Midlertidigt" betyder at klientindhold behandles under selve genereringen
                 og ikke gemmes bagefter. AWS træner ikke modeller på input.
-                Vi har databehandleraftaler med GITC, AWS og Alunta.
+                Vi har databehandleraftaler med GITC, AWS, Alunta og Resend.
               </Body>
 
               {/* ── Rettigheder ── */}
@@ -247,8 +258,8 @@ export default function PrivatlivspolitikPage() {
               {/* ── Cookies ── */}
               <SectionHeading>Cookies</SectionHeading>
               <Body>
-                Vi bruger kun cookies på journalklar.dk, ikke i appen.
-                Læs vores{" "}
+                På journalklar.dk bruger vi cookies som beskrevet i cookiepolitikken. Appen
+                bruger kun de nødvendige cookies til login. Læs vores{" "}
                 <a href="/cookiepolitik" className="text-ink underline underline-offset-4">
                   cookiepolitik
                 </a>{" "}
@@ -263,7 +274,7 @@ export default function PrivatlivspolitikPage() {
               </Body>
 
               <p className="font-plexmono text-[13px] text-text-muted mt-12">
-                Sidst opdateret: Maj 2026
+                Sidst opdateret: december 2026
               </p>
 
             </div>

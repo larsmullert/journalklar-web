@@ -16,6 +16,7 @@ const journalklar = [
 
 const juridisk = [
   { label: "Privatlivspolitik", href: "/privatlivspolitik" },
+  { label: "Handelsbetingelser", href: "/handelsbetingelser" },
   { label: "Databehandleraftale", href: "/databehandleraftale" },
   { label: "Cookiepolitik", href: "/cookiepolitik" },
 ];

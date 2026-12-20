@@ -132,12 +132,12 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Hvad koster JournalKlar?",
-      "acceptedAnswer": { "@type": "Answer", "text": "199 kr. pr. måned ekskl. moms uden binding, eller 1.999 kr. pr. år ekskl. moms, svarende til 166 kr. pr. måned. Begge abonnementer giver fuld adgang til alle funktioner." },
+      "acceptedAnswer": { "@type": "Answer", "text": "199 kr. pr. måned ekskl. moms (248,75 kr. inkl. moms). Ingen binding, og du har adgang til alle funktioner." },
     },
     {
       "@type": "Question",
       "name": "Kan jeg opsige når som helst?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Det månedlige abonnement kan opsiges når som helst uden varsel. Det årlige abonnement løber perioden ud." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Opsigelsen gælder fra udgangen af den måned, du har betalt for." },
     },
     {
       "@type": "Question",
@@ -367,11 +367,11 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Hvad koster JournalKlar?",
-        a: "199 kr. pr. måned ekskl. moms uden binding, eller 1.999 kr. pr. år ekskl. moms, svarende til 166 kr. pr. måned. Begge abonnementer giver fuld adgang til alle funktioner.",
+        a: "199 kr. pr. måned ekskl. moms (248,75 kr. inkl. moms). Ingen binding, og du har adgang til alle funktioner.",
       },
       {
         q: "Kan jeg opsige når som helst?",
-        a: "Ja. Det månedlige abonnement kan opsiges når som helst uden varsel. Det årlige abonnement løber perioden ud.",
+        a: "Ja. Opsigelsen gælder fra udgangen af den måned, du har betalt for.",
       },
       {
         q: "Kan jeg få faktura?",

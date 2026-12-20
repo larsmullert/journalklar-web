@@ -265,7 +265,7 @@ export default function SaadanVirkerDetPage() {
             <p className={`${LEAD} max-w-[620px]`}>Det tager to minutter at komme i gang. Ingen binding. Ingen betalingskort ved opstart.</p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
-                href="/#pris"
+                href="/tilmeld"
                 className="inline-flex items-center min-h-[56px] px-8 rounded bg-ink text-white font-grotesk font-medium text-[18px] no-underline"
               >
                 Prøv gratis i 30 dage

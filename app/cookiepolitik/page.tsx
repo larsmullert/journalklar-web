@@ -3,7 +3,7 @@ import Footer from "@/components/sections/Footer";
 
 export const metadata = {
   title: "Cookiepolitik",
-  description: "Cookiepolitik for journalklar.dk: JournalKlar bruger kun nødvendige cookies til session og cookievalg. Ingen sporings- eller markeringscookies.",
+  description: "Cookiepolitik for journalklar.dk: hvilke cookies vi bruger, hvorfor, og hvordan du ændrer dit valg. Statistik kun med dit samtykke. Ingen marketingcookies.",
   alternates: {
     canonical: "https://www.journalklar.dk/cookiepolitik",
   },
@@ -77,15 +77,16 @@ export default function CookiepolitikPage() {
                 journalklar.dk bruger, hvorfor, og hvad du kan gøre ved det.
               </p>
               <p className="font-ptserif text-[18px] text-ink leading-[1.65] mb-0">
-                Cookies bruges KUN på journalklar.dk, marketingsitet.
-                app.journalklar.dk sætter ingen cookies og tracker ingen besøgende.
+                Denne side handler om journalklar.dk. app.journalklar.dk bruger kun de
+                nødvendige cookies, der skal til for at logge dig ind og holde dig logget ind,
+                og ingen cookies til statistik eller marketing.
               </p>
 
               <SectionHeading>Hvad er cookies?</SectionHeading>
               <Body>
                 Cookies er små tekstfiler der gemmes i din browser når du besøger en hjemmeside.
                 De kan bruges til at huske præferencer, forstå hvordan siden bruges, og måle
-                effekten af markedsføring.
+                effekten af markedsføring. journalklar.dk bruger dem kun til de to første.
               </Body>
 
               <ContextHeading>journalklar.dk · marketingsitet</ContextHeading>
@@ -110,35 +111,32 @@ export default function CookiepolitikPage() {
                 de data de indsamler. Du accepterer dermed også Googles egne betingelser.
               </Body>
               <Body>
-                Data er anonymiserede. Google sletter data efter 14 måneder.
-                Databehandler: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+                Dataene er knyttet til en tilfældig id i din browser, ikke til dit navn. Google
+                opbevarer dem i 14 måneder. Google Ireland Limited (Gordon House, Barrow Street,
+                Dublin 4, Irland) er delvist vores databehandler og delvist selvstændig dataansvarlig.
               </Body>
               <Body>Disse cookies sættes ikke før du har givet samtykke.</Body>
 
-              <SubHeading badge="Kræver samtykke">Marketingcookies</SubHeading>
+              <SubHeading badge="Bruges ikke">Marketingcookies</SubHeading>
               <Body>
-                Hvis du accepterer marketingcookies, kan vi måle effekten af annoncer på
-                Google Ads og Meta. Vi bruger ikke marketingcookies til at opbygge profiler
-                eller til retargeting, kun til at måle vores egne annoncer.
+                journalklar.dk bruger ikke marketingcookies. Vi måler ikke annoncer og bruger
+                ikke retargeting. Hvis det ændrer sig, opdaterer vi denne side og beder om dit
+                samtykke først.
               </Body>
-              <Body>
-                Databehandlere (ved samtykke): Google Ireland Limited og Meta Platforms Ireland Limited.
-              </Body>
-              <Body>Disse cookies sættes ikke før du har givet samtykke.</Body>
 
               <ContextHeading>app.journalklar.dk · appen</ContextHeading>
               <SectionHeading>Hvad vi ikke gør</SectionHeading>
               <ul className="font-ptserif text-[18px] text-ink leading-[1.65] space-y-1 list-none p-0 mb-4">
-                <li>— Vi bruger ikke cookies i JournalKlar-appen (app.journalklar.dk)</li>
+                <li>— Appen bruger kun nødvendige login-cookies. Ingen statistik og ingen marketing.</li>
                 <li>— Vi sælger ikke data til tredjeparter</li>
                 <li>— Vi bruger ikke cookies til at opbygge personprofiler</li>
               </ul>
 
               <SectionHeading>Google Consent Mode v2</SectionHeading>
               <Body>
-                journalklar.dk bruger Google Consent Mode v2. Det betyder at Google som
-                udgangspunkt ikke må sætte analyse- eller reklamecookies. Først når du
-                aktivt accepterer de relevante kategorier opdateres tilladelsen.
+                journalklar.dk bruger Google Consent Mode v2. Det betyder, at Google som
+                udgangspunkt ikke må sætte analysecookies. Først når du accepterer statistik,
+                opdateres tilladelsen. Reklamecookies er altid slået fra.
               </Body>
 
               <SectionHeading>Sådan ændrer du dit valg</SectionHeading>
@@ -158,7 +156,7 @@ export default function CookiepolitikPage() {
               </address>
 
               <p className="font-plexmono text-[13px] text-text-muted mt-12">
-                Sidst opdateret: Maj 2026
+                Sidst opdateret: december 2026
               </p>
 
             </div>

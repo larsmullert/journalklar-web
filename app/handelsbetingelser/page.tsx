@@ -66,7 +66,7 @@ export default function HandelsbetingelserPage() {
                   Handelsbetingelser for JournalKlar
                 </h1>
                 <p className="font-ptserif text-[18px] text-text-muted leading-[1.55] m-0">
-                  Version 1.0 — [indsæt dato] · CVR-nummer: 35949542
+                  Version 1.1 · 20. december 2026 · CVR-nummer: 35949542
                 </p>
               </div>
               <div className="print-hide flex-shrink-0 pt-2">
@@ -102,20 +102,16 @@ export default function HandelsbetingelserPage() {
               Der kræves ikke betalingskort for at starte prøveperioden.
             </Body>
             <Body>
-              Prøveperioden kan kun benyttes én gang per person og per virksomhed (CVR-nummer).
+              Prøveperioden kan kun benyttes én gang per person og per praksis.
             </Body>
 
             <Section>4. Abonnement og priser</Section>
             <Body>
               Efter prøveperioden kræves et aktivt abonnement for at anvende JournalKlar.
             </Body>
-            <Bullets items={[
-              <><strong>Månedligt:</strong> 199 kr/md ekskl. moms, faktureret månedligt forud.</>,
-              <><strong>Årligt:</strong> 1.999 kr/år ekskl. moms, faktureret årligt forud.</>,
-            ]} />
             <Body>
-              Alle priser er eksklusiv dansk moms (25%). Den samlede pris inklusiv moms er henholdsvis
-              248,75 kr/md og 2.498,75 kr/år.
+              Abonnementet koster 199 kr/md ekskl. moms (248,75 kr/md inkl. 25 % moms) og faktureres
+              månedligt forud.
             </Body>
             <Body>
               Vi forbeholder os ret til at ændre priserne med 30 dages varsel. En prisstigning giver dig ret
@@ -150,7 +146,7 @@ export default function HandelsbetingelserPage() {
               påbegyndte perioder.
             </Body>
             <Body>
-              Opsigelse sker via din kontoprofil eller ved henvendelse til os på{" "}
+              Opsigelse sker ved at skrive til{" "}
               <a
                 href="mailto:lars@journalklar.dk"
                 className="text-ink underline underline-offset-4"
@@ -166,13 +162,13 @@ export default function HandelsbetingelserPage() {
 
             <Section>8. Dine data og behandling af personoplysninger</Section>
             <Body>
-              JournalKlar er bygget efter et zero-retention-princip: dine noter og de genererede udkast gemmes ikke
-              på vores servere. Al behandling sker i arbejdshukommelsen og slettes umiddelbart efter, at udkastet
-              er returneret til dig.
+              Dine noter og de genererede udkast behandles kun, mens udkastet bliver lavet. Behandlingen sker i
+              serverens arbejdshukommelse, og klientindholdet fjernes, når udkastet er sendt tilbage til dig. Det
+              gemmes ikke i database eller logfiler og bruges ikke til at træne AI-modeller.
             </Body>
             <Body>
-              Vi gemmer udelukkende: kontooplysninger (navn, e-mail), abonnementsstatus og tekniske metadata.
-              Der gemmes aldrig klientoplysninger eller journalindhold.
+              Vi gemmer kontooplysninger (e-mail og praksisnavn), abonnementsstatus og teknisk brugsmetadata
+              uden klientindhold.
             </Body>
             <Body>
               Databehandling er reguleret i vores databehandleraftale, som du accepterer ved oprettelse af din konto.

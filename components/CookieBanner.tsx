@@ -170,7 +170,6 @@ export default function CookieBanner() {
   const [view, setView] = useState<View>("hidden");
   const [visible, setVisible] = useState(false);
   const [statistics, setStatistics] = useState(false);
-  const [marketing, setMarketing] = useState(false);
 
   // Vis banner ved første besøg
   useEffect(() => {
@@ -193,7 +192,6 @@ export default function CookieBanner() {
       const consent = getConsent();
       if (consent) {
         setStatistics(consent.statistics);
-        setMarketing(consent.marketing);
       }
       setVisible(false);
       setView("banner");
@@ -211,9 +209,9 @@ export default function CookieBanner() {
     setTimeout(() => setView("hidden"), 300);
   };
 
-  const acceptAll = () => dismiss(() => saveConsent(true, true));
-  const rejectAll = () => dismiss(() => saveConsent(false, false));
-  const saveCustom = () => dismiss(() => saveConsent(statistics, marketing));
+  const acceptAll = () => dismiss(() => saveConsent(true));
+  const rejectAll = () => dismiss(() => saveConsent(false));
+  const saveCustom = () => dismiss(() => saveConsent(statistics));
 
   if (view === "hidden") return null;
 
@@ -282,7 +280,7 @@ export default function CookieBanner() {
                 }}
               >
                 De nødvendige får systemet til at køre rundt. Med din tilladelse bruger vi
-                statistik til at forstå adfærden på siden, og marketing til at måle vores annoncer.
+                statistik til at forstå, hvordan siden bliver brugt.
               </div>
               <div
                 style={{
@@ -387,12 +385,6 @@ export default function CookieBanner() {
               description="Hjælper os med at forstå, hvordan siden bruges, så vi kan forbedre den."
               checked={statistics}
               onChange={setStatistics}
-            />
-            <CategoryRow
-              title="Marketing"
-              description="Hjælper os med at måle effekten af annoncering på fx Google, Meta og LinkedIn."
-              checked={marketing}
-              onChange={setMarketing}
             />
 
             {/* Knapper */}

@@ -43,7 +43,7 @@ export default function BekraeftelsePage() {
           lineHeight: 1.2,
           marginBottom: "28px",
         }}>
-          Din konto er klar
+          Tjek din mail
         </h1>
 
         {/* Body */}
@@ -55,8 +55,8 @@ export default function BekraeftelsePage() {
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
-          Vi har sendt en bekræftelsesmail til din indbakke. Tjek eventuelt din spam- eller
-          reklame-mappe: den kan godt lande der første gang.
+          Du har fået en mail med et link. Klik på det for at aktivere din konto. Kan du ikke
+          finde mailen, så kig i spam eller reklamer – den første lander der af og til.
         </p>
 
         <p style={{
@@ -67,8 +67,7 @@ export default function BekraeftelsePage() {
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
-          Klik på linket i mailen for at aktivere din konto. Herefter kan du gå direkte ind
-          på{" "}
+          Når kontoen er aktiveret, logger du ind på{" "}
           <a
             href="https://app.journalklar.dk"
             style={{
@@ -79,7 +78,7 @@ export default function BekraeftelsePage() {
           >
             app.journalklar.dk
           </a>
-          {" "}og begynde at bruge værktøjet.
+          .
         </p>
 
         <p style={{
@@ -90,18 +89,8 @@ export default function BekraeftelsePage() {
           lineHeight: 1.85,
           marginBottom: "16px",
         }}>
-          De første 30 dage er gratis.
-        </p>
-
-        <p style={{
-          fontFamily: "var(--nf-ptserif), Georgia, serif",
-          fontSize: "16px",
-          fontWeight: 400,
-          color: "#111111",
-          lineHeight: 1.85,
-          marginBottom: "16px",
-        }}>
-          Vi sender en mail 7 dage inden prøveperioden slutter, så du ikke bliver overrasket.
+          De første 30 dage er gratis, og der er ingen binding. En uge før prøveperioden
+          slutter, får du en mail.
         </p>
 
         <p style={{
@@ -112,8 +101,19 @@ export default function BekraeftelsePage() {
           lineHeight: 1.85,
           marginBottom: "0",
         }}>
-          Det er JournalKlars mål, at du bliver så glad for værktøjet, at du gerne vil betale
-          199 kr. om måneden. Det synes vi er en meget fair pris.
+          Undervejs skriver jeg måske og spørger, hvordan det går. Svar, hvis du har lyst. Har
+          du spørgsmål før da, så skriv til{" "}
+          <a
+            href="mailto:lars@journalklar.dk"
+            style={{
+              color: "#111111",
+              borderBottom: "1px solid #111111",
+              textDecoration: "none",
+            }}
+          >
+            lars@journalklar.dk
+          </a>
+          .
         </p>
 
         {/* Sign-off */}
@@ -148,19 +148,6 @@ export default function BekraeftelsePage() {
             Psykolog og grundlægger af JournalKlar
           </p>
         </div>
-
-        {/* PS */}
-        <p style={{
-          fontFamily: "var(--nf-ptserif), Georgia, serif",
-          fontSize: "13px",
-          fontWeight: 400,
-          color: "#595959",
-          lineHeight: 1.75,
-          marginTop: "32px",
-        }}>
-          PS. Om du fortsætter eller ej, må du ikke blive overrasket, hvis du bliver
-          kontaktet angående feedback. Det er den eneste måde JournalKlar kan blive bedre.
-        </p>
 
       </div>
     </main>
