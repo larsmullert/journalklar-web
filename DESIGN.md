@@ -323,23 +323,40 @@ psykologen arbejder.
 
 Den nuværende orange markering (`orange-600`, `#E04500`) udgår helt.
 
-### Markeringer i udkastet (foreløbig)
+### Markeringer i udkastet
 
-Udkastet kan indeholde tre slags markeringer. De skelnes på form, fordi der kun er én farve:
+Udkastet kan indeholde tre slags markeringer. For at holde teksten overskuelig står de lange klammer ikke
+i visningen. I stedet står et lille nummer, der hvor markeringen hører til, og alle markeringer samles i en
+liste under udkastet. Besluttet af Lars 20. december 2026; afprøvet på et udkast med alle tre slags.
 
 ```
-[MANGLER: ...]              Hel gul baggrund (--mark), sort tekst. Lovpligtigt, skal udfyldes.
-                            Samme udtryk som "mangler"-blokken på sitet.
-[IKKE I DINE NOTER: ...]    Gul understregning, 3px, ingen baggrund. Fagligt valg, ikke en fejl.
-[AI-tilføjet: ...]          1px sort ramme, ingen baggrund, mono-mærkat "ai-tilføjet" foran.
-                            Noget, valideringen mener ikke står i noterne. Skal gennemgås.
+[MANGLER: ...]              Bliver stående i teksten: hel gul baggrund (--mark), mono-mærkat "mangler" og
+                            selve teksten i serif, efterfulgt af nummeret. Lovpligtigt, skal udfyldes.
+[IKKE I DINE NOTER: ...]    Kun et lille mono-nummer med gul understregning (3px) i teksten. Står en eller
+                            flere alene på en linje, får de mærkaten "ikke i dine noter" foran.
+                            Fagligt valg, ikke en fejl.
+[AI-tilføjet: ...]          Den formulering, valideringen har markeret, står i teksten med 1px sort ramme,
+                            efterfulgt af et nummer i sort ramme. Skal gennemgås.
 ```
 
-Teksten i markeringerne står i samme serif som udkastet. Mærkater (fx "mangler", "ikke i dine noter",
-"ai-tilføjet") står i mono med små bogstaver.
+Numrene er fortløbende i den rækkefølge, markeringerne står i teksten. Nummeret har samme form som
+markeringens type (gul flade, gul understregning, sort ramme), både i teksten og i listen.
 
-Skal afprøves på et rigtigt udkast med alle tre slags. Hvis understregning og ramme er for svære at skelne,
-vælges en anden form, ikke en ny farve.
+**Opmærksomhedspunkter** (under udkastet): overskrift i grotesk 500, 18px, med antal i mono. Tre grupper i
+fast rækkefølge: "Mangler" (skal udfyldes), "Ikke i dine noter" (overvej, hvis relevant), "AI-tilføjet"
+(tjek formuleringen). Hvert punkt viser nummeret og teksten i serif og er et link til stedet i udkastet.
+Tomme grupper vises ikke.
+
+Visningen ændrer ikke udkastets tekst. Redigering ("Rediger") viser teksten med klammerne, som den er.
+
+**"Kopiér alt" kopierer en ren tekst** med så lidt efterarbejde som muligt (besluttet af Lars 20. december 2026):
+`[IKKE I DINE NOTER]` fjernes, `[AI-tilføjet: ...]` bliver til selve formuleringen, "Bemærkning:"-linjer og
+markdown fjernes. `[MANGLER: ...]` og `[DATO]` bliver stående, fordi de skal udfyldes og ikke må forsvinde
+ubemærket. Efter kopiering står der, hvor mange "mangler" der stadig er i teksten.
+`[DATO]` er en pladsholder og ingen markering.
+
+Implementering: `src/lib/draft-markings.ts` (`parseDraft` finder og nummererer markeringerne, `toCopyText` laver kopien; begge med tests) og
+`src/components/DraftWorkspace.tsx` i appens repo.
 
 ### Typografi i appen
 
