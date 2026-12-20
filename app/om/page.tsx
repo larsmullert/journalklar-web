@@ -13,6 +13,7 @@ import {
   BODY,
   Columns,
   Row,
+  Marker,
 } from "@/components/pages/blocks";
 
 function JsonLd({ data }: { data: object }) {
@@ -110,9 +111,8 @@ export default function OmPage() {
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
             <div className="flex flex-col gap-9 md:flex-row md:items-stretch md:gap-16">
               <div className="md:flex-[1.5_1_0] flex flex-col gap-9">
-                <div className={`${MONO} text-[14px] text-text-muted`}>Psykologen bag værktøjet</div>
-                <h1 className={H1}>
-                  Et dansk fagværktøj med en psykolog bag.
+                <h1 className={`${H1} leading-[1.16]!`}>
+                  Et dansk fagværktøj <Marker>med en psykolog bag.</Marker>
                 </h1>
                 <p className={LEAD}>
                   JournalKlar er udviklet af Lars Mullert Pedersen, psykolog, som et specialiseret værktøj til privatpraktiserende psykologers journalføringsarbejde.
@@ -209,7 +209,6 @@ export default function OmPage() {
         {/* 5. Afslutning */}
         <section className="bg-mark text-ink">
           <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
-            <div className={`${MONO} text-[14px]`}>Afslutning</div>
             <h2 className={`${H2} text-ink max-w-[900px]`}>Bygget tæt på den praksis det skal bruges i.</h2>
             <div className="max-w-[760px] flex flex-col gap-5">
               <p className="m-0 font-ptserif text-[clamp(20px,2.2vw,26px)] leading-[1.5]">&ldquo;Jeg har ikke bygget JournalKlar for at gøre journalføring automatisk. Jeg har udviklet systemet, fordi jeg mener, at vi har brug for værktøjer, der tager både dokumentationsbyrden og psykologfagligheden alvorligt, på samme tid.&rdquo;</p>

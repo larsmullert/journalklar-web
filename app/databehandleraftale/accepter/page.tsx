@@ -41,9 +41,6 @@ export default function AccepterDPAPage() {
       <div style={{ maxWidth: "760px", margin: "0 auto", padding: "60px 24px 80px" }}>
 
         {/* Step indicator */}
-        <p style={{ fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "11px", fontWeight: 700, letterSpacing: 0, textTransform: "none", color: "#111111", marginBottom: "12px" }}>
-          Trin 3 af 3
-        </p>
 
         <h1 style={{ fontFamily: "var(--nf-grotesk), system-ui, sans-serif", fontSize: "clamp(28px, 3.5vw, 40px)", fontWeight: 800, color: "#111111", lineHeight: 1.2, marginBottom: "20px" }}>
           Læs og accepter databehandleraftalen

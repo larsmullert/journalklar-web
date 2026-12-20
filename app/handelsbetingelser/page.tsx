@@ -59,9 +59,6 @@ export default function HandelsbetingelserPage() {
             {/* Header-række */}
             <div className="flex items-start justify-between gap-8 mb-10">
               <div>
-                <p className="font-plexmono text-[14px] text-text-muted mb-4 m-0">
-                  Handelsbetingelser
-                </p>
                 <h1 className="m-0 mb-5 text-ink font-grotesk font-extrabold text-[clamp(34px,4.6vw,60px)] leading-[1.04] tracking-[-0.04em]">
                   Handelsbetingelser for JournalKlar
                 </h1>

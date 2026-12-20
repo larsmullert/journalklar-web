@@ -21,19 +21,6 @@ export default function BekraeftelsePage() {
 
       <div style={{ maxWidth: "540px", margin: "0 auto", padding: "60px 24px 80px" }}>
 
-        {/* Eyebrow */}
-        <p style={{
-          fontFamily: "var(--nf-ptserif), Georgia, serif",
-          fontSize: "11px",
-          fontWeight: 700,
-          letterSpacing: 0,
-          textTransform: "none",
-          color: "#111111",
-          marginBottom: "12px",
-        }}>
-          Konto oprettet
-        </p>
-
         {/* Heading */}
         <h1 style={{
           fontFamily: "var(--nf-grotesk), system-ui, sans-serif",

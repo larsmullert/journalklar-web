@@ -28,7 +28,6 @@ export default function BlogPage() {
       <main>
         <section className="bg-white">
           <div className={`${WRAP} pt-14 pb-12 md:pt-20 md:pb-16 flex flex-col gap-8`}>
-            <div className={`${MONO} text-[14px] text-text-muted`}>Faglige artikler</div>
             <h1 className={`${H1} max-w-[1000px]`}>
               Viden om journalføring og AI
             </h1>

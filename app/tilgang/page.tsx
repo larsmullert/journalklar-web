@@ -67,7 +67,6 @@ export default function TilgangPage() {
         {/* 1. Åbning */}
         <section className="bg-white">
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-9`}>
-            <div className={`${MONO} text-[14px] text-text-muted`}>JournalKlars tilgang</div>
             <h1 className={`${H1} max-w-[1040px]`}>
               AI må gerne hjælpe med journalføring, men ikke alt bør automatiseres.
             </h1>
@@ -269,7 +268,6 @@ export default function TilgangPage() {
         <section className="bg-mark text-ink">
           <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8 md:flex-row md:items-end md:gap-16`}>
             <div className="md:flex-[1.3_1_560px] flex flex-col gap-5">
-              <div className={`${MONO} text-[14px]`}>Arbejdsdelingen</div>
               <div className="font-grotesk font-extrabold text-[clamp(44px,5.4vw,76px)] leading-[0.98] tracking-[-0.045em]">
                 Du vurderer.
                 <br />

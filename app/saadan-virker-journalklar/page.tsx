@@ -105,9 +105,6 @@ function JournalUdkast() {
   );
 }
 
-function StepLabel({ children }: { children: React.ReactNode }) {
-  return <div className={`${MONO} text-[14px] text-text-muted mb-4`}>{children}</div>;
-}
 
 const H3 = "m-0 text-ink font-grotesk font-extrabold text-[clamp(26px,2.8vw,38px)] leading-[1.1] tracking-[-0.035em]";
 
@@ -122,7 +119,6 @@ export default function SaadanVirkerDetPage() {
         <section className="bg-white">
           <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
             <div className="max-w-[900px] flex flex-col gap-9">
-              <div className={`${MONO} text-[14px] text-text-muted`}>Sådan virker det</div>
               <h1 className={H1}>
                 Fra dine noter til et journaludkast.
               </h1>
@@ -135,7 +131,6 @@ export default function SaadanVirkerDetPage() {
         <section className="bg-grey-100">
           <div className={`${WRAP} ${SECTION_Y} grid grid-cols-1 gap-10 md:grid-cols-[2fr_3fr] md:gap-14 items-start`}>
             <div className="flex flex-col gap-5">
-              <StepLabel>Du skriver</StepLabel>
               <h3 className={H3}>Du skriver dine noter som du plejer.</h3>
               <p className={BODY}>Umiddelbart efter sessionen skriver eller indtaler du det du som psykolog vurderer er vigtigt: observationer, temaer, intervention, aftaler, plan. Skriv som psykolog, ikke som sekretær. Du skal ikke være din egen sekretær, det er JournalKlars arbejde. Det er dine faglige noter, ikke en færdig journal.</p>
               <p className={BODY}>Diktering er ikke det samme som at optage sessionen. Når du dikterer, taler du dine egne noter ind efter sessionen er slut. Ingen optager samtalen. Ingen lytter med.</p>
@@ -154,7 +149,6 @@ export default function SaadanVirkerDetPage() {
         <section className="bg-white">
           <div className={`${WRAP} ${SECTION_Y} grid grid-cols-1 gap-10 md:grid-cols-[2fr_3fr] md:gap-14 items-start`}>
             <div className="flex flex-col gap-5">
-              <StepLabel>JournalKlar strukturerer</StepLabel>
               <h3 className={H3}>JournalKlar omsætter dine noter til et struktureret journaludkast.</h3>
               <p className={BODY}>Dine noter omsættes til et journaludkast baseret på journalføringsbekendtgørelsens krav. Manglende oplysninger markeres tydeligt, så du aktivt tager stilling.</p>
               <p className={BODY}>Inden du ser udkastet, kører JournalKlar et ekstra sikkerhedstrin. Vi kalder det et hallucinationstjek. Det markerer formuleringer, der ikke tydeligt kan spores til dine rånoter.</p>
@@ -175,7 +169,6 @@ export default function SaadanVirkerDetPage() {
         <section className="bg-grey-100">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <StepLabel>Du godkender</StepLabel>
               <h3 className={H3}>Du læser igennem, retter og overfører til dit journalsystem.</h3>
               <p className={BODY}>Udkastet er altid et udgangspunkt, aldrig en færdig journal. Du afgør hvad der bliver til journal. Når du er tilfreds, kopierer du udkastet over i dit eget journalsystem.</p>
               <p className={BODY}>Udkastet findes kun på siden i din browser. Lukker eller genindlæser du siden, er det væk. På serveren er klientindholdet fjernet, så snart udkastet er sendt til dig.</p>
@@ -187,7 +180,6 @@ export default function SaadanVirkerDetPage() {
         {/* Vigtigt at vide */}
         <section className="bg-ink text-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-8`}>
-            <div className={`${MONO} text-[14px] text-text-soft`}>Vigtigt at vide</div>
             <h2 className={`${H2} text-white max-w-[1000px]`}>
               JournalKlar skriver ikke journalen for dig.
             </h2>

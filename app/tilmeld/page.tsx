@@ -140,17 +140,6 @@ export default function TilmeldPage() {
 
         {/* ─── Formular ─────────────────────────────────────────────── */}
         <>
-            <p style={{
-              fontFamily: "var(--nf-ptserif), Georgia, serif",
-              fontSize: "11px",
-              fontWeight: 700,
-              letterSpacing: 0,
-              textTransform: "none",
-              color: "#111111",
-              marginBottom: "12px",
-            }}>
-              Opret konto
-            </p>
 
             <h1 style={{
               fontFamily: "var(--nf-grotesk), system-ui, sans-serif",
