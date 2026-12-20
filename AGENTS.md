@@ -22,15 +22,16 @@ Kør ALDRIG: vercel deploy, vercel link, vercel pull
 ## Forbudte operationer
 - Rør ikke filer i app.journalklar.dk fra dette repository
 - Installer ikke UI-biblioteker (shadcn, radix, headless UI, etc.)
-- Brug ikke Inter, Roboto, DM Sans, Fraunces eller andre fonte end Source Serif 4 + Source Sans 3
+- Brug ikke andre fonte end Schibsted Grotesk, PT Serif og IBM Plex Mono (designsystem v2, se DESIGN.md)
 - Tilføj ikke box-shadow på cards eller komponenter
-- Tilføj ikke border-radius på knapper, cards eller bokse (undtagen app-frames)
-- Brug ikke orange på andet end eyebrow-labels og "Kræver stillingtagen"-elementer
+- Tilføj ikke border-radius ud over 4px på knapper og 16px på principkort og priskort (se DESIGN.md § Geometri)
+- Brug ikke andre farver end sort, hvid, grå og den ene markeringsfarve (--mark) (se DESIGN.md § Farver)
+- Tilføj ikke scroll-animationer (se DESIGN.md § Motion)
 
 ## Inden commit
 - Byg lokalt med `npm run build`, hvis du kan (kræver adgang til Google Fonts). Ellers er CI-checket på pull requesten kontrollen, og det skal være grønt.
 - `npm run lint` har kendte fejl (33 pr. 2026-12-19). Ryd ikke op i dem uden at blive bedt om det, og tilføj ikke nye.
-- Tjek at ingen ny kode bruger Fraunces, DM Sans, Inter eller andre ikke-godkendte fonte
+- Tjek at ingen ny kode bruger andre fonte end Schibsted Grotesk, PT Serif og IBM Plex Mono
 
 ## Filhierarki ved konflikt
 DESIGN.md > CLAUDE.md > øvrige filer

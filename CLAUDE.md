@@ -14,7 +14,7 @@ appen på app.journalklar.dk. Statistik via GTM/GA4.
 Next.js 16 (App Router)
 TypeScript
 Tailwind CSS (konfigureret med custom tokens)
-Google Fonts: Source Serif 4 + Source Sans 3
+Google Fonts: Schibsted Grotesk + PT Serif + IBM Plex Mono (via next/font/google)
 Vercel (hosting)
 ```
 
@@ -24,45 +24,19 @@ Ingen UI-biblioteker. Ingen animations-biblioteker. Byg komponenterne direkte.
 
 ## Designsystem
 
-Se DESIGN.md for den autoritative og fulde designreference — typografi, spacing, komponenter og forbudte valg. Ved enhver konflikt mellem CLAUDE.md og DESIGN.md gælder DESIGN.md.
+Se DESIGN.md for den autoritative og fulde designreference (designsystem v2, december 2026):
+typografi, farver, spacing, komponenter og forbudte valg. Ved enhver konflikt mellem CLAUDE.md og
+DESIGN.md gælder DESIGN.md.
 
-Tallene i dette afsnit er et uddrag. Ved afvigelse gælder DESIGN.md.
+Status: Sitet bygges om til v2 én side ad gangen. En side, der endnu ikke er bygget om, bruger stadig det
+gamle system (parchment, evergreen, Source Serif 4 + Source Sans 3), indtil den er godkendt og bygget.
+Nye og ombyggede sider følger kun v2.
 
-### Farver (tailwind.config.ts)
-
-```ts
-colors: {
-  parchment: '#F7F4EF',   // primær baggrund — aldrig ren hvid
-  evergreen: '#1D3A2F',   // headlines, brand, primær tekst
-  graphite:  '#2C2C2C',   // brødtekst
-  orange:    '#E04500',   // Eyebrow-labels og "Kræver stillingtagen"-markering. Aldrig knapper, links eller brødtekst.
-  sand:      '#E8E4DF',   // borders, dividers, sekundære baggrunde
-}
-```
-
-### Typografi
-
-```
-Source Serif 4 (serif)  → h1, h2, store talformater, citater
-Source Sans 3 (sans)    → alt andet
-```
-
-```
-h1:            Source Serif 4 400, clamp(44px, 6vw, 72px), tracking -0.02em
-h2:            Source Serif 4 400, clamp(28px, 3.5vw, 44px), tracking -0.015em
-section-label: Source Sans 3 500, 11px, tracking 0.14em, UPPERCASE, text-evergreen
-body:          Source Sans 3 400, 17px, leading-relaxed
-
-Google Fonts:  https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@300;400;500&display=swap
-```
-
-### Geometri og spacing
-
-Sharp corners overalt — ingen border-radius på knapper, cards eller bokse.
-Undtagelse: app-screenshot frames må have rounded-t-lg.
-
-Sektioner: 120px lodret og 64px vandret padding (DESIGN.md: --section-v og --section-h). På mobil: se Responsivt design nedenfor. Max-width: max-w-[1100px] mx-auto.
-Dividers: border-t border-sand.
+Kort fortalt:
+- Farver: sort (#111111), hvid, grå, og én markeringsfarve (gul, --mark). Aldrig creme, orange, grøn.
+- Fonte: Schibsted Grotesk (overskrifter, UI), PT Serif (tekst, udkast), IBM Plex Mono (noter, små mærkater)
+- Hjørner: skarpe. Undtagelser: knapper 4px, principkort og priskort 16px.
+- Ingen skygger. Ingen scroll-animationer.
 
 ---
 ## Responsivt design
@@ -182,9 +156,7 @@ Aldrig: "kraftfuld", "revolutionerende", "seamless", unødvendige adjektiver.
 
 ## Regler
 
-- Baggrund er altid parchment — aldrig white eller gray-*
-- Sharp corners — ingen rounded klasser undtagen på app-frames
-- Motion: følg DESIGN.md § Motion. Scroll-triggered fade-in og funktionelle overgange er tilladt og specificeret. Ingen scroll-jacking, ingen parallax, ingen auto-play.
+- Farver, flader, hjørner og motion følger DESIGN.md (v2). Ingen scroll-animationer, ingen parallax, ingen auto-play.
 - Ingen eksterne UI-biblioteker
 - Ingen billeder — illustrationer er HTML/SVG
 - Hvis der ikke er leveret konkret copy, brug [PLACEHOLDER]. Hvis promptet indeholder færdig copy, skal den bruges
