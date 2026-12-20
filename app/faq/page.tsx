@@ -94,8 +94,8 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Er der databehandleraftale, og hvornår underskriver jeg den?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Du underskriver en databehandleraftale, inden du går i gang. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR." },
+      "name": "Er der databehandleraftale, og hvornår accepterer jeg den?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Du accepterer databehandleraftalen, når du opretter din konto. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR." },
     },
     {
       "@type": "Question",
@@ -127,7 +127,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Er der en gratis prøveperiode, og kræver den betalingskort?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, underskriver databehandleraftalen og er i gang." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, accepterer databehandleraftalen og er i gang." },
     },
     {
       "@type": "Question",
@@ -319,8 +319,8 @@ const categories: FAQCategory[] = [
         a: "Appen og databasen kører på dansk server i Albertslund hos GITC ApS. AI-behandlingen sker hos AWS, inden for EU.",
       },
       {
-        q: "Er der databehandleraftale, og hvornår underskriver jeg den?",
-        a: "Ja. Du underskriver en databehandleraftale, inden du går i gang. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR.",
+        q: "Er der databehandleraftale, og hvornår accepterer jeg den?",
+        a: "Ja. Du accepterer databehandleraftalen, når du opretter din konto. Den beskriver præcist hvad der behandles af hvem, hvor og på hvilket grundlag. Du kan vise den til din fagforening eller den, du samarbejder med om GDPR.",
       },
       {
         q: "Hvordan adskiller JournalKlar sig fra at bruge ChatGPT?",
@@ -361,7 +361,7 @@ const categories: FAQCategory[] = [
     items: [
       {
         q: "Er der en gratis prøveperiode, og kræver den betalingskort?",
-        a: "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, underskriver databehandleraftalen og er i gang.",
+        a: "Ja, der er 30 dages gratis prøveperiode med fuld adgang til alle funktioner. Ingen betalingskort kræves for prøveperioden. Du opretter en konto, accepterer databehandleraftalen og er i gang.",
       },
       {
         q: "Hvad koster JournalKlar?",

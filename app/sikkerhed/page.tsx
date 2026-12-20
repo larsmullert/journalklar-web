@@ -92,7 +92,7 @@ const steps: { num: string; title: string; text: string; chip: string }[] = [
   {
     num: "7",
     title: "Kun teknisk brugsmetadata gemmes",
-    text: "JournalKlar gemmer tidspunkt, svartid og tokenforbrug. Ikke klientnoter. Ikke journaludkast.",
+    text: "JournalKlar gemmer tidspunkt, svartid og tekstmængde, men ingen noter og ingen udkast.",
     chip: "bruger-id · svartid · tekstmængde · antal markeringer",
   },
 ];
@@ -108,7 +108,7 @@ const gemmerIkke = [
 ];
 
 const gemmes = [
-  "Brugerprofil (navn, email)",
+  "Brugerprofil (e-mail, praksisnavn)",
   "Login- og sessionsdata",
   "Abonnementsstatus",
   "Brugsmetadata (tidspunkt, svartid, tokenforbrug, flag-antal)",
@@ -344,9 +344,9 @@ export default function SikkerhedPage() {
         <section id="databehandleraftale" className="bg-mark text-ink">
           <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
             <div className={`${MONO} text-[14px]`}>Dokumentation</div>
-            <h2 className={`${H2} text-ink max-w-[1000px]`}>Databehandleraftalen underskrives inden brug.</h2>
+            <h2 className={`${H2} text-ink max-w-[1000px]`}>Databehandleraftalen accepteres, før du går i gang.</h2>
             <div className="max-w-[760px] flex flex-col gap-5">
-              <p className={BODY}>Inden du går i gang med JournalKlar, underskrives en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.</p>
+              <p className={BODY}>Når du opretter din konto, accepterer du en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.</p>
               <p className={BODY}>Aftalen dækker: behandlingsformål, datatyper, behandlingsgrundlag (GDPR art. 28), underleverandørernes rolle, opbevaringsperiode og slettepolitik. Du kan vise den til din fagforening eller den du samarbejder med om GDPR.</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">

@@ -131,16 +131,8 @@ export default function SaadanVirkerDetPage() {
           </div>
         </section>
 
-        {/* Arbejdsgangen */}
-        <section className="bg-grey-200">
-          <div className={`${WRAP} py-14 md:py-[72px] flex flex-col gap-5`}>
-            <h2 className={`${H2} text-ink`}>Tre trin.</h2>
-            <p className={LEAD}>Du skriver. JournalKlar sætter op. Du godkender.</p>
-          </div>
-        </section>
-
         {/* Trin 1 */}
-        <section className="bg-white">
+        <section className="bg-grey-100">
           <div className={`${WRAP} ${SECTION_Y} grid grid-cols-1 gap-10 md:grid-cols-[2fr_3fr] md:gap-14 items-start`}>
             <div className="flex flex-col gap-5">
               <StepLabel>Du skriver</StepLabel>
@@ -159,7 +151,7 @@ export default function SaadanVirkerDetPage() {
         </section>
 
         {/* Trin 2 */}
-        <section className="bg-grey-100">
+        <section className="bg-white">
           <div className={`${WRAP} ${SECTION_Y} grid grid-cols-1 gap-10 md:grid-cols-[2fr_3fr] md:gap-14 items-start`}>
             <div className="flex flex-col gap-5">
               <StepLabel>JournalKlar strukturerer</StepLabel>
@@ -180,7 +172,7 @@ export default function SaadanVirkerDetPage() {
         </section>
 
         {/* Trin 3 */}
-        <section className="bg-white">
+        <section className="bg-grey-100">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <div className="max-w-[760px] flex flex-col gap-5">
               <StepLabel>Du godkender</StepLabel>

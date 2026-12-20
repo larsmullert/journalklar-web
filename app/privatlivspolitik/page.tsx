@@ -129,7 +129,7 @@ export default function PrivatlivspolitikPage() {
               <Body>
                 <strong className="font-bold text-ink">Bemærkning om appen:</strong> Når du som psykolog bruger JournalKlar til at strukturere
                 noter om dine klienter, er du dataansvarlig for klientdata. JournalKlar er
-                databehandler. Det reguleres af databehandleraftalen der underskrives ved oprettelse.
+                databehandler. Det reguleres af databehandleraftalen, som du accepterer ved oprettelse.
               </Body>
 
               {/* ── journalklar.dk ── */}

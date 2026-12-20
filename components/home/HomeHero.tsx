@@ -26,7 +26,8 @@ export default function HomeHero() {
     <section className="bg-mark text-ink overflow-hidden">
       <div className="max-w-[1120px] mx-auto px-6 md:px-10 pt-12 md:pt-[72px] flex flex-col items-start gap-8">
         <h1 className="m-0 max-w-[1040px] font-grotesk font-extrabold text-ink text-[clamp(44px,6.1vw,88px)] leading-[0.98] tracking-[-0.045em]">
-          Du skriver noterne. Vi tager sekretærarbejdet.
+          Du skriver noterne. <br className="hidden md:block" />
+          Vi tager sekretærarbejdet.
         </h1>
 
         <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
