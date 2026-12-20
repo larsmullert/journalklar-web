@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const H2 = "m-0 font-grotesk font-extrabold text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.03em]";
-const H2_BIG = "m-0 font-grotesk font-extrabold text-[clamp(48px,6.1vw,88px)] leading-none tracking-[-0.04em]";
+const H2_BIG = "m-0 text-ink font-grotesk font-extrabold text-[clamp(48px,6.1vw,88px)] leading-none tracking-[-0.04em]";
 const WRAP = "max-w-[1120px] mx-auto px-6 md:px-10";
 const SECTION_Y = "py-16 md:py-[104px]";
 const BODY = "m-0 font-ptserif text-[19px] md:text-[21px] leading-[1.6]";
@@ -60,7 +60,7 @@ export function HomeSteps() {
   return (
     <section id="sadan" className="bg-white text-ink">
       <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
-        <h2 className={H2}>Tre skridt, og det sidste er dit.</h2>
+        <h2 className={`${H2} text-ink`}>Tre skridt, og det sidste er dit.</h2>
         <div className="flex flex-col">
           {steps.map((s, i) => (
             <div
@@ -97,7 +97,7 @@ export function HomeApp() {
   return (
     <section className="bg-grey-100 text-ink">
       <div className={`${WRAP} py-16 md:py-[88px] flex flex-col gap-8`}>
-        <h2 className={H2}>Samme stil i appen.</h2>
+        <h2 className={`${H2} text-ink`}>Samme stil i appen.</h2>
         <div className="bg-white border border-ink" aria-hidden="true">
           <div className="min-h-[56px] border-b border-ink flex items-center justify-between px-5 md:px-7">
             <div className="font-grotesk font-extrabold text-[18px]">JournalKlar</div>
@@ -172,7 +172,7 @@ export function HomeQuestions() {
   return (
     <section id="usikker" className="bg-white text-ink">
       <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-12`}>
-        <h2 className={H2}>Hvad er du usikker på?</h2>
+        <h2 className={`${H2} text-ink`}>Hvad er du usikker på?</h2>
         <div className="flex flex-col">
           {questions.map((x, i) => (
             <div
