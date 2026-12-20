@@ -111,7 +111,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Kan jeg indtale mine noter i stedet for at skrive dem?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Diktering bruger din browsers egen tale-til-tekst. Hvordan lyden præcis behandles, afhænger af din browser. JournalKlar modtager ikke lyden, kun den tekst, der kommer ud af dikteringen. Du bestemmer selv, hvad der dikteres." },
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Dikteringen sker på din egen computer: browserens talegenkendelse kører lokalt, så lyden ikke sendes nogen steder hen. JournalKlar modtager kun teksten. Kan din browser ikke køre dansk talegenkendelse lokalt, kan du ikke diktere, og du får besked om det. Første gang kan browseren skulle hente en dansk sprogpakke." },
     },
     {
       "@type": "Question",
@@ -344,7 +344,7 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Kan jeg indtale mine noter i stedet for at skrive dem?",
-        a: "Ja. Diktering bruger din browsers egen tale-til-tekst. Hvordan lyden præcis behandles, afhænger af din browser. JournalKlar modtager ikke lyden, kun den tekst, der kommer ud af dikteringen. Du bestemmer selv, hvad der dikteres.",
+        a: "Ja. Dikteringen sker på din egen computer: browserens talegenkendelse kører lokalt, så lyden ikke sendes nogen steder hen. JournalKlar modtager kun teksten. Kan din browser ikke køre dansk talegenkendelse lokalt, kan du ikke diktere, og du får besked om det. Første gang kan browseren skulle hente en dansk sprogpakke.",
       },
       {
         q: "Kan jeg tilpasse udkastet til min egen journalstil?",
