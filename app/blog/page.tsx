@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Nav from '@/components/sections/Nav'
 import Footer from '@/components/sections/Footer'
+import { WRAP, MONO, H1, Marker } from '@/components/pages/blocks'
 
 export const metadata: Metadata = {
   title: 'Journalføring og AI: artikler til psykologer',
@@ -24,82 +25,40 @@ export default function BlogPage() {
   return (
     <>
       <Nav />
-      <main style={{ backgroundColor: '#F7F4EF', minHeight: '100vh' }}>
-        <div
-          style={{
-            maxWidth: 1100,
-            margin: '0 auto',
-            padding: '6rem 1.5rem 8rem',
-          }}
-        >
-          <p
-            style={{
-              fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-              fontSize: 11,
-              fontWeight: 500,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              color: '#1D3A2F',
-              marginBottom: '2rem',
-            }}
-          >
-            Faglige artikler
-          </p>
-
-          <h1 style={{ marginBottom: '3rem' }}>Viden om journalføring og AI</h1>
-
-          <div style={{ borderTop: '1px solid #E8E4DF' }}>
-            {articles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/blog/${article.slug}`}
-                style={{
-                  display: 'block',
-                  borderBottom: '1px solid #E8E4DF',
-                  padding: '2rem 0',
-                  textDecoration: 'none',
-                  color: 'inherit',
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-                    fontSize: 13,
-                    fontWeight: 300,
-                    color: '#6B6860',
-                    marginBottom: '0.5rem',
-                  }}
-                >
-                  {article.dato} · {article.laese_tid}
-                </p>
-                <h2
-                  style={{
-                    fontFamily: 'var(--font-source-serif), Georgia, serif',
-                    fontWeight: 400,
-                    fontSize: 'clamp(19px, 2vw, 24px)',
-                    lineHeight: 1.3,
-                    letterSpacing: '-0.015em',
-                    color: '#1D3A2F',
-                    marginBottom: '0.5rem',
-                  }}
-                >
-                  {article.title}
-                </h2>
-                <p
-                  style={{
-                    fontFamily: 'var(--font-source-sans), system-ui, sans-serif',
-                    fontSize: 15,
-                    fontWeight: 300,
-                    color: '#505050',
-                    marginBottom: 0,
-                  }}
-                >
-                  {article.seo_description}
-                </p>
-              </Link>
-            ))}
+      <main>
+        <section className="bg-white">
+          <div className={`${WRAP} pt-14 pb-12 md:pt-20 md:pb-16 flex flex-col gap-8`}>
+            <div className={`${MONO} text-[14px] text-text-muted`}>Faglige artikler</div>
+            <h1 className={`${H1} max-w-[1000px]`}>
+              Viden om <Marker>journalføring og AI</Marker>
+            </h1>
           </div>
-        </div>
+        </section>
+
+        <section className="bg-white">
+          <div className={`${WRAP} pb-20 md:pb-[112px]`}>
+            <div>
+              {articles.map((article) => (
+                <Link
+                  key={article.slug}
+                  href={`/blog/${article.slug}`}
+                  className="border-t-2 border-ink py-8 flex flex-col gap-3 md:flex-row md:gap-x-12 text-ink no-underline"
+                >
+                  <div className={`${MONO} md:flex-[0_0_220px] text-[14px] text-text-muted`}>
+                    {article.dato} · {article.laese_tid}
+                  </div>
+                  <div className="md:flex-1 flex flex-col gap-3">
+                    <h2 className="m-0 text-ink font-grotesk font-extrabold text-[clamp(24px,2.6vw,36px)] leading-[1.12] tracking-[-0.035em]">
+                      {article.title}
+                    </h2>
+                    <p className="m-0 font-ptserif text-[18px] leading-[1.55]">{article.seo_description}</p>
+                  </div>
+                </Link>
+              ))}
+              <div className="border-t-2 border-ink" />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

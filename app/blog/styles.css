@@ -1,35 +1,37 @@
+/* Artikeltekst i designsystem v2: PT Serif til brødtekst, Schibsted Grotesk til overskrifter. */
 .article-prose {
-  color: #1D3A2F;
-  font-family: var(--font-source-sans), system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 300;
-  line-height: 1.75;
+  color: #111111;
+  font-family: var(--nf-ptserif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
 .article-prose h2 {
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(20px, 2.2vw, 28px);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: #1D3A2F;
-  margin-top: 2.5rem;
+  font-family: var(--nf-grotesk), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #111111;
+  margin-top: 3rem;
   margin-bottom: 1rem;
 }
 
 .article-prose h3 {
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(17px, 1.8vw, 21px);
-  line-height: 1.3;
-  color: #1D3A2F;
+  font-family: var(--nf-grotesk), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111111;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 
 .article-prose p {
   margin-bottom: 1.25rem;
-  color: #1D3A2F;
+  color: #111111;
 }
 
 .article-prose p:last-child {
@@ -37,7 +39,7 @@
 }
 
 .article-prose strong {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .article-prose em {
@@ -45,13 +47,13 @@
 }
 
 .article-prose a {
-  color: #1D3A2F;
+  color: #111111;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
 .article-prose a:hover {
-  opacity: 0.7;
+  background: #FFC24B;
 }
 
 .article-prose ul,
@@ -74,32 +76,31 @@
 
 .article-prose hr {
   border: none;
-  border-top: 1px solid #E8E4DF;
+  border-top: 2px solid #111111;
   margin: 2.5rem 0;
 }
 
 .article-prose blockquote {
-  border-left: 2px solid #1D3A2F;
+  border-left: 6px solid #FFC24B;
   padding-left: 1.25rem;
-  margin: 1.5rem 0;
-  font-style: italic;
-  color: #6B6860;
+  margin: 1.75rem 0;
+  color: #111111;
 }
 
-/* Kildeafsnit — afgrænset sektion efter forfatterbox */
+/* Kildeafsnit: afgrænset sektion efter forfatterbox */
 .article-sources {
-  border-top: 1px solid #E8E4DF;
+  border-top: 2px solid #111111;
   padding-top: 2rem;
   margin-top: 2.5rem;
+  font-size: 16px;
 }
 
 .article-sources h2 {
-  font-family: var(--font-source-sans), system-ui, sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #1D3A2F;
+  font-family: var(--nf-plexmono), ui-monospace, monospace !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+  color: #595959;
   margin-top: 0 !important;
   margin-bottom: 1rem;
 }

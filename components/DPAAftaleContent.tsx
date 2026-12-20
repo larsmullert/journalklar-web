@@ -1,7 +1,7 @@
 function DPASection({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ marginTop: "40px", marginBottom: "16px", paddingBottom: "8px", borderBottom: "1px solid #E04500" }}>
-      <h2 style={{ fontSize: "18px", fontWeight: 500, color: "#1D3A2F", fontFamily: "var(--font-source-sans, sans-serif)", margin: 0 }}>
+    <div style={{ marginTop: "40px", marginBottom: "16px", paddingBottom: "8px", borderBottom: "2px solid #111111" }}>
+      <h2 style={{ fontSize: "26px", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.12, color: "#111111", fontFamily: "var(--nf-grotesk), system-ui, sans-serif", margin: 0 }}>
         {children}
       </h2>
     </div>
@@ -10,7 +10,7 @@ function DPASection({ children }: { children: React.ReactNode }) {
 
 function SubLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "13px", fontWeight: 500, color: "#1D3A2F", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "6px", marginTop: "20px" }}>
+    <p style={{ fontFamily: "var(--nf-grotesk), system-ui, sans-serif", fontSize: "17px", fontWeight: 800, color: "#111111", letterSpacing: "-0.01em", marginBottom: "6px", marginTop: "20px" }}>
       {children}
     </p>
   );
@@ -18,7 +18,7 @@ function SubLabel({ children }: { children: React.ReactNode }) {
 
 function Body({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "15px", fontWeight: 300, color: "#505050", lineHeight: 1.85, marginBottom: "12px" }}>
+    <p style={{ fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "18px", fontWeight: 400, color: "#111111", lineHeight: 1.65, marginBottom: "12px" }}>
       {children}
     </p>
   );
@@ -26,7 +26,7 @@ function Body({ children }: { children: React.ReactNode }) {
 
 function BulletList({ items }: { items: string[] }) {
   return (
-    <ul style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "15px", fontWeight: 300, color: "#505050", lineHeight: 1.85, listStyle: "none", padding: 0, marginBottom: "12px" }}>
+    <ul style={{ fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "18px", fontWeight: 400, color: "#111111", lineHeight: 1.65, listStyle: "none", padding: 0, marginBottom: "12px" }}>
       {items.map((item, i) => (
         <li key={i} style={{ marginBottom: "4px" }}>— {item}</li>
       ))}
@@ -36,9 +36,9 @@ function BulletList({ items }: { items: string[] }) {
 
 function DataRow({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "160px 1fr", gap: "16px", padding: "10px 0", borderBottom: "1px solid #E8E4DF" }}>
-      <span style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "13px", fontWeight: 500, color: "#1D3A2F", opacity: 0.7 }}>{label}</span>
-      <span style={{ fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "14px", fontWeight: 300, color: "#505050", lineHeight: 1.7 }}>{value}</span>
+    <div style={{ display: "grid", gridTemplateColumns: "160px 1fr", gap: "16px", padding: "10px 0", borderBottom: "1px solid #8A8A8A" }}>
+      <span style={{ fontFamily: "var(--nf-plexmono), ui-monospace, monospace", fontSize: "13px", fontWeight: 400, color: "#595959" }}>{label}</span>
+      <span style={{ fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "16px", fontWeight: 400, color: "#111111", lineHeight: 1.6 }}>{value}</span>
     </div>
   );
 }
@@ -46,11 +46,11 @@ function DataRow({ label, value }: { label: string; value: string }) {
 function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
     <div style={{ overflowX: "auto", marginBottom: "16px" }}>
-      <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-source-sans, sans-serif)", fontSize: "14px" }}>
+      <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--nf-ptserif), Georgia, serif", fontSize: "16px" }}>
         <thead>
-          <tr style={{ borderBottom: "1px solid #E8E4DF" }}>
+          <tr style={{ borderBottom: "1px solid #8A8A8A" }}>
             {headers.map((h) => (
-              <th key={h} style={{ textAlign: "left", fontWeight: 500, color: "#1D3A2F", fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", padding: "10px 16px 10px 0", opacity: 0.7 }}>
+              <th key={h} style={{ textAlign: "left", fontFamily: "var(--nf-plexmono), ui-monospace, monospace", fontWeight: 400, color: "#595959", fontSize: "12px", padding: "10px 16px 10px 0", opacity: 0.7 }}>
                 {h}
               </th>
             ))}
@@ -58,9 +58,9 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} style={{ borderBottom: i < rows.length - 1 ? "1px solid #E8E4DF" : "none" }}>
+            <tr key={i} style={{ borderBottom: i < rows.length - 1 ? "1px solid #8A8A8A" : "none" }}>
               {row.map((cell, j) => (
-                <td key={j} style={{ fontWeight: 300, color: "#505050", lineHeight: 1.65, padding: "10px 16px 10px 0", verticalAlign: "top" }}>
+                <td key={j} style={{ fontWeight: 400, color: "#111111", lineHeight: 1.55, padding: "10px 16px 10px 0", verticalAlign: "top" }}>
                   {cell}
                 </td>
               ))}
@@ -83,7 +83,7 @@ export default function DPAAftaleContent() {
       <Body>Den psykolog der opretter og anvender en JournalKlar-konto. Herefter kaldet "den dataansvarlige".</Body>
 
       <SubLabel>Databehandler</SubLabel>
-      <div style={{ borderTop: "1px solid #E8E4DF" }}>
+      <div style={{ borderTop: "1px solid #8A8A8A" }}>
         <DataRow label="Navn" value="Lars Mullert" />
         <DataRow label="CVR" value="35949542" />
         <DataRow label="Adresse" value="Anneberghøj 1,1, 9000 Aalborg, Danmark" />
@@ -147,7 +147,7 @@ export default function DPAAftaleContent() {
       <Body>Klienter hos den dataansvarlige psykolog.</Body>
 
       <Body>
-        <strong style={{ fontWeight: 500, color: "#1D3A2F" }}>Bemærkning:</strong> Databehandleren opfordrer den dataansvarlige til at anvende
+        <strong style={{ fontWeight: 700, color: "#111111" }}>Bemærkning:</strong> Databehandleren opfordrer den dataansvarlige til at anvende
         dataminimering, dvs. kun at skrive de oplysninger ind i JournalKlar der er nødvendige for
         at generere et fagligt forsvarligt journaludkast.
       </Body>
@@ -273,14 +273,14 @@ export default function DPAAftaleContent() {
       </Body>
       <Body>
         Klager over behandling af personoplysninger kan indgives til Datatilsynet:{" "}
-        <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer" style={{ color: "#1D3A2F", borderBottom: "1px solid rgba(29,58,47,0.3)", textDecoration: "none" }}>
+        <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer" style={{ color: "#111111", textDecoration: "underline", textUnderlineOffset: "4px" }}>
           dt.dk
         </a>
       </Body>
 
       {/* Versionering */}
       <DPASection>Versionering</DPASection>
-      <div style={{ borderTop: "1px solid #E8E4DF" }}>
+      <div style={{ borderTop: "1px solid #8A8A8A" }}>
         <DataRow label="Version" value="1.1" />
         <DataRow label="Ikrafttrædelse" value="December 2026" />
         <DataRow label="Opdateres" value="Ved væsentlige ændringer i behandling eller underdatabehandlere." />
