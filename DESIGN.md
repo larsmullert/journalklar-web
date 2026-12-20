@@ -1,7 +1,15 @@
 # JournalKlar — Design System (v2, december 2026)
 
 Dette dokument er den autoritative designreference for alle frontend-ændringer
-på journalklar.dk. Læs det før du skriver én linje kode eller CSS.
+på journalklar.dk, i appen (app.journalklar.dk, repo `journalklar`) og i de mails, appen sender via
+Resend. Læs det før du skriver én linje kode eller CSS.
+
+Der findes kun én DESIGN.md, og det er denne (i repoet `journalklar-web`). Appens repo har en kort
+henvisning hertil og sine egne kopier af farve- og fontværdierne i koden. Ændres en værdi her, skal
+den også ændres i appen.
+
+Afsnittene frem til "Udvidelse: app, mails og formularer" er skrevet til sitet. Udvidelsen beskriver,
+hvad der gælder anderledes eller ekstra i appen, i mails og i formularer.
 
 Præcedens: Ved konflikt med CLAUDE.md eller andre filer gælder DESIGN.md.
 
@@ -136,7 +144,7 @@ hero), skal markeringen sidde på hvid flade.
 Åbent punkt: Gul er både brandfarve og "mangler"-markering, så markeringen kan miste sin særlige betydning.
 Hvis det viser sig at være et problem, bruges gul kun til "mangler", og brandfladerne bliver sorte,
 grå eller hvide. Appen bruger i dag orange til "mangler"-markering og skiftes til gul, når appen
-bygges om i sit eget repo.
+bygges om i sit eget repo. I appen bruges gul kun til "mangler" (se "Udvidelse: app, mails og formularer").
 
 ### Kontrast
 
@@ -281,6 +289,186 @@ Sikkerhed bevises med tekst, ikke ikoner.
 
 **Copy-tone:** "Revolutionér", "Boost", "AI-rejse", "Magisk automatisering", "Fremtidens
 psykologpraksis". Aldrig. Se CLAUDE.md for tone og forbudte sikkerhedsformuleringer.
+
+---
+
+# Udvidelse: app, mails og formularer
+
+Tilføjet 20. december 2026. Principperne ovenfor gælder også her: samme tre fonte, samme farver, ingen
+skygger, skarpe hjørner, ingen AI-standardvalg. Nedenfor står kun det, der er anderledes eller mangler.
+
+Punkter mærket **(foreløbig)** er besluttet i princippet, men skal ses på en rigtig skærm, før de
+regnes for endelige. Ændres de, rettes dette afsnit.
+
+Rækkefølge for ombygningen:
+1. Farve- og fontværdier i appen (ét sted i koden).
+2. Mails (fælles layout `src/emails/_EmailBase.tsx`, som alle seks skabeloner bruger).
+3. App-skærme én ad gangen: login, arbejdsfladen (noter og udkast), de øvrige sider, admin til sidst.
+4. Tilmeldingssiden på sitet, når sitet alligevel bygges om.
+
+Hvert trin godkendes af Lars på en forhåndsvisning, før det går live.
+
+---
+
+## Appen (app.journalklar.dk)
+
+Appen er et arbejdsværktøj, ikke en forside. Den skal være rolig og tekst-tung. Den bruger de samme byggesten
+som sitet, men i mindre skala og uden brandflader.
+
+### Gul i appen
+
+I appen betyder gul **kun** "mangler". Gul bruges ikke til knapper, flader, logo eller markering af valgt
+tilstand. Det løser i appen det åbne punkt under "Brug af gul": markeringen beholder sin betydning der, hvor
+psykologen arbejder.
+
+Den nuværende orange markering (`orange-600`, `#E04500`) udgår helt.
+
+### Markeringer i udkastet (foreløbig)
+
+Udkastet kan indeholde tre slags markeringer. De skelnes på form, fordi der kun er én farve:
+
+```
+[MANGLER: ...]              Hel gul baggrund (--mark), sort tekst. Lovpligtigt, skal udfyldes.
+                            Samme udtryk som "mangler"-blokken på sitet.
+[IKKE I DINE NOTER: ...]    Gul understregning, 3px, ingen baggrund. Fagligt valg, ikke en fejl.
+[AI-tilføjet: ...]          1px sort ramme, ingen baggrund, mono-mærkat "ai-tilføjet" foran.
+                            Noget, valideringen mener ikke står i noterne. Skal gennemgås.
+```
+
+Teksten i markeringerne står i samme serif som udkastet. Mærkater (fx "mangler", "ikke i dine noter",
+"ai-tilføjet") står i mono med små bogstaver.
+
+Skal afprøves på et rigtigt udkast med alle tre slags. Hvis understregning og ramme er for svære at skelne,
+vælges en anden form, ikke en ny farve.
+
+### Typografi i appen
+
+```
+Logo:              Schibsted Grotesk 800, 20px, tracking -0.02em
+Sidetitel:         Schibsted Grotesk 800, 28–32px, line-height 1.15, tracking -0.02em
+Sektionstitel:     Schibsted Grotesk 500, 18–20px
+UI-tekst/knapper:  Schibsted Grotesk 400/500, 15–16px
+Forklarende tekst: PT Serif 400, 16–17px, line-height 1.55
+Notefelt:          IBM Plex Mono 400, 15px, line-height 1.6
+Udkast:            PT Serif 400, 17–18px, line-height 1.55
+Mærkater/tæller:   IBM Plex Mono 400, 13px, små bogstaver
+```
+
+Ingen overskrift i appen er større end 32px.
+
+### Flader og layout
+
+- Baggrund hvid (`--paper`). Lysegrå (`--grey-100`) kun til at adskille felter, fx bag udkastet.
+- Header: hvid med 1px sort streg i bunden (ikke sort bjælke som på sitet). Logo til venstre, "Log ud" som
+  tekstlink til højre.
+- Noter til venstre, udkast til højre på brede skærme. Under hinanden på mobil.
+- Kun skarpe hjørner, også på felter. Knapper 4px.
+
+### Knapper i appen
+
+```
+Primær:       Sort baggrund (#111), hvid tekst, 16px vægt 500, højde 48px, padding 0 24px, radius 4px
+              Fx "Generér udkast", "Kopiér udkast", "Log ind"
+Valgt/ikke valgt (fx sessiontype):
+              Valgt = sort baggrund, hvid tekst. Ikke valgt = hvid baggrund, 1px sort ramme
+Sekundær:     Tekstlink med understregning, mono 14–15px
+Deaktiveret:  Grå baggrund (#ECECEC), tekst #595959, ingen hover
+```
+
+### Indlæsning
+
+Ingen ikoner (heller ikke det nuværende psi-tegn) og ingen spinnere med farve. Brug en kort mono-tekst
+("sætter dine noter op …"). Tekst må gerne skifte undervejs. Respekter `prefers-reduced-motion`.
+
+### Admin-panelet
+
+Kun Lars ser det. Det får de nye farver og fonte, og ikke mere. Ingen finpudsning.
+
+---
+
+## Formularer (både site og app)
+
+Gælder tilmeldingen på sitet (`/tilmeld`, `/databehandleraftale/accepter`) og login, glemt adgangskode og
+nulstil adgangskode i appen. De skal se ens ud begge steder.
+
+```
+Label:          Schibsted Grotesk 500, 15px, over feltet, altid synlig (aldrig kun placeholder)
+Felt:           Hvid baggrund, 1px sort ramme (#111), skarpe hjørner, højde 48px,
+                padding 0 14px, tekst Schibsted Grotesk 400 16px
+Placeholder:    #595959 (skal klare 4,5:1)
+Fokus:          2px sort ramme (ingen farvet glød, ingen skygge)
+Hjælpetekst:    IBM Plex Mono 400, 13px, #595959, under feltet
+Afkrydsning:    Firkantet boks 20px, 1px sort ramme, sort flueben når valgt. Teksten ved siden af i
+                PT Serif 16px, links understreget
+Knap:           Primær knap som ovenfor, fuld bredde på mobil
+```
+
+Alle felter skal kunne bruges med tastatur, og fokus skal altid kunne ses.
+
+### Fejl uden rød (foreløbig)
+
+Rød findes ikke i systemet. En fejl vises med form og tekst:
+
+- Feltet får 2px sort ramme.
+- Under feltet står fejlen i mono, 13px, sort (#111), indledt med "fejl:" (fx "fejl: adgangskoden er forkert").
+- Fejl, der gælder hele formularen, står over knappen i en boks med 2px sort ramme og samme mono-tekst.
+- Fejlteksten forbindes til feltet med `aria-describedby`, og feltet får `aria-invalid="true"`.
+
+Gul bruges ikke til fejl. Gul betyder "mangler" i et udkast, ikke at brugeren har gjort noget forkert.
+
+Skal ses på skærmen. Hvis fejl ikke er tydelige nok, er første skridt tykkere ramme eller større tekst, ikke
+en ny farve.
+
+### Bekræftelser
+
+Fx "Tjek din mail" eller "Din adgangskode er ændret". Almindelig tekst på hvid flade med en grotesk titel.
+Ingen grønne flueben og ingen ikoner.
+
+---
+
+## Mails (Resend)
+
+Alle mails bygger på det fælles layout `src/emails/_EmailBase.tsx` i appens repo. Ændringer laves dér, så alle
+seks mails følger med.
+
+### Fonte i mails: bevidst afvigelse
+
+Mails bruger **ikke** webfonte. Henter en mail skrifter udefra, kan mailprogrammet kontakte en fremmed server,
+når mailen åbnes. Det passer ikke med JournalKlars løfte om dataminimering. Derfor bruges systemskrifter, der
+ligner de tre fonte:
+
+```
+I stedet for Schibsted Grotesk:  -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif
+I stedet for PT Serif:           Georgia, "Times New Roman", serif
+I stedet for IBM Plex Mono:      "SFMono-Regular", Menlo, Consolas, "Courier New", monospace
+```
+
+Det er den eneste tilladte undtagelse fra "ingen andre fonte".
+
+### Udtryk
+
+```
+Baggrund omkring mailen:  #F0F0F0
+Mailens flade:            Hvid, max 580px bred, padding 40px 48px (24px på mobil)
+Logo:                     "JournalKlar" i grotesk-systemskrift, vægt 800, 20px, sort. Ingen billedfil.
+Overskrift:               Grotesk-systemskrift, vægt 800, 26px, line-height 1.2, sort
+Brødtekst:                Serif-systemskrift (Georgia), 17px, line-height 1.6, #111
+Mærkater/fodnoter:        Mono-systemskrift, 13px, #595959, små bogstaver
+Knap:                     Sort baggrund, hvid tekst, 16px vægt 500, padding 14px 28px, radius 4px
+Streg:                    1px #111
+Fod:                      Mono 13px, #595959: afsender, CVR og lars@journalklar.dk
+```
+
+Ingen gul i mails. Mails handler om konto og abonnement, ikke om udkast, så der er intet, der "mangler".
+
+Den nuværende orange "eyebrow" (lille label i versaler over overskriften) udgår. Den er på listen over
+AI-standardvalg.
+
+Mailprogrammer viser ikke altid runde hjørner (fx Outlook på Windows). En firkantet knap dér er acceptabel.
+
+Fortsat gælder: ingen åbnings- eller klik-sporing, ingen billeder der hentes udefra, og mails holdes under
+102 KB, så Gmail ikke klipper dem. Mørk tilstand: tekst og knap skal kunne læses, når mailprogrammet inverterer
+farverne.
 
 ---
 
