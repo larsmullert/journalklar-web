@@ -222,7 +222,7 @@ const leverandoerer: {
 
 // ─── Page ────────────────────────────────────────────────────────────────
 
-const garantiTones = ["bg-mark text-ink", "bg-ink text-white", "bg-grey-200 text-ink", "bg-white text-ink border-2 border-ink"];
+const garantiTones = ["bg-mark text-ink", "bg-ink text-white border-2 border-white", "bg-grey-200 text-ink", "bg-white text-ink border-2 border-ink"];
 
 export default function SikkerhedPage() {
   return (
