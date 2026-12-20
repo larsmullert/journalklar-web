@@ -1,6 +1,17 @@
+import Link from "next/link";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import SectionLabel from "@/components/ui/SectionLabel";
+import {
+  WRAP,
+  SECTION_Y,
+  MONO,
+  H1,
+  H2,
+  H2_SMALL,
+  LEAD,
+  BODY,
+  Marker,
+} from "@/components/pages/blocks";
 
 export const metadata = {
   title: "Datasikkerhed og GDPR for psykologpraksis",
@@ -17,37 +28,21 @@ export const metadata = {
   },
 };
 
-function Rule() {
-  return <hr className="border-none border-t border-sand m-0" />;
+function Badge({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "mark" | "outline" }) {
+  const s = tone === "mark" ? "bg-mark text-ink" : tone === "outline" ? "border border-ink text-ink" : "bg-grey-200 text-text-muted";
+  return <span className={`${MONO} inline-block text-[12px] px-2 py-[3px] ${s}`}>{children}</span>;
 }
 
-
-function Badge({
-  children,
-  variant = "neutral",
-}: {
-  children: React.ReactNode;
-  variant?: "neutral" | "positive" | "caution";
-}) {
-  const styles = {
-    neutral:  "bg-sand text-muted",
-    positive: "bg-evergreen/[0.08] text-evergreen",
-    caution:  "bg-sand text-evergreen/60",
-  };
+function Dash({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <span className={`inline-block font-sans text-[10px] font-medium tracking-[0.15em] uppercase px-[8px] py-[3px] ${styles[variant]}`}>
-      {children}
-    </span>
+    <li className="flex gap-3 font-ptserif text-[18px] leading-[1.45]">
+      <span aria-hidden="true" className={dark ? "text-text-soft" : "text-text-muted"}>—</span>
+      <span>{children}</span>
+    </li>
   );
 }
 
-function TechChip({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-block font-sans text-[10px] font-medium bg-sand text-muted px-[8px] py-[3px] mt-[6px]">
-      {children}
-    </span>
-  );
-}
+const H3_SM = "m-0 font-grotesk font-extrabold text-[22px] leading-[1.2] tracking-[-0.02em]";
 
 // ─── Data ───────────────────────────────────────────────────────────────
 
@@ -227,408 +222,252 @@ const leverandoerer: {
 
 // ─── Page ────────────────────────────────────────────────────────────────
 
+const garantiTones = ["bg-mark text-ink", "bg-ink text-white", "bg-grey-200 text-ink", "bg-white text-ink border-2 border-ink"];
+
 export default function SikkerhedPage() {
   return (
     <>
       <Nav />
       <main>
-
-        {/* ── 1. Hero ─────────────────────────────────────────────── */}
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[90px] md:px-16">
-          <div className="max-w-[1100px] mx-auto grid grid-cols-1 gap-10 md:grid-cols-[3fr_2fr] md:gap-14 items-stretch">
-
-            {/* Left: copy */}
-            <div className="flex flex-col justify-center">
-              <SectionLabel>Data og fortrolighed</SectionLabel>
-              <h1 className="max-w-[560px] mb-5">
-                Sikkerhed, fortrolighed og data{" "}
-                <span className="italic text-evergreen/60">på jordnær dansk</span>
+        {/* 1. Åbning */}
+        <section className="bg-ink text-white">
+          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-12`}>
+            <div className="flex flex-col gap-8 max-w-[1000px]">
+              <div className={`${MONO} text-[14px] text-text-soft`}>Data og fortrolighed</div>
+              <h1 className={`${H1} text-white`}>
+                Sikkerhed, fortrolighed og data <Marker dark>på jordnær dansk</Marker>
               </h1>
-              <p className="font-sans text-[16px] font-light text-body max-w-[480px] leading-[1.85] mb-0">
+              <p className={`${LEAD} max-w-[760px]`}>
                 JournalKlar er bygget til psykologer, der arbejder med fortrolige klientoplysninger. Du skal kunne forstå, hvad der sker med dine data, ikke bare have tillid til, at vi håndterer det.
               </p>
             </div>
-
-            {/* Right: trust panel */}
-            <div className="bg-evergreen px-8 py-10 flex flex-col justify-center">
-              <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange mb-7">
-                Fire garantier
-              </div>
-              <div className="flex flex-col gap-5">
-                {trustItems.map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-                    <span className="font-sans text-[14px] font-light text-parchment/70 leading-[1.55] flex-shrink-0">—</span>
-                    <span className="font-sans text-[14px] font-light text-parchment/90 leading-[1.55]">
-                      {item}
-                    </span>
+            <div className="flex flex-col gap-5">
+              <div className={`${MONO} text-[14px] text-text-soft`}>Fire garantier</div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                {trustItems.map((item, i) => (
+                  <div
+                    key={item}
+                    className={`${garantiTones[i]} rounded-2xl p-6 min-h-[160px] flex items-end font-grotesk font-extrabold text-[24px] leading-[1.1] tracking-[-0.03em]`}
+                  >
+                    {item}
                   </div>
                 ))}
               </div>
-              <p className="font-sans text-[11px] text-parchment/45 mt-4 mb-0 tracking-[0.05em]">
-                Drift i Danmark · AI-behandling i EU
-              </p>
-
-              <div className="border-t border-parchment/20 mt-6 pt-6">
-                <p className="font-serif italic text-[17px] text-parchment/90 leading-[1.7] mb-0">
-                  &ldquo;Det her er vores forsøg på at gøre det ordentligt. Vi håber, det mærkes.&rdquo;
-                </p>
-                <p className="font-sans font-normal text-[13px] text-parchment/70 mt-[10px] mb-0">
-                  Lars Mullert Pedersen, grundlægger af JournalKlar
-                </p>
-              </div>
+              <p className={`${MONO} m-0 text-[13px] text-text-soft`}>Drift i Danmark · AI-behandling i EU</p>
             </div>
-
+            <div className="border-t border-rule-dark pt-8 max-w-[760px] flex flex-col gap-3">
+              <p className="m-0 font-ptserif text-[22px] leading-[1.5]">
+                &ldquo;Det her er vores forsøg på at gøre det ordentligt. Vi håber, det mærkes.&rdquo;
+              </p>
+              <p className={`${MONO} m-0 text-[14px] text-text-soft`}>Lars Mullert Pedersen, grundlægger af JournalKlar</p>
+            </div>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 2. Dataminimering ───────────────────────────────────── */}
-        <section className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Dataminimering</SectionLabel>
-            <h2 className="max-w-[500px]">JournalKlar optager ikke samtalen.</h2>
-            <p className="max-w-[520px] text-body">
-              Mange AI-værktøjer til sundhedsfaglig dokumentation starter med at optage eller transskribere hele samtalen. JournalKlar er bygget anderledes.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-
-              {/* JournalKlar — venstre */}
-              <div className="bg-evergreen p-6 md:p-8">
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange mb-6">
-                  JournalKlar
-                </div>
-                <div className="flex flex-col gap-4">
+        {/* 2. Dataminimering */}
+        <section className="bg-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <div className="flex flex-col gap-5 max-w-[820px]">
+              <h2 className={`${H2} text-ink`}>JournalKlar optager <Marker>ikke samtalen.</Marker></h2>
+              <p className={LEAD}>Mange AI-værktøjer til sundhedsfaglig dokumentation starter med at optage eller transskribere hele samtalen. JournalKlar er bygget anderledes.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="bg-ink text-white rounded-2xl p-7 md:p-8 flex flex-col gap-6">
+                <div className={`${MONO} text-[14px] text-text-soft`}>JournalKlar</div>
+                <ul className="m-0 p-0 list-none flex flex-col gap-4">
                   {journalklarItems.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <span className="font-sans text-[14px] font-light text-parchment/70 leading-[1.55] flex-shrink-0">—</span>
-                      <span className="font-sans text-[14px] font-light text-parchment/90 leading-[1.55]">{item}</span>
-                    </div>
+                    <Dash key={item} dark>{item}</Dash>
                   ))}
-                </div>
+                </ul>
               </div>
-
-              {/* Transskriptionsbaseret AI — højre */}
-              <div className="bg-parchment border border-sand p-6 md:p-8">
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange mb-6">
-                  Transskriptionsbaseret AI
-                </div>
-                <div className="flex flex-col gap-4">
+              <div className="bg-white text-ink border-2 border-ink rounded-2xl p-7 md:p-8 flex flex-col gap-6">
+                <div className={`${MONO} text-[14px] text-text-muted`}>Transskriptionsbaseret AI</div>
+                <ul className="m-0 p-0 list-none flex flex-col gap-4">
                   {transcriberItems.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <span className="font-sans text-[14px] font-light text-body/60 leading-[1.55] flex-shrink-0">—</span>
-                      <span className="font-sans text-[14px] font-light text-body leading-[1.55]">{item}</span>
-                    </div>
+                    <Dash key={item}>{item}</Dash>
                   ))}
-                </div>
+                </ul>
               </div>
-
             </div>
-
-            <div className="border-l-[3px] border-orange pl-6 mt-12 max-w-[680px]">
-              <p
-                className="font-serif italic text-evergreen leading-[1.6] mb-0"
-                style={{ fontSize: "clamp(18px, 1.8vw, 22px)" }}
-              >
-                Det er ikke kun et teknisk valg. Det er et psykologfagligt valg om dataminimering, fagligt ansvar og respekt for klientens fortrolighed.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* ── 3. Ingen data at hacke ──────────────────────────────── */}
-        <section className="bg-evergreen py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Ingen data at hacke</SectionLabel>
-            <h2 className="max-w-[480px] text-parchment">Der er ikke noget at hacke.</h2>
-
-            <div className="mt-9 max-w-[680px]">
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                De fleste datasikkerhedsproblemer opstår fordi følsomme oplysninger er gemt et sted. Hos en leverandør, i en database, i en log.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                JournalKlar er bygget anderledes.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-5">
-                Dine noter sendes til JournalKlar for at generere et udkast. Når udkastet er leveret, fjernes klientindholdet fra serveren. Der er ingen database med journalnotater. Der er ingen log med klientoplysninger. Der er intet klientindhold at tilgå, stjæle eller lække.
-              </p>
-              <p className="font-sans text-[16px] font-light text-parchment/90 leading-[1.85] mb-0">
-                Den mest effektive beskyttelse af klientoplysninger er JournalKlars tilgang: at undlade at gemme dem.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* ── 3b. Sådan ved du, at det passer ────────────────────── */}
-        <section className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Verificerbar beskyttelse</SectionLabel>
-            <h2 className="max-w-[480px]">Sådan ved du, at det passer</h2>
-
-            <div className="mt-9 max-w-[680px]">
-              <p className="font-sans text-[16px] font-light text-graphite leading-[1.85] mb-5">
-                Du skal ikke bare tage vores ord for det. De vigtigste løfter på denne side, at dine noter fjernes efter hver generering, at der ikke ligger klientindhold i logfiler, og at forsøg på at manipulere systemet afvises inden noterne sendes videre, er bygget ind som faste, automatiske tjek i koden.
-              </p>
-              <p className="font-sans text-[16px] font-light text-graphite leading-[1.85] mb-0">
-                Tjekkene køres hver gang JournalKlar opdateres. Beskyttelsen afhænger altså ikke af, om nogen husker at gøre det rigtigt i en travl hverdag. Den er en del af måden systemet er bygget på.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* ── 4. Hvad sker der ────────────────────────────────────── */}
-        <section id="noter" className="bg-evergreen py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Hvad sker der</SectionLabel>
-            <h2 className="max-w-[540px] text-parchment">Hvad sker der, når du genererer et journaludkast?</h2>
-            <p className="max-w-[520px] text-parchment/90">
-              Syv trin: fra du skriver dine noter til udkastet er genereret og klientindholdet er fjernet fra serveren.
+            <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(24px,2.6vw,36px)] leading-[1.15] tracking-[-0.03em] text-ink">
+              Det er ikke kun et teknisk valg. Det er et psykologfagligt valg om dataminimering, fagligt ansvar og respekt for klientens fortrolighed.
             </p>
+          </div>
+        </section>
 
-            <div className="mt-12 max-w-[680px]">
-              {steps.map(({ num, title, text, chip }, i) => (
-                <div key={num} className="flex gap-6">
-                  <div className="flex flex-col items-center flex-shrink-0 w-8">
-                    <div className="w-6 h-6 border border-sand bg-parchment flex items-center justify-center flex-shrink-0">
-                      <span className="font-serif text-[13px] leading-none" style={{ color: "#E04500" }}>{num}</span>
-                    </div>
-                    {i < steps.length - 1 && (
-                      <div className="w-[2px] bg-parchment/25 flex-1" style={{ minHeight: "16px" }} />
-                    )}
+        {/* 3. Der er ikke noget at hacke */}
+        <section className="bg-ink text-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <div className={`${MONO} text-[14px] text-text-soft`}>Ingen data at hacke</div>
+            <h2 className={`${H2} text-white`}>Der er ikke noget at hacke.</h2>
+            <div className="max-w-[760px] flex flex-col gap-5">
+              <p className={BODY}>De fleste datasikkerhedsproblemer opstår fordi følsomme oplysninger er gemt et sted. Hos en leverandør, i en database, i en log.</p>
+              <p className={BODY}>JournalKlar er bygget anderledes.</p>
+              <p className={BODY}>Dine noter sendes til JournalKlar for at generere et udkast. Når udkastet er leveret, fjernes klientindholdet fra serveren. Der er ingen database med journalnotater. Der er ingen log med klientoplysninger. Klientindhold gemmes ikke som journalindhold efter generering.</p>
+              <p className={BODY}>Den mest effektive beskyttelse af klientoplysninger er JournalKlars tilgang: at undlade at gemme dem.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Verificerbar beskyttelse */}
+        <section className="bg-grey-200">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <div className="flex flex-col gap-4">
+              <div className={`${MONO} text-[14px] text-text-muted`}>Verificerbar beskyttelse</div>
+              <h2 className={`${H2_SMALL}`}>Sådan ved du, at det passer</h2>
+            </div>
+            <div className="max-w-[760px] flex flex-col gap-5">
+              <p className={BODY}>Du skal ikke bare tage vores ord for det. De vigtigste løfter på denne side, at dine noter fjernes efter hver generering, at der ikke ligger klientindhold i logfiler, og at forsøg på at manipulere systemet afvises inden noterne sendes videre, er bygget ind som faste, automatiske tjek i koden.</p>
+              <p className={BODY}>Tjekkene køres hver gang JournalKlar opdateres. Beskyttelsen afhænger altså ikke af, om nogen husker at gøre det rigtigt i en travl hverdag. Den er en del af måden systemet er bygget på.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Hvad sker der */}
+        <section id="noter" className="bg-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <div className="flex flex-col gap-5 max-w-[820px]">
+              <h2 className={`${H2_SMALL}`}>Hvad sker der, når du genererer et journaludkast?</h2>
+              <p className={LEAD}>
+                Syv trin: fra du skriver dine noter til udkastet er genereret og klientindholdet er fjernet fra serveren.
+              </p>
+            </div>
+            <ol className="m-0 p-0 list-none">
+              {steps.map(({ num, title, text, chip }) => (
+                <li key={num} className="border-t-2 border-ink py-6 flex flex-col gap-3 md:flex-row md:gap-x-10">
+                  <div className="flex gap-5 md:flex-[1_1_380px]">
+                    <span className={`${MONO} text-[15px] font-medium bg-mark text-ink w-8 h-8 shrink-0 flex items-center justify-center`}>{num}</span>
+                    <h3 className="m-0 text-ink font-grotesk font-extrabold text-[22px] md:text-[24px] leading-[1.2] tracking-[-0.025em]">{title}</h3>
                   </div>
-                  <div className={i < steps.length - 1 ? "flex-1 pb-7" : "flex-1"}>
-                    <div className="font-sans text-[15px] font-normal text-parchment mb-[4px]">{title}</div>
-                    <p className="font-sans text-[14px] font-light text-parchment/90 leading-[1.7] mb-0">{text}</p>
-                    <span className="font-sans text-[12px] text-parchment/40 mt-[5px] block">{chip}</span>
+                  <div className="md:flex-[1.3_1_380px] flex flex-col gap-3">
+                    <p className="m-0 font-ptserif text-[18px] leading-[1.55]">{text}</p>
+                    <span className={`${MONO} text-[13px] text-text-muted`}>{chip}</span>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+              <li className="border-t-2 border-ink" />
+            </ol>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 4. Opbevaring ───────────────────────────────────────── */}
-        <section className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Opbevaring</SectionLabel>
-            <h2>Hvad gemmes, og hvad gemmes ikke?</h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-
-              {/* Gemmes ikke — venstre */}
-              <div className="bg-white border border-sand [border-top:2px_solid_rgba(29,58,47,0.2)] p-6 md:p-8">
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange mb-6">
-                  Gemmes ikke
-                </div>
-                <div className="flex flex-col gap-4">
+        {/* 6. Opbevaring */}
+        <section className="bg-grey-200">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <h2 className={`${H2_SMALL}`}>Hvad gemmes, og hvad gemmes ikke?</h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="bg-mark text-ink rounded-2xl p-7 md:p-8 flex flex-col gap-6">
+                <div className={`${MONO} text-[14px]`}>Gemmes ikke</div>
+                <ul className="m-0 p-0 list-none flex flex-col gap-4">
                   {gemmerIkke.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <svg className="flex-shrink-0 mt-[4px]" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <polyline points="2,7 5.5,10.5 12,4" stroke="#1D3A2F" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
-                      </svg>
-                      <span className="font-sans text-[16px] font-light text-graphite leading-[1.6]">{item}</span>
-                    </div>
+                    <Dash key={item}>{item}</Dash>
                   ))}
-                </div>
+                </ul>
               </div>
-
-              {/* Gemmes — højre */}
-              <div className="bg-white border border-sand p-6 md:p-8">
-                <div className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-orange mb-6">
-                  Gemmes
-                </div>
-                <div className="flex flex-col gap-4">
+              <div className="bg-white text-ink border-2 border-ink rounded-2xl p-7 md:p-8 flex flex-col gap-6">
+                <div className={`${MONO} text-[14px] text-text-muted`}>Gemmes</div>
+                <ul className="m-0 p-0 list-none flex flex-col gap-4">
                   {gemmes.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <svg className="flex-shrink-0 mt-[4px]" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <line x1="3.5" y1="3.5" x2="10.5" y2="10.5" stroke="#2C2C2C" strokeWidth="1.3" strokeOpacity="0.4" strokeLinecap="round"/>
-                        <line x1="10.5" y1="3.5" x2="3.5" y2="10.5" stroke="#2C2C2C" strokeWidth="1.3" strokeOpacity="0.4" strokeLinecap="round"/>
-                      </svg>
-                      <span className="font-sans text-[16px] font-light text-graphite leading-[1.6]">{item}</span>
-                    </div>
+                    <Dash key={item}>{item}</Dash>
                   ))}
-                </div>
+                </ul>
               </div>
-
             </div>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 5. Systemoverblik ───────────────────────────────────── */}
-        <section className="bg-sand py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Systemoverblik</SectionLabel>
-            <h2>Hvem rører data?</h2>
-            <p className="max-w-[520px] text-body">
-              De systemer der behandler data, hvad de bruges til, og om klientindhold indgår.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+        {/* 7. Systemoverblik */}
+        <section className="bg-white">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <div className="flex flex-col gap-5 max-w-[820px]">
+              <h2 className={`${H2_SMALL}`}>Hvem rører data?</h2>
+              <p className={LEAD}>De systemer der behandler data, hvad de bruges til, og om klientindhold indgår.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {systemCards.map((card) => (
-                <div
-                  key={card.name}
-                  className="border border-sand bg-white [border-top:2px_solid_rgba(29,58,47,0.2)] p-6 md:p-8 "
-                >
-                  <div className="flex items-start justify-between gap-3 mb-3">
+                <div key={card.name} className="border-2 border-ink rounded-2xl p-6 md:p-7 flex flex-col gap-4">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="font-sans text-[14px] font-normal text-evergreen leading-[1.3]">{card.name}</div>
-                      {card.sub && (
-                        <div className="font-sans text-[11px] text-muted mt-[2px]">{card.sub}</div>
-                      )}
+                      <div className={`${H3_SM} text-ink`}>{card.name}</div>
+                      {card.sub && <div className={`${MONO} text-[13px] text-text-muted mt-1`}>{card.sub}</div>}
                     </div>
-                    <Badge variant={card.clientData === "ingen" ? "positive" : "caution"}>
+                    <Badge tone={card.clientData === "ingen" ? "neutral" : "mark"}>
                       {card.clientData === "ingen" ? "Ingen" : "Midlertidigt"}
                     </Badge>
                   </div>
-                  <p className="font-sans text-[13px] font-light text-body leading-[1.6] mb-3">{card.role}</p>
-                  <div className="font-sans text-[11px] text-muted">{card.region}</div>
+                  <p className="m-0 font-ptserif text-[17px] leading-[1.5]">{card.role}</p>
+                  <div className={`${MONO} text-[13px] text-text-muted`}>{card.region}</div>
                 </div>
               ))}
             </div>
-
-            <p className="font-sans text-[11px] text-muted mt-5">
-              "Midlertidigt" indikerer at klientindhold behandles under selve genereringen og ikke gemmes bagefter.
+            <p className={`${MONO} m-0 text-[13px] text-text-muted`}>
+              &quot;Midlertidigt&quot; indikerer at klientindhold behandles under selve genereringen og ikke gemmes bagefter.
             </p>
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 6. Underleverandører ────────────────────────────────── */}
-        <section className="bg-sand py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Leverandørgennemgang</SectionLabel>
-            <h2>Underleverandører</h2>
-            <p className="max-w-[600px] text-body">
-              To leverandører behandler klientindhold som en del af JournalKlar: GITC (drift) og AWS (selve AI-genereringen). Hverken Alunta eller Quickpay modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.
-            </p>
-
-            <div className="mt-12 overflow-x-auto" style={{ WebkitOverflowScrolling: 'touch' }}>
-              <div className="min-w-[620px] max-w-[960px]">
-
-                {/* Header */}
-                <div className="grid grid-cols-[1.8fr_2.2fr_1.2fr_1fr_1.2fr] border border-sand bg-white">
-                  {["Leverandør", "Rolle", "Region", "Klientindhold", "Dokumentation"].map((h, i) => (
-                    <div
-                      key={h}
-                      className={`px-5 py-3 font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-muted ${i < 4 ? "border-r border-sand" : ""}`}
-                    >
-                      {h}
-                    </div>
+        {/* 8. Underleverandører */}
+        <section className="bg-grey-200">
+          <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
+            <div className="flex flex-col gap-5 max-w-[820px]">
+              <div className={`${MONO} text-[14px] text-text-muted`}>Leverandørgennemgang</div>
+              <h2 className={`${H2_SMALL}`}>Underleverandører</h2>
+              <p className={LEAD}>To leverandører behandler klientindhold som en del af JournalKlar: GITC (drift) og AWS (selve AI-genereringen). Hverken Alunta eller Quickpay modtager klientoplysninger. Certificeringer og vilkår kan verificeres direkte hos leverandøren via linkene nedenfor.</p>
+            </div>
+            <div className="overflow-x-auto">
+              <div className="min-w-[760px] bg-white border-2 border-ink">
+                <div className="grid grid-cols-[1.8fr_2.2fr_1.2fr_1fr_1.8fr]">
+                  {["Leverandør", "Rolle", "Region", "Klientindhold", "Dokumentation"].map((h) => (
+                    <div key={h} className={`${MONO} px-5 py-3 text-[12px] text-text-muted bg-grey-200`}>{h}</div>
                   ))}
                 </div>
-
-                {leverandoerer.map((row, i) => (
-                  <div
-                    key={row.navn}
-                    className="grid grid-cols-[1.8fr_2.2fr_1.2fr_1fr_1.2fr] border-x border-b border-sand hover:bg-sand/20 transition-colors"
-                  >
-                    <div className="px-5 py-4 border-r border-sand">
-                      <div className="font-sans text-[14px] font-normal text-evergreen">{row.navn}</div>
-                    </div>
-                    <div className="px-5 py-4 border-r border-sand">
-                      <span className="font-sans text-[13px] font-light text-body leading-[1.5]">{row.rolle}</span>
-                    </div>
-                    <div className="px-5 py-4 border-r border-sand">
-                      <Badge variant="neutral">{row.region}</Badge>
-                    </div>
-                    <div className="px-5 py-4 border-r border-sand">
-                      <Badge variant={row.klientindhold === "Ingen" ? "positive" : "caution"}>
-                        {row.klientindhold}
-                      </Badge>
-                    </div>
-                    <div className="px-5 py-4">
+                {leverandoerer.map((row) => (
+                  <div key={row.navn} className="grid grid-cols-[1.8fr_2.2fr_1.2fr_1fr_1.8fr] border-t-2 border-ink">
+                    <div className="px-5 py-4 font-grotesk font-extrabold text-[16px] leading-[1.3] text-ink">{row.navn}</div>
+                    <div className="px-5 py-4 font-ptserif text-[16px] leading-[1.5]">{row.rolle}</div>
+                    <div className="px-5 py-4"><Badge>{row.region}</Badge></div>
+                    <div className="px-5 py-4"><Badge tone={row.klientindhold === "Ingen" ? "neutral" : "mark"}>{row.klientindhold}</Badge></div>
+                    <div className="px-5 py-4 font-ptserif text-[15px] leading-[1.5]">
                       {row.dokumentation.href ? (
-                        <a
-                          href={row.dokumentation.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-sans text-[12px] text-evergreen underline decoration-evergreen/30 hover:decoration-evergreen transition-colors leading-[1.6] block"
-                        >
+                        <a href={row.dokumentation.href} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
                           {row.dokumentation.tekst}
                         </a>
                       ) : (
-                        <span className="font-sans text-[12px] text-muted">{row.dokumentation.tekst}</span>
+                        <span className="text-text-muted">{row.dokumentation.tekst}</span>
                       )}
                     </div>
                   </div>
                 ))}
-
               </div>
             </div>
-
-            <p className="font-sans text-[11px] text-muted mt-5 max-w-[680px]">
+            <p className={`${MONO} m-0 text-[13px] text-text-muted max-w-[760px]`}>
               ISAE 3402 er en uafhængig revisionserklæring, ikke en certificering. Erklæringen omfatter datacenteret (Adeo Datacenter), ikke GITC som selskab.
             </p>
-
           </div>
         </section>
 
-        <Rule />
-
-        {/* ── 7. Dokumentation ────────────────────────────────────── */}
-        <section id="databehandleraftale" className="py-16 px-6 md:py-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <SectionLabel>Dokumentation</SectionLabel>
-
-            <div className="bg-evergreen p-6 md:p-8 max-w-[760px]">
-              <h3 className="text-parchment mb-4" style={{ color: "#F7F4EF" }}>
-                Databehandleraftalen underskrives inden brug.
-              </h3>
-              <p className="font-sans text-[14px] font-light text-parchment/90 leading-[1.8] mb-5">
-                Inden du går i gang med JournalKlar, underskrives en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.
-              </p>
-              <p className="font-sans text-[14px] font-light text-parchment/70 leading-[1.8] mb-8">
-                Aftalen dækker: behandlingsformål, datatyper, behandlingsgrundlag (GDPR art. 28), underleverandørernes rolle, opbevaringsperiode og slettepolitik. Du kan vise den til din fagforening eller den du samarbejder med om GDPR.
-              </p>
-              <div className="flex flex-wrap items-center gap-5">
-                <a
-                  href="/databehandleraftale"
-                  className="inline-flex items-center gap-[10px] border border-parchment/35 text-parchment font-sans text-[14px] font-normal px-6 py-[14px] hover:bg-parchment hover:text-evergreen transition-colors"
-                >
-                  Læs databehandleraftalen
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" strokeWidth="1.3"/>
-                    <polyline points="7.5,2.5 11,6 7.5,9.5" stroke="currentColor" strokeWidth="1.3" fill="none"/>
-                  </svg>
-                </a>
-              </div>
+        {/* 9. Dokumentation */}
+        <section id="databehandleraftale" className="bg-mark text-ink">
+          <div className={`${WRAP} py-16 md:py-20 flex flex-col gap-8`}>
+            <div className={`${MONO} text-[14px]`}>Dokumentation</div>
+            <h2 className={`${H2} text-ink max-w-[1000px]`}>Databehandleraftalen underskrives inden brug.</h2>
+            <div className="max-w-[760px] flex flex-col gap-5">
+              <p className={BODY}>Inden du går i gang med JournalKlar, underskrives en databehandleraftale. Den beskriver præcist, hvad der sker med data, og hvad der ikke sker.</p>
+              <p className={BODY}>Aftalen dækker: behandlingsformål, datatyper, behandlingsgrundlag (GDPR art. 28), underleverandørernes rolle, opbevaringsperiode og slettepolitik. Du kan vise den til din fagforening eller den du samarbejder med om GDPR.</p>
             </div>
-
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                href="/databehandleraftale"
+                className="inline-flex items-center min-h-[56px] px-8 rounded bg-ink text-white font-grotesk font-medium text-[18px] no-underline"
+              >
+                Læs databehandleraftalen
+              </Link>
+              <Link href="/faq" className={`${MONO} text-[15px] text-ink underline underline-offset-4`}>
+                Har du spørgsmål? Se alle svar →
+              </Link>
+            </div>
+            <p className={`${MONO} m-0 text-[13px]`}>Senest opdateret: juni 2026</p>
           </div>
         </section>
-
-        <section className="py-6 px-6 md:px-16">
-          <div className="max-w-[1100px] mx-auto">
-            <p className="font-sans text-[11px] text-muted mb-0">Senest opdateret: juni 2026</p>
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* ── 8. FAQ-link ─────────────────────────────────────────── */}
-        <section className="py-16 px-6 md:py-[80px] md:px-16">
-          <div className="max-w-[1100px] mx-auto text-center">
-            <a
-              href="/faq"
-              className="font-sans text-[15px] font-normal text-evergreen hover:opacity-70 transition-opacity"
-            >
-              Har du spørgsmål? Se alle svar →
-            </a>
-          </div>
-        </section>
-
       </main>
       <Footer />
     </>
