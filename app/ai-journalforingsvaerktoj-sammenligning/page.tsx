@@ -4,8 +4,8 @@ import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
 import { MONO, H1, H2_SMALL, Marker } from "@/components/pages/blocks";
 
-const PAGE_UPDATED = "2026-06-15";
-const PAGE_UPDATED_DISPLAY = "15. juni 2026";
+const PAGE_UPDATED = "2026-12-20";
+const PAGE_UPDATED_DISPLAY = "20. december 2026";
 const PAGE_URL =
   "https://www.journalklar.dk/ai-journalforingsvaerktoj-sammenligning";
 
@@ -52,7 +52,7 @@ const faqSchema = {
       name: "Hvilke AI-værktøjer til journalføring er bygget specifikt til psykologer i Danmark?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "TerapeutBooking AI-assistent og Voicare har dedikerede sider eller skabeloner målrettet psykologer, og Notathuset er udviklet specifikt til psykologer. JournalKlar er ligeledes psykologspecifikt. De øvrige værktøjer på denne side er bredere sundhedsfaglige platforme, hvor psykologer er én af flere målgrupper.",
+        text: "Voicare har en dedikeret side for psykologer, og Notathuset beskriver sig som udviklet til psykologer. JournalKlar er ligeledes psykologspecifikt. Carelog, Skribler, People's Doctor og Kira AI nævner psykologer blandt flere faggrupper. De øvrige værktøjer på denne side er bredere sundhedsfaglige platforme, hvor psykologer ikke nævnes særskilt.",
       },
     },
     {
@@ -76,7 +76,7 @@ const faqSchema = {
       name: "Hvor længe opbevares lydoptagelser typisk?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Det varierer fra værktøj til værktøj. Nogle oplyser at lyd aldrig lagres permanent, andre sletter efter få timer, og andre igen opbevarer i op til 90 dage. Tjek altid den enkelte udbyders egne oplysninger, da dette kan ændre sig.",
+        text: "Det varierer fra værktøj til værktøj. Nogle oplyser at lyd aldrig gemmes, andre sletter lyd og transskription efter få timer eller et døgn, og andre igen opbevarer transskriptioner i op til 90 dage. Tjek altid den enkelte udbyders egne oplysninger, da dette kan ændre sig.",
       },
     },
     {
@@ -100,10 +100,10 @@ const itemListSchema = {
     { "@type": "ListItem", position: 3, name: "TerapeutBooking AI-assistent", url: "https://info.terapeutbooking.dk/da-dk/ai-assistent" },
     { "@type": "ListItem", position: 4, name: "Carelog", url: "https://www.carelog.dk" },
     { "@type": "ListItem", position: 5, name: "Voicare", url: "https://voicare.ai/da/psykolog" },
-    { "@type": "ListItem", position: 6, name: "Noteless", url: "https://noteless.dk" },
+    { "@type": "ListItem", position: 6, name: "Noteless", url: "https://www.noteless.com/en" },
     { "@type": "ListItem", position: 7, name: "Kaddio AI", url: "https://kaddio.com/dk/ai" },
     { "@type": "ListItem", position: 8, name: "Skribler", url: "https://www.skribler.dk" },
-    { "@type": "ListItem", position: 9, name: "People's Doctor", url: "https://peoplesdoctor.com" },
+    { "@type": "ListItem", position: 9, name: "People's Doctor", url: "https://peoplesclinic.ai" },
     { "@type": "ListItem", position: 10, name: "Kira AI", url: "https://kiraai.dk" },
     { "@type": "ListItem", position: 11, name: "Notathuset", url: "https://www.notathuset.dk" },
     { "@type": "ListItem", position: 12, name: "DokuDok", url: "https://dokudok.dk" },
@@ -117,9 +117,9 @@ const tableRows = [
     name: "JournalKlar",
     isJournalKlar: true,
     optager: "Nej · egne noter",
-    data: "Danmark + EU · intet gemmes",
+    data: "Danmark + EU · klientindhold gemmes ikke efter generering",
     maalgruppe: "Psykologspecifik",
-    pris: "199 kr/md eller 1.999 kr/år. 30 dages gratis prøve",
+    pris: "199 kr/md eller 1.999 kr/år ekskl. moms. 30 dages gratis prøve",
   },
   {
     name: "Stenoly",
@@ -134,80 +134,80 @@ const tableRows = [
     isJournalKlar: false,
     optager: "Ja · transskription el. diktering",
     data: "EU · ingen lyd gemt",
-    maalgruppe: "Bred · stort psykolog-segment",
-    pris: "299 kr/md ved årlig betaling, 349 kr/md ved månedlig. Kræver abonnement på TerapeutBooking (EasyPractice)",
+    maalgruppe: "Bred · terapeuter og klinikker",
+    pris: "299 kr/md ved årlig betaling, 349 kr/md ved månedlig. 14 dages gratis prøve. En del af TerapeutBooking (EasyPractice)",
   },
   {
     name: "Carelog",
     isJournalKlar: false,
-    optager: "Ja",
-    data: "EU · D-mærket",
+    optager: "Ja · transskriberer i realtid",
+    data: "EU (Azure, Sverige) · D-mærket · ingen lyd gemt",
     maalgruppe: "Bred · inkl. psykologer",
-    pris: "349 kr/md pr. medarbejder (299 kr ved over 5), 14 dages gratis",
+    pris: "49 USD pr. bruger/md ekskl. moms (39 USD ved 5 eller flere). Gratis prøve, længde ikke oplyst",
   },
   {
     name: "Voicare",
     isJournalKlar: false,
     optager: "Ja",
-    data: "EU · E2E-krypt.",
+    data: "E2E-kryptering · hosting ikke oplyst på psykologsiden",
     maalgruppe: "Bred · psykologside",
-    pris: "299 kr/md efter gratis prøve",
+    pris: "Ikke oplyst på psykologsiden. Gratis prøve uden kreditkort",
   },
   {
     name: "Noteless",
     isJournalKlar: false,
-    optager: "Ja · tale til tekst",
-    data: "EU (Azure) · sletning 24t",
-    maalgruppe: "Bred · primært læger",
-    pris: "Ikke offentligt oplyst, kontaktbaseret",
+    optager: "Ikke oplyst på forsiden",
+    data: "Ikke oplyst på forsiden (juni 2026: EU/Azure, sletning 24t)",
+    maalgruppe: "Bred · læger, fysioterapeuter, klinikker",
+    pris: "Ikke oplyst. Gratis prøve, længde ikke oplyst",
   },
   {
     name: "Kaddio AI",
     isJournalKlar: false,
-    optager: "Ja · eller diktering",
-    data: "EU (svensk) · EU AI Act",
+    optager: "Ja · optagelse eller diktering",
+    data: "Hosting ikke oplyst · selvoplyst EU AI Act, GDPR, MDR kl. I",
     maalgruppe: "Bred praksisplatform",
-    pris: "AI-modul 99 kr/md, kræver Kaddio-abonnement (basispakke fra 267 kr/md)",
+    pris: "AI-modul 99 kr/bruger/md. Kaddio Pro 267 kr/bruger/md ekskl. moms, uklart om AI indgår. 1 måned gratis",
   },
   {
     name: "Skribler",
     isJournalKlar: false,
-    optager: "Ja",
-    data: "EU · sletning 4t",
-    maalgruppe: "Bred · ikke psykologer",
-    pris: "299 kr/md eller 2.999 kr/år, 1 måned gratis",
+    optager: "Ja · eller diktering efter besøget",
+    data: "EU · lyd slettes efter transskription, noter efter 4t",
+    maalgruppe: "Bred · psykologer nævnt blandt 11 faggrupper",
+    pris: "Kampagne til 30. apr. 2027: 199 kr/md eller 1.999 kr/år inkl. moms, derefter 299 kr/md eller 2.999 kr/år. 1 måned gratis",
   },
   {
     name: "People's Doctor",
     isJournalKlar: false,
-    optager: "Ja",
-    data: "EU · sletning op til 90d",
-    maalgruppe: "Bred klinik",
-    pris: "Gratis (Clinic Basic) / 349 kr pr. bruger/md (Pro) / 549 kr (Premium)",
+    optager: "Ja · eller diktering",
+    data: "AI kører i Danmark · transskription slettes efter op til 90d",
+    maalgruppe: "Bred · psykologer nævnt blandt flere",
+    pris: "349 eller 199 kr pr. licens/md (almen praksis), moms ikke oplyst. 30 dages gratis. Begrænset gratis version",
   },
   {
     name: "Kira AI",
     isJournalKlar: false,
-    optager: "Ja · transskription",
+    optager: "Ja · optager eller diktering",
     data: "Ikke oplyst",
-    maalgruppe: "Primært social/pleje",
-    pris: "Ikke offentligt oplyst, kontaktbaseret",
+    maalgruppe: "Primært social/pleje · psykolog nævnt",
+    pris: "Ikke oplyst. Gratis prøve",
   },
   {
     name: "Notathuset",
     isJournalKlar: false,
     optager: "Ja · optager og transskriberer",
-    data: "EU (Mistral, Paris) · anonymiseret · 365 dages sletning",
+    data: "EU (Mistral, Paris) · anonymiseret · 365 dages sletning (oplyst juni 2026, ikke genbekræftet)",
     maalgruppe: "Psykologspecifik",
-    pris: "Gratis Free-plan. Øvrige priser, se udbyder",
+    pris: "Gratis Free-plan. Øvrige priser, se udbyder (oplyst juni 2026, ikke genbekræftet)",
   },
   {
     name: "DokuDok",
     isJournalKlar: false,
-    optager: "Ikke oplyst",
-    data: "Ikke oplyst",
-    maalgruppe: "Bred sundhedsfaglig",
-    pris: "Ikke oplyst",
+    optager: "Ja · optager og transskriberer",
+    data: "EU · lyd og transskription slettes efter 24t",
+    maalgruppe: "Bred sundhedsfaglig · psykologer nævnes ikke",
+    pris: "14 dages gratis uden kreditkort. Pris ikke oplyst på forsiden",
   },
 ];
 
@@ -218,67 +218,67 @@ const toolDetails = [
     name: "Stenoly",
     href: "https://stenoly.ai",
     sourceLabel: "stenoly.ai",
-    text: "En klinisk scribe der lytter med under konsultationen og skriver et udkast i behandlerens egen stil, klar til gennemlæsning og rettelse inden patienten forlader rummet. Tilbyder også fri diktering på flere sprog samt specialetilpassede skabeloner. Er bredt klinisk og henvender sig primært til læger, men findes på dansk. Oplyser hosting i EØS, GDPR-overholdelse og registrering som klasse I medicinsk udstyr efter EU's forordning for medicinsk udstyr (MDR). Gratis prøveperiode på 14 dage. Pris er ikke offentligt oplyst.",
+    text: "En klinisk scribe der lytter med under konsultationen og skriver et udkast i behandlerens egen stil, klar til gennemlæsning og rettelse inden patienten forlader rummet. Tilbyder også fri diktering på flere sprog samt specialetilpassede skabeloner. Er bredt klinisk og henvender sig primært til læger, men findes på dansk. Psykologer nævnes ikke på forsiden. Oplyser hosting i EØS, GDPR-overholdelse og registrering som klasse I medicinsk udstyr efter EU's forordning for medicinsk udstyr (MDR). Gratis prøveperiode på 14 dage. Pris er ikke offentligt oplyst.",
   },
   {
     name: "TerapeutBooking AI-assistent",
     href: "https://info.terapeutbooking.dk/da-dk/ai-assistent",
     sourceLabel: "info.terapeutbooking.dk/da-dk/ai-assistent",
-    text: "Indbygget AI-funktion i journalsystemet TerapeutBooking (EasyPractice), som mange privatpraktiserende allerede bruger til booking og journal. Tilbyder optagelse af sessionen, diktering, eller en kombination, som grundlag for et udkast. Leverandøren oplyser, at ingen lyd gemmes, at lydoptagelsen kun behandles i realtid, og at data behandles på europæiske servere. AI-assistenten kan også tilpasse udkast til den enkelte psykologs metode og stil. AI-assistenten er en del af TerapeutBooking (EasyPractice) og forudsætter abonnement på systemet. Prisen er 299 kr/md ved årlig betaling og 349 kr/md ved månedlig.",
+    text: "Indbygget AI-funktion i journalsystemet TerapeutBooking (EasyPractice). Tilbyder optagelse af sessionen med automatisk transskription og diktering som grundlag for et udkast. Leverandøren oplyser, at ingen lyd gemmes, og at data behandles på europæiske servere. Transskriptioner og udkast gemmes i TerapeutBooking, og en slettefrist er ikke oplyst. Siden henvender sig til terapeuter og klinikker og nævner skabeloner til fysioterapeuter; psykologer nævnes ikke særskilt. Prisen er 299 kr/md ved årlig betaling og 349 kr/md ved månedlig, med 14 dages gratis prøve. Om AI-assistenten kan bruges uden TerapeutBooking, fremgår ikke af siden.",
   },
   {
     name: "Carelog",
     href: "https://www.carelog.dk",
-    sourceLabel: "carelog.dk",
-    text: "Optager og transskriberer konsultationer til et journaludkast. Markedsfører sig bredt mod sundhedsprofessionelle, inklusive psykologer, og har D-mærket, en dansk dataetisk certificering. Tilbyder automatisk sletning og en funktion til permanent sletning af data.",
+    sourceLabel: "carelog.dk (og carelog.dk/security)",
+    text: "Optager og transskriberer konsultationer i realtid til et journaludkast. Markedsfører sig bredt mod sundhedsprofessionelle; psykologer nævnes i udtalelserne, og Dansk Psykolog Forening vises som kunde. Oplyser, at lyd behandles i små bidder i kortvarig hukommelse og ikke gemmes, at noter og klientdata gemmes krypteret lokalt på brugerens egen enhed, og at al behandling sker i EU med midlertidig lagring på private Azure-servere i Sverige. Har D-mærket og en ISAE 3000-erklæring fra en uafhængig revisor. Oplyser, at hverken Carelog eller tredjeparter bruger data til modeltræning. Prisen er 49 USD pr. bruger pr. måned ekskl. moms (39 USD ved fem eller flere ansatte), og der er en gratis prøve, hvis længde ikke er oplyst.",
   },
   {
     name: "Voicare",
     href: "https://voicare.ai/da/psykolog",
     sourceLabel: "voicare.ai/da/psykolog",
-    text: "Har en dedikeret side for psykologer og beskriver sin AI som udviklet til at understøtte dansk faglig struktur (anamnese, aktuel problemstilling, psykisk status, plan). Optager sessionen og genererer et struktureret notat. Oplyser EU-hosting, ende-til-ende-kryptering og at data ikke bruges til AI-træning. Værktøjet henviser til Psykologloven og Journalføringsbekendtgørelsen som sin retlige ramme. Bemærk at en del af de viste anmeldelser stammer fra læger og fysioterapeuter. Voicare oplyser en pris på 299 kr/md efter en gratis prøveperiode.",
+    text: "Har en dedikeret side for psykologer og henvender sig til dem. Brugeren starter optagelsen, og værktøjet lytter med under konsultationen og laver journalnotater ud fra samtalen. Oplyser ende-til-ende-kryptering. Psykologsiden oplyser ikke, hvor data hostes, hvor længe de opbevares eller om de bruges til AI-træning, og viser ingen pris; der nævnes en prøveperiode uden kreditkort. De viste udtalelser stammer fra læger, fysioterapeuter og en reumatolog. I juni 2026 var oplyst EU-hosting, at data ikke bruges til AI-træning, en pris på 299 kr/md og en henvisning til Psykologloven og Journalføringsbekendtgørelsen. Det kunne ikke genfindes på siden ved tjek i december 2026.",
   },
   {
     name: "Noteless",
-    href: "https://noteless.dk",
-    sourceLabel: "noteless.dk",
-    text: "Bredt anvendt AI-assistent i den nordiske sundhedssektor med integration til bl.a. journalsystemet XMO. Data behandles på Azure-servere i EU og EØS, og notater oplyses slettet automatisk efter 24 timer. Registreret som CE-mærket medicinsk udstyr. Primært rettet mod læger, ikke specifikt mod psykologer. Pris er ikke offentligt oplyst og oplyses ved kontakt.",
+    href: "https://www.noteless.com/en",
+    sourceLabel: "noteless.com/en",
+    text: "AI-assistent til sundhedssektoren i Norden. noteless.dk videresender nu til noteless.com/en, hvor kategorierne Læger, Fysioterapeuter og Klinikker nævnes, og psykologer ikke nævnes. Forsiden har en gratis prøve, men oplyser ikke pris, hosting eller sletning. I juni 2026 var oplyst integration til journalsystemet XMO, behandling på Azure-servere i EU og EØS, automatisk sletning efter 24 timer og registrering som CE-mærket medicinsk udstyr. Det kunne ikke genfindes på siden ved tjek i december 2026.",
   },
   {
     name: "Kaddio AI",
     href: "https://kaddio.com/dk/ai",
     sourceLabel: "kaddio.com/dk/ai",
-    text: "En bredere praksisplatform (booking, fakturering, journal, kommunikation) med svensk oprindelse, hvor AI er ét modul blandt flere. AI-modulet understøtter både optagelse og diktering og omdannes til notater i brugerens egne skabeloner. Oplyser overholdelse af EU AI Act. AI-modulet koster 99 kr/md og forudsætter et Kaddio-abonnement, hvor basispakken starter ved 267 kr/md.",
+    text: "En bredere praksisplatform (booking, fakturering, journal, kommunikation) med svensk oprindelse, hvor AI er ét modul blandt flere. Siden oplyser, at AI-modulet kan lytte til samtaler eller diktering, både fysisk og via video, og journalføre ud fra det. Oplyser overholdelse af EU AI Act, GDPR og MDR klasse I uden at nævne certificeringsorgan. Hosting og sletning er ikke oplyst på siden. Kaddio AI koster 99 kr pr. bruger pr. måned, og Kaddio Pro oplyses til 267 kr pr. bruger pr. måned ekskl. moms; siden er ikke tydelig på, om AI indgår i den pris. Der er en måneds gratis prøve. Siden nævner ikke en målgruppe direkte, men psykologer optræder i udtalelserne.",
   },
   {
     name: "Skribler",
     href: "https://www.skribler.dk",
     sourceLabel: "skribler.dk",
-    text: "AI-assistent til journalskrivning bygget til en bred gruppe af sundhedsprofessionelle. På leverandørens egen side nævnes læger, kiropraktorer, jordemødre, osteopater, fysioterapeuter og sygeplejersker, men ikke psykologer specifikt. Optager og transskriberer samtalen. Oplyser AES-256-kryptering, ISO 27001- og SOC 2-certificerede europæiske datacentre, og at data slettes efter 4 timer.",
+    text: "AI-assistent til journalskrivning for en bred gruppe af sundhedsprofessionelle. På leverandørens egen side nævnes 11 faggrupper, herunder psykologer. Kan optage hele konsultationen eller bruges til diktering efter besøget, og optagelsen kan sættes på pause. Oplyser AES-256-kryptering og servere i EU, at lyd slettes efter transskription, og at noter slettes efter 4 timer. Der nævnes ingen certificeringer på forsiden. Prisen er i en kampagne frem til 30. april 2027 199 kr/md eller 1.999 kr/år inkl. moms og stiger derefter til 299 kr/md eller 2.999 kr/år. Første måned er gratis uden betalingsoplysninger.",
   },
   {
     name: "People's Doctor",
-    href: "https://peoplesdoctor.com",
-    sourceLabel: "peoplesdoctor.com",
-    text: 'Bred AI-notatløsning til klinikker med en gratis grundplan (Clinic Basic), der blandt andet inkluderer en skabelon til "psych note". Betalte planer tilføjer attester, henvisninger og et AI-assistent-lag. Oplyser at data behandles i EU, at lydoptagelser slettes efter op til 90 dage, og at løsningen er bygget til at opfylde GDPR og EU\'s AI-forordning.',
+    href: "https://peoplesclinic.ai",
+    sourceLabel: "peoplesclinic.ai",
+    text: "Bred AI-notatløsning til klinikker. peoplesdoctor.com videresender nu til peoplesclinic.ai. Siden oplyser, at AI'en kører i Danmark, at transskriptioner slettes efter op til 90 dage, at kundedata aldrig bruges til at træne AI, og at løsningen er GDPR- og AI Act-compliant med databehandleraftale fra første dag. Den optager samtalen og kan også modtage diktering. Som målgrupper nævnes praktiserende læger, speciallæger, fysioterapeuter, kiropraktorer, psykologer og terapeuter. Prisen er 349 kr eller 199 kr pr. licens pr. måned for Clinic til almen praksis; siden skelner ikke tydeligt mellem årlig og månedlig betaling og oplyser ikke moms. Der er en tilpasset plan til klinikker uden oplyst pris, 30 dages gratis prøve og en begrænset gratis version (Clinic BASIC).",
   },
   {
     name: "Kira AI",
     href: "https://kiraai.dk",
     sourceLabel: "kiraai.dk",
-    text: "AI-dokumentationsassistent med tyngdepunkt i social- og plejesektoren (botilbud, hjemmepleje), hvor dokumentation typisk følger andre standarder (VUM 2.0, FSIII) end sundhedsfaglig journalføring. Har en side målrettet psykologer, men ingen offentligt oplyst pris. Kontakt er nødvendigt.",
+    text: "AI-dokumentationsassistent med tyngdepunkt i social- og plejesektoren (botilbud, hjemmepleje), hvor dokumentation typisk følger andre standarder (VUM 2.0, FSIII) end sundhedsfaglig journalføring. Siden oplyser, at man kan diktere eller optage samtaler, og at Kira transskriberer lyden og udarbejder dokumentation. Psykolog er nævnt blandt flere faggrupper. Pris, hosting og sletning er ikke oplyst, og der nævnes ingen certificeringer. Der er en gratis prøve, hvis længde ikke er oplyst.",
   },
   {
     name: "Notathuset",
     href: "https://www.notathuset.dk",
     sourceLabel: "notathuset.dk",
-    text: "Et dokumentationsværktøj udviklet af en autoriseret psykolog, beskrevet som klinisk dokumentationsstøtte og faglig sparring for psykologer. Værktøjet kan optage eller transskribere samtaler ud fra en optagelse eller en uploadet lydfil og lave udkast til journalnotater i brugerens egen faglige stil, og kan desuden lave udkast til erklæringer samt give sparring og supervision. Udbyderen oplyser EU-hosting, at databehandling og AI sker hos Mistral i Paris, at anonymisering er obligatorisk før AI-behandling, ende-til-ende-kryptering, rollebaseret adgangskontrol og obligatorisk tofaktor-login. Notathuset beskriver sig selv som ikke et journalsystem og opbevarer kun notatet i 365 dage. Der tilbydes en gratis Free-plan med adgang til alle funktioner uden kreditkort.",
+    text: "Et dokumentationsværktøj udviklet af en autoriseret psykolog, beskrevet som klinisk dokumentationsstøtte og faglig sparring for psykologer. Værktøjet kan optage eller transskribere samtaler ud fra en optagelse eller en uploadet lydfil og lave udkast til journalnotater i brugerens egen faglige stil, og kan desuden lave udkast til erklæringer samt give sparring og supervision. Udbyderen oplyste i juni 2026 EU-hosting, at databehandling og AI sker hos Mistral i Paris, at anonymisering er obligatorisk før AI-behandling, ende-til-ende-kryptering, rollebaseret adgangskontrol og obligatorisk tofaktor-login. Notathuset beskriver sig selv som ikke et journalsystem og opbevarer kun notatet i 365 dage. Der tilbydes en gratis Free-plan med adgang til alle funktioner uden kreditkort. Ved tjek i december 2026 kunne udbyderens sider ikke aflæses ud over titel og beskrivelse, så oplysningerne her stammer fra juni 2026 og er ikke genbekræftet.",
   },
   {
     name: "DokuDok",
     href: "https://dokudok.dk",
     sourceLabel: "dokudok.dk",
-    text: "En nyere dansk virksomhed (stiftet 2024) der beskriver sig som AI-drevet journalføring for sundhedsprofessionelle generelt. Der er på nuværende tidspunkt begrænset offentligt indhold tilgængeligt om produktets specifikke funktioner, sikkerhed eller pris.",
+    text: "Beskriver sig som AI-drevet journalføring for sundhedsprofessionelle i Danmark. Den optager samtalen og transskriberer den til et udkast til journalnotat. Oplyser, at patientdata behandles i EU, at lyd og transskription slettes efter 24 timer (opbevaring af det færdige notat er ikke oplyst), og at der findes databehandleraftale og DPIA-materiale. Der nævnes ingen certificeringer. 14 dages gratis prøve uden kreditkort og binding; priser fremgår ikke af forsiden. Psykologer nævnes ikke, og eksemplerne handler om læger og klinikejere.",
   },
 ];
 
@@ -354,7 +354,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
             <div className={`${MONO} text-[14px] text-text-muted mb-5`}>Overblik</div>
             <h2 className={`${H2_SMALL} max-w-[440px]`}>12 værktøjer sammenlignet</h2>
             <p className="font-plexmono text-[12px] text-text-muted text-right mt-8 mb-3">
-              Oplysningerne kontrolleres periodisk. Senest juni 2026.
+              Oplysningerne kontrolleres periodisk. Senest december 2026.
             </p>
             <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0">
               <table className="w-full min-w-[760px] border-collapse">
@@ -415,6 +415,9 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
               </table>
             </div>
             <p className="font-plexmono text-[13px] text-text-muted mt-6 max-w-[720px] leading-[1.7]">
+              Priserne er gengivet, som udbyderne selv oplyser dem. Nogle er inklusive moms, andre eksklusive, og nogle er oplyst i USD uden omregning. JournalKlars pris er ekskl. moms.
+            </p>
+            <p className="font-plexmono text-[13px] text-text-muted mt-4 max-w-[720px] leading-[1.7]">
               <span className="font-bold text-ink">CareNote</span> er ikke medtaget i tabellen. Værktøjet udbydes pt. til salg som en færdigudviklet SaaS-platform, og vi kan derfor ikke bekræfte, at det er i aktiv, selvstændig drift. Vi anbefaler ikke et værktøj, hvis aktive drift vi ikke kan bekræfte.
             </p>
           </div>
@@ -465,7 +468,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                   Hvor behandles data, og hvor længe opbevares lydoptagelser?
                 </p>
                 <p className="font-ptserif text-[18px] leading-[1.6] m-0">
-                  Opbevaringstider og datalokation varierer markant. Nogle værktøjer lagrer aldrig lyd permanent, andre sletter efter få timer, andre igen opbevarer i op til 90 dage. Hvis et værktøj optager dine sessioner, er dette en central databeskyttelsesvurdering.
+                  Opbevaringstider og datalokation varierer markant. Nogle værktøjer gemmer aldrig lyd, andre sletter lyd og transskription efter få timer eller et døgn, andre igen opbevarer transskriptioner i op til 90 dage. Hvis et værktøj optager dine sessioner, er dette en central databeskyttelsesvurdering.
                 </p>
               </div>
 
@@ -523,7 +526,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                   Hvilke AI-værktøjer til journalføring er bygget specifikt til psykologer i Danmark?
                 </p>
                 <p className="font-ptserif text-[18px] leading-[1.6] m-0">
-                  TerapeutBooking AI-assistent og Voicare har dedikerede sider eller skabeloner målrettet psykologer, og Notathuset er udviklet specifikt til psykologer. JournalKlar er ligeledes psykologspecifikt. De øvrige værktøjer på denne side er bredere sundhedsfaglige platforme, hvor psykologer er én af flere målgrupper.
+                  Voicare har en dedikeret side for psykologer, og Notathuset beskriver sig som udviklet til psykologer. JournalKlar er ligeledes psykologspecifikt. Carelog, Skribler, People&apos;s Doctor og Kira AI nævner psykologer blandt flere faggrupper. De øvrige værktøjer på denne side er bredere sundhedsfaglige platforme, hvor psykologer ikke nævnes særskilt.
                 </p>
               </div>
 
@@ -550,7 +553,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                   Hvor længe opbevares lydoptagelser typisk?
                 </p>
                 <p className="font-ptserif text-[18px] leading-[1.6] m-0">
-                  Det varierer fra værktøj til værktøj. Nogle oplyser at lyd aldrig lagres permanent, andre sletter efter få timer, og andre igen opbevarer i op til 90 dage. Tjek altid den enkelte udbyders egne oplysninger, da dette kan ændre sig.
+                  Det varierer fra værktøj til værktøj. Nogle oplyser at lyd aldrig gemmes, andre sletter lyd og transskription efter få timer eller et døgn, og andre igen opbevarer transskriptioner i op til 90 dage. Tjek altid den enkelte udbyders egne oplysninger, da dette kan ændre sig.
                 </p>
               </div>
 
@@ -579,7 +582,7 @@ export default function AIJournalforingsvaerktojSammenligningPage() {
                   Opdateringslog
                 </p>
                 <p className="font-ptserif text-[16px] text-text-muted leading-[1.6] mb-5">
-                  Juni 2026, side oprettet. 12 værktøjer i oversigten. Optagelses- og datakolonne tilføjet. CareNote udeladt, da værktøjet udbydes til salg og aktiv drift ikke kan bekræftes.
+                  December 2026, alle værktøjer gennemgået igen på udbydernes egne sider. Ændret bl.a.: Carelog (pris nu i USD, hosting og sletning oplyst), Skribler (kampagnepris, psykologer nu nævnt), People&apos;s Doctor (ny adresse og nye priser), Kaddio, TerapeutBooking og DokuDok. Oplysninger fra juni, der ikke kunne genfindes, er markeret som sådan og ikke slettet. Juni 2026, side oprettet. 12 værktøjer i oversigten. Optagelses- og datakolonne tilføjet. CareNote udeladt, da værktøjet udbydes til salg og aktiv drift ikke kan bekræftes.
                 </p>
                 <p className="font-plexmono text-[12px] text-text-muted">
                   Sidst opdateret: {PAGE_UPDATED_DISPLAY}
