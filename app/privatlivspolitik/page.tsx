@@ -14,7 +14,7 @@ export const metadata = {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-evergreen/60 mt-12 mb-5">
+    <h2 className="font-grotesk font-extrabold text-[26px] md:text-[30px] leading-[1.1] tracking-[-0.03em] text-ink mt-14 mb-5 border-t-2 border-ink pt-6">
       {children}
     </h2>
   );
@@ -22,11 +22,9 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 function ContextHeading({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ marginTop: "48px", marginBottom: "24px", paddingBottom: "8px", borderBottom: "1px solid #E04500" }}>
-      <p style={{ fontSize: "11px", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#E04500", marginBottom: "8px" }}>
-        Gælder for
-      </p>
-      <h2 style={{ fontSize: "28px", fontWeight: 400, color: "#1D3A2F", fontFamily: "var(--font-source-sans, DM Sans, sans-serif)", margin: 0 }}>
+    <div className="mt-14 mb-6 border-t-2 border-ink pt-5">
+      <p className="font-plexmono text-[14px] text-text-muted m-0 mb-2">Gælder for</p>
+      <h2 className="m-0 font-grotesk font-extrabold text-[clamp(28px,3.4vw,40px)] leading-[1.08] tracking-[-0.035em] text-ink">
         {children}
       </h2>
     </div>
@@ -35,7 +33,7 @@ function ContextHeading({ children }: { children: React.ReactNode }) {
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-sans text-[14px] font-medium text-evergreen uppercase tracking-[0.06em] mt-8 mb-3">
+    <h3 className="font-grotesk font-extrabold text-[19px] text-ink tracking-[-0.02em] mt-8 mb-3">
       {children}
     </h3>
   );
@@ -43,7 +41,7 @@ function SubHeading({ children }: { children: React.ReactNode }) {
 
 function Body({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-sans text-[15px] font-light text-body leading-[1.85] mb-4">
+    <p className="font-ptserif text-[18px] text-ink leading-[1.65] mb-4">
       {children}
     </p>
   );
@@ -51,27 +49,27 @@ function Body({ children }: { children: React.ReactNode }) {
 
 function DataRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[160px_1fr] gap-4 py-3 border-b border-sand">
-      <span className="font-sans text-[13px] font-medium text-evergreen/70 self-start pt-0.5">{label}</span>
-      <span className="font-sans text-[14px] font-light text-body leading-[1.7]">{value}</span>
+    <div className="grid grid-cols-[160px_1fr] gap-4 py-3 border-b border-rule-dark">
+      <span className="font-plexmono text-[13px] text-text-muted self-start pt-0.5">{label}</span>
+      <span className="font-ptserif text-[16px] text-ink leading-[1.6]">{value}</span>
     </div>
   );
 }
 
 function DataTable({ children }: { children: React.ReactNode }) {
-  return <div className="border-t border-sand mb-6">{children}</div>;
+  return <div className="border-t border-rule-dark mb-6">{children}</div>;
 }
 
 function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
     <div className="overflow-x-auto mb-6">
-      <table className="w-full border-collapse font-sans text-[14px]">
+      <table className="w-full border-collapse font-ptserif text-[16px]">
         <thead>
-          <tr className="border-b border-sand">
+          <tr className="border-b border-rule-dark">
             {headers.map((h) => (
               <th
                 key={h}
-                className="text-left font-medium text-evergreen/70 text-[12px] tracking-[0.06em] uppercase py-3 pr-6 last:pr-0"
+                className="text-left font-plexmono font-normal text-text-muted text-[12px] py-3 pr-6 last:pr-0"
               >
                 {h}
               </th>
@@ -80,9 +78,9 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} className="border-b border-sand last:border-0">
+            <tr key={i} className="border-b border-rule-dark last:border-0">
               {row.map((cell, j) => (
-                <td key={j} className="font-light text-body leading-[1.65] py-3 pr-6 last:pr-0 align-top">
+                <td key={j} className="text-ink leading-[1.55] py-3 pr-6 last:pr-0 align-top">
                   {cell}
                 </td>
               ))}
@@ -99,18 +97,18 @@ export default function PrivatlivspolitikPage() {
     <>
       <Nav />
       <main>
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
+        <section className="bg-white">
+          <div className="max-w-[1120px] mx-auto px-6 md:px-10 pt-14 pb-20 md:pt-20 md:pb-[112px]">
             <div className="max-w-[720px]">
 
-              <h1 className="mb-6">Privatlivspolitik</h1>
+              <h1 className="m-0 mb-8 text-ink font-grotesk font-extrabold text-[clamp(38px,5.2vw,72px)] leading-[1.02] tracking-[-0.045em]">Privatlivspolitik</h1>
 
-              <p className="font-sans text-[17px] font-light text-body leading-[1.85] mb-4">
+              <p className="font-ptserif text-[20px] md:text-[22px] text-ink leading-[1.55] mb-4">
                 Denne politik beskriver hvordan vi behandler personoplysninger i forbindelse
                 med journalklar.dk og app.journalklar.dk. Vi behandler kun det vi har brug for,
                 og vi sælger ikke data til tredjeparter.
               </p>
-              <p className="font-sans text-[15px] font-light text-body leading-[1.85] mb-0">
+              <p className="font-ptserif text-[18px] text-ink leading-[1.65] mb-0">
                 Et vigtigt skel: journalklar.dk (marketingsitet) og app.journalklar.dk (appen)
                 behandler meget forskellig data, og involverer forskellige leverandører.
                 Vi har forsøgt at gøre det tydeligt nedenfor.
@@ -118,18 +116,18 @@ export default function PrivatlivspolitikPage() {
 
               {/* ── Dataansvarlig ── */}
               <SectionHeading>Dataansvarlig</SectionHeading>
-              <address className="font-sans text-[15px] font-light text-body leading-[1.85] not-italic mb-4">
+              <address className="font-ptserif text-[18px] text-ink leading-[1.65] not-italic mb-4">
                 Lars Mullert<br />
                 CVR: 35949542<br />
                 Anneberghøj 1,1<br />
                 9000 Aalborg<br />
                 Danmark<br />
-                <a href="mailto:lars@journalklar.dk" className="text-evergreen border-b border-evergreen/30 hover:border-evergreen no-underline">
+                <a href="mailto:lars@journalklar.dk" className="text-ink underline underline-offset-4">
                   lars@journalklar.dk
                 </a>
               </address>
               <Body>
-                <strong className="font-medium text-evergreen">Bemærkning om appen:</strong> Når du som psykolog bruger JournalKlar til at strukturere
+                <strong className="font-bold text-ink">Bemærkning om appen:</strong> Når du som psykolog bruger JournalKlar til at strukturere
                 noter om dine klienter, er du dataansvarlig for klientdata. JournalKlar er
                 databehandler. Det reguleres af databehandleraftalen der underskrives ved oprettelse.
               </Body>
@@ -232,14 +230,14 @@ export default function PrivatlivspolitikPage() {
               {/* ── Rettigheder ── */}
               <SectionHeading>Dine rettigheder</SectionHeading>
               <Body>Du har efter GDPR ret til at:</Body>
-              <ul className="font-sans text-[15px] font-light text-body leading-[1.85] space-y-1 list-none p-0 mb-4">
+              <ul className="font-ptserif text-[18px] text-ink leading-[1.65] space-y-1 list-none p-0 mb-4">
                 <li>— Få indsigt i hvilke oplysninger vi har om dig</li>
                 <li>— Få forkerte oplysninger rettet</li>
                 <li>— Få oplysninger slettet (under visse betingelser)</li>
                 <li>— Gøre indsigelse mod behandlingen</li>
                 <li>— Trække samtykke tilbage (påvirker ikke tidligere lovlig behandling)</li>
                 <li>— Klage til Datatilsynet:{" "}
-                  <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer" className="text-evergreen border-b border-evergreen/30 hover:border-evergreen no-underline">
+                  <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
                     dt.dk
                   </a>
                 </li>
@@ -251,7 +249,7 @@ export default function PrivatlivspolitikPage() {
               <Body>
                 Vi bruger kun cookies på journalklar.dk, ikke i appen.
                 Læs vores{" "}
-                <a href="/cookiepolitik" className="text-evergreen border-b border-evergreen/30 hover:border-evergreen no-underline">
+                <a href="/cookiepolitik" className="text-ink underline underline-offset-4">
                   cookiepolitik
                 </a>{" "}
                 for detaljer.
@@ -264,7 +262,7 @@ export default function PrivatlivspolitikPage() {
                 Den gældende version er altid tilgængelig på denne side.
               </Body>
 
-              <p className="font-sans text-[13px] font-light text-muted mt-12">
+              <p className="font-plexmono text-[13px] text-text-muted mt-12">
                 Sidst opdateret: Maj 2026
               </p>
 

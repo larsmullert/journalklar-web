@@ -29,19 +29,19 @@ export default function DatabehandleraftalePage() {
 
       <Nav />
       <main>
-        <section className="py-16 px-6 md:pt-[100px] md:pb-[120px] md:px-16">
-          <div className="max-w-[1100px] mx-auto">
+        <section className="bg-white">
+          <div className="max-w-[1120px] mx-auto px-6 md:px-10 pt-14 pb-20 md:pt-20 md:pb-[112px]">
 
             {/* Header row */}
             <div className="flex items-start justify-between gap-8 mb-10">
               <div>
-                <p className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase mb-3" style={{ color: "#E04500" }}>
+                <p className="font-plexmono text-[14px] text-text-muted mb-4 m-0">
                   Databehandleraftale
                 </p>
-                <h1 className="mb-3">
+                <h1 className="m-0 mb-5 text-ink font-grotesk font-extrabold text-[clamp(34px,4.6vw,60px)] leading-[1.04] tracking-[-0.04em]">
                   Databehandleraftale mellem psykolog og JournalKlar
                 </h1>
-                <p className="font-sans text-[15px] font-light text-muted leading-[1.7]">
+                <p className="font-ptserif text-[18px] text-text-muted leading-[1.55] m-0">
                   Indgås ved oprettelse af konto. Denne side viser den gældende version.
                 </p>
               </div>
@@ -57,26 +57,24 @@ export default function DatabehandleraftalePage() {
               style={{
                 marginTop: "56px",
                 paddingTop: "24px",
-                borderTop: "1px solid #E8E4DF",
+                borderTop: "1px solid #8A8A8A",
                 maxWidth: "720px",
               }}
             >
               <p style={{
-                fontFamily: "var(--font-source-sans, sans-serif)",
+                fontFamily: "var(--nf-ptserif), Georgia, serif",
                 fontSize: "11px",
                 fontWeight: 500,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: "#8A8580",
+                                color: "#595959",
                 marginBottom: "12px",
               }}>
                 Dokumentfingeraftryk
               </p>
               <p style={{
-                fontFamily: "var(--font-source-sans, sans-serif)",
+                fontFamily: "var(--nf-ptserif), Georgia, serif",
                 fontSize: "13px",
-                fontWeight: 300,
-                color: "#505050",
+                fontWeight: 400,
+                color: "#111111",
                 lineHeight: 1.7,
                 marginBottom: "10px",
               }}>
@@ -88,29 +86,29 @@ export default function DatabehandleraftalePage() {
                 display: "grid",
                 gridTemplateColumns: "auto 1fr",
                 gap: "6px 20px",
-                fontFamily: "var(--font-source-sans, sans-serif)",
+                fontFamily: "var(--nf-ptserif), Georgia, serif",
                 fontSize: "13px",
               }}>
-                <span style={{ fontWeight: 500, color: "#1D3A2F", opacity: 0.7 }}>Version</span>
-                <span style={{ fontWeight: 300, color: "#505050" }}>{CURRENT_DPA.version}</span>
-                <span style={{ fontWeight: 500, color: "#1D3A2F", opacity: 0.7 }}>SHA-256</span>
+                <span style={{ fontWeight: 700, color: "#111111" }}>Version</span>
+                <span style={{ fontWeight: 400, color: "#111111" }}>{CURRENT_DPA.version}</span>
+                <span style={{ fontWeight: 700, color: "#111111" }}>SHA-256</span>
                 <span style={{
-                  fontFamily: "monospace",
+                  fontFamily: "var(--nf-plexmono), ui-monospace, monospace",
                   fontSize: "12px",
                   fontWeight: 400,
-                  color: "#505050",
+                  color: "#111111",
                   wordBreak: "break-all",
                 }}>
                   {CURRENT_DPA.sha256}
                 </span>
-                <span style={{ fontWeight: 500, color: "#1D3A2F", opacity: 0.7 }}>Kildedokument</span>
-                <span style={{ fontWeight: 300, color: "#505050" }}>
+                <span style={{ fontWeight: 700, color: "#111111" }}>Kildedokument</span>
+                <span style={{ fontWeight: 400, color: "#111111" }}>
                   <a
                     href={CURRENT_DPA.textPath}
                     style={{
-                      color: "#1D3A2F",
-                      borderBottom: "1px solid rgba(29,58,47,0.3)",
-                      textDecoration: "none",
+                      color: "#111111",
+                      textDecoration: "underline",
+                      textUnderlineOffset: "4px",
                     }}
                   >
                     journalklar.dk{CURRENT_DPA.textPath}
