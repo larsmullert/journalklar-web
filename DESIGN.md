@@ -96,7 +96,7 @@ den ikke bruges, vælges en anden serif, og dette afsnit ændres.
 
 ```
 Logo (header):  Ordmærket, se "Logo" nedenfor. 28px højt på mobil, 32px fra md og op.
-Logo (footer):  Schibsted Grotesk 800, 26px, tracking -0.02em (ikke skiftet til ordmærket endnu)
+Logo (footer):  Ordmærket på lys baggrund, 36px højt.
 H1 (hero):      Schibsted Grotesk 800, clamp(44px, 6.1vw, 88px), line-height 0.98, tracking -0.045em
 H2 (sektion):   Schibsted Grotesk 800, clamp(36px, 4.4vw, 64px), line-height 1.05, tracking -0.03em
 H2 (stor):      Schibsted Grotesk 800, clamp(48px, 6.1vw, 88px), line-height 1, tracking -0.04em
