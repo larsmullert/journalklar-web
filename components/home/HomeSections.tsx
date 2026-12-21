@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Mangler from "@/components/Mangler";
 
 const H2 = "m-0 font-grotesk font-extrabold text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.03em]";
 const H2_BIG = "m-0 text-ink font-grotesk font-extrabold text-[clamp(48px,6.1vw,88px)] leading-none tracking-[-0.04em]";
@@ -6,15 +7,6 @@ const WRAP = "max-w-[1120px] mx-auto px-6 md:px-10";
 const SECTION_Y = "py-16 md:py-[104px]";
 const BODY = "m-0 font-ptserif text-[19px] md:text-[21px] leading-[1.6]";
 const MONO = "font-plexmono";
-
-function Mangler({ children, label = "Mangler: kræver stillingtagen" }: { children: React.ReactNode; label?: string }) {
-  return (
-    <div className="bg-mark text-ink px-4 py-[14px]">
-      <div className={`${MONO} text-[12px] md:text-[13px] font-medium mb-[6px]`}>{label}</div>
-      <div className="font-ptserif text-[16px] md:text-[17px] leading-[1.5]">{children}</div>
-    </div>
-  );
-}
 
 /* 2. Sort sektion: hvorfor ikke transskribere */
 export function HomeStatement() {
@@ -69,7 +61,7 @@ export function HomeSteps() {
         </div>
         <p className={`${BODY} max-w-[620px]`}>
           Det, der mangler i dine noter, markeres i udkastet, som her:{" "}
-          <span className="bg-mark px-[6px] py-[2px] [box-decoration-break:clone]">Mangler: bekræft om informeret samtykke indgik.</span>{" "}
+          <Mangler>bekræft om informeret samtykke indgik</Mangler>{" "}
           Du afgør selv, om og hvad der skal stå.
         </p>
       </div>
@@ -140,7 +132,7 @@ export function HomeApp() {
                 <div>Ingen selvmordsrisiko, spurgt direkte.</div>
                 <div>Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han er motiveret for forløbet.</div>
                 <div>Klienten er informeret om journalføring og rammerne for forløbet.</div>
-                <Mangler>Bekræft om informeret samtykke til tavshedspligt og oplysningspligt indgik i informationen.</Mangler>
+                <div><Mangler>bekræft om informeret samtykke til tavshedspligt og oplysningspligt indgik</Mangler></div>
                 <div>Der er aftalt en kognitiv adfærdsterapeutisk tilgang over ti sessioner som udgangspunkt. Næste session er aftalt om en uge.</div>
               </div>
             </div>
