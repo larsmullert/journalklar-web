@@ -1,24 +1,36 @@
 import Link from "next/link";
 
-// Eksempel-indhold (fiktivt). Noterne er brudt i korte linjer, så skrive-animationen kan køre linje for linje.
-const noteBlocks = [
-  ["Første samtale. Mand, 34. Henvist af læge", "pga. depression. Sygemeldt 3 mdr fra job som"],
-  ["projektleder. Beskriver nedsat energi,", "søvnproblemer, tab af lyst. Haft det sådan"],
-  ["ca. 6 mdr. Udløst af samlivskonflikt og høj", "arbejdsbelastning. Ingen selvmordsrisiko,"],
-  ["spurgt direkte. Tidligere set psykolog for 5"],
-  ["år siden, god oplevelse. Motiveret for"],
-  ["forløb. Aftalte KAT-baseret tilgang, 10", "sessioner som udgangspunkt. Næste tid om 1"],
-  ["uge. Informeret om journalføring og rammer."],
+// Eksempel-indhold (fiktivt). Hver linje skrives for sig, én ad gangen.
+// LINE_START: første linje starter efter 0,5 s; LINE_STEP: tid fra én linje starter til den næste.
+const LINE_START = 0.5;
+const LINE_STEP = 1.1;
+const noteLines = [
+  "Første samtale. Mand, 34. Henvist af læge",
+  "pga. depression. Sygemeldt 3 mdr fra job som",
+  "projektleder. Beskriver nedsat energi,",
+  "søvnproblemer, tab af lyst. Haft det sådan",
+  "ca. 6 mdr. Udløst af samlivskonflikt og høj",
+  "arbejdsbelastning. Ingen selvmordsrisiko,",
+  "spurgt direkte. Tidligere set psykolog for 5",
+  "år siden, god oplevelse. Motiveret for",
+  "forløb. Aftalte KAT-baseret tilgang, 10",
+  "sessioner som udgangspunkt. Næste tid om 1",
+  "uge. Informeret om journalføring og rammer.",
 ];
+// På mobil vises kun de første linjer (resten er skåret væk alligevel).
+const MOBILE_LAST_LINE = 5;
+const lineDelay = (i: number) => LINE_START + LINE_STEP * i;
+// Et afsnit i udkastet toner frem, når den notelinje, det bygger på, er skrevet færdig.
+const afterLine = (i: number) => lineDelay(i) + 1.1;
 
-const draftParagraphs: { cls: string; text: string; soft?: boolean }[] = [
-  { cls: "jk-d1", text: "[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]", soft: true },
-  { cls: "jk-d1", text: "[DATO]. Første samtale.", soft: true },
-  { cls: "jk-d2", text: "Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder." },
-  { cls: "jk-d3", text: "Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning." },
-  { cls: "jk-d4", text: "Ingen selvmordsrisiko, spurgt direkte." },
-  { cls: "jk-d5", text: "Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han er motiveret for forløbet." },
-  { cls: "jk-d6", text: "Klienten er informeret om journalføring og rammerne for forløbet." },
+const draftParagraphs: { after: number; text: string; soft?: boolean }[] = [
+  { after: 0, text: "[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]", soft: true },
+  { after: 0, text: "[DATO]. Første samtale.", soft: true },
+  { after: 2, text: "Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder." },
+  { after: 5, text: "Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning." },
+  { after: 6, text: "Ingen selvmordsrisiko, spurgt direkte." },
+  { after: 8, text: "Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han er motiveret for forløbet." },
+  { after: 10, text: "Klienten er informeret om journalføring og rammerne for forløbet." },
 ];
 
 export default function HomeHero() {
@@ -47,19 +59,15 @@ export default function HomeHero() {
           <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="p-6 md:px-9 md:py-8 md:border-r-2 border-ink flex flex-col gap-0">
               <div className="font-plexmono text-[13px] text-text-muted mb-3">dine noter · fiktivt eksempel</div>
-              {noteBlocks.map((lines, i) => (
+              {noteLines.map((line, i) => (
                 <div
                   key={i}
-                  className={`jk-t${i + 1} ${i > 2 ? "hidden md:block" : ""} font-plexmono text-[13px] md:text-[15px] leading-[1.65] text-ink whitespace-nowrap`}
+                  style={{ animationDelay: `${lineDelay(i)}s` }}
+                  className={`jk-line ${i > MOBILE_LAST_LINE ? "hidden md:block" : ""} font-plexmono text-[13px] md:text-[15px] leading-[1.65] text-ink whitespace-nowrap`}
                 >
-                  {lines.map((l, j) => (
-                    <span key={j}>
-                      {l}
-                      {j < lines.length - 1 && <br />}
-                    </span>
-                  ))}
-                  {(i === noteBlocks.length - 1 || i === 2) && (
-                    <span className={i === 2 ? "md:hidden" : "hidden md:inline"}>
+                  {line}
+                  {(i === noteLines.length - 1 || i === MOBILE_LAST_LINE) && (
+                    <span className={i === MOBILE_LAST_LINE ? "md:hidden" : "hidden md:inline"}>
                       <span className="jk-caret ml-1" aria-hidden="true" />
                     </span>
                   )}
@@ -72,7 +80,8 @@ export default function HomeHero() {
               {draftParagraphs.map((p, i) => (
                 <div
                   key={i}
-                  className={`${p.cls} font-ptserif text-[17px] leading-[1.55] ${p.soft ? "text-text-muted" : "text-ink"}`}
+                  style={{ animationDelay: `${afterLine(p.after)}s` }}
+                  className={`jk-draft font-ptserif text-[17px] leading-[1.55] ${p.soft ? "text-text-muted" : "text-ink"}`}
                 >
                   {p.text}
                 </div>
