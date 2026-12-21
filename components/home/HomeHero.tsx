@@ -28,7 +28,7 @@ const draftParagraphs: { after: number; text: string; soft?: boolean; mangler?: 
   { after: 0, text: "[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]", soft: true },
   { after: 0, text: "[DATO]. Første samtale.", soft: true },
   // Mangleren dukker op til sidst, når noterne er skrevet færdig, men står øverst, så den kan ses i vinduet.
-  { after: 10, text: "bekræft om informeret samtykke indgik", mangler: true },
+  { after: 10, text: "samtykke samt information om tavshedspligt og oplysningspligt", mangler: true },
   { after: 2, text: "Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder." },
   { after: 5, text: "Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning." },
   { after: 6, text: "Ingen selvmordsrisiko, spurgt direkte." },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Mangler from "@/components/Mangler";
+import AppExample from "@/components/home/AppExample";
 
 const H2 = "m-0 font-grotesk font-extrabold text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.03em]";
 const H2_BIG = "m-0 text-ink font-grotesk font-extrabold text-[clamp(48px,6.1vw,88px)] leading-none tracking-[-0.04em]";
@@ -60,9 +61,9 @@ export function HomeSteps() {
           ))}
         </div>
         <p className={`${BODY} max-w-[620px]`}>
-          Det, der mangler i dine noter, markeres i udkastet, som her:{" "}
-          <Mangler>bekræft om informeret samtykke indgik</Mangler>{" "}
-          Du afgør selv, om og hvad der skal stå.
+          <span className="block">Det, der mangler i dine noter, markeres i udkastet, som her:</span>
+          <span className="block my-2"><Mangler>samtykke samt information om tavshedspligt og oplysningspligt</Mangler></span>
+          <span className="block">Du afgør selv, om og hvad der skal stå.</span>
         </p>
       </div>
     </section>
@@ -70,75 +71,14 @@ export function HomeSteps() {
 }
 
 /* 4. Samme stil i appen */
-const appNotes = [
-  "Første samtale. Mand, 34. Henvist af læge pga. depression. Sygemeldt 3 mdr fra job som projektleder.",
-  "Beskriver nedsat energi, søvnproblemer, tab af lyst. Haft det sådan ca. 6 mdr. Udløst af samlivskonflikt og høj arbejdsbelastning.",
-  "Ingen selvmordsrisiko, spurgt direkte.",
-  "Tidligere set psykolog for 5 år siden, god oplevelse. Motiveret for forløb.",
-  "Aftalte KAT-baseret tilgang, 10 sessioner som udgangspunkt. Næste tid om 1 uge.",
-  "Informeret om journalføring og rammer.",
-];
-const appNotesLength = appNotes.join("\n").length;
 
 export function HomeApp() {
   return (
     <section className="bg-grey-100 text-ink">
       <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-8`}>
         <h2 className={`${H2} text-ink`}>Samme stil i appen.</h2>
-        <div className="bg-white border border-ink" aria-hidden="true">
-          <div className="min-h-[56px] border-b border-ink flex items-center justify-between px-5 md:px-7">
-            <div className="font-grotesk font-extrabold text-[18px]">JournalKlar</div>
-            <div className="flex gap-6 font-grotesk text-[15px] text-text-muted">
-              <span className="hidden sm:inline">navn@eksempel.dk</span>
-              <span className="text-ink font-medium">Log ud</span>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="p-5 md:p-7 md:border-r border-ink flex flex-col gap-5 md:justify-between">
-              <div className="flex flex-col gap-[10px]">
-                <div className="font-grotesk text-[15px] font-medium">Sessiontype</div>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-[18px] py-[10px] border border-ink bg-ink text-white font-grotesk text-[16px]">Førstesamtale</span>
-                  <span className="px-[18px] py-[10px] border border-ink font-grotesk text-[16px]">Opfølgende</span>
-                  <span className="px-[18px] py-[10px] border border-ink font-grotesk text-[16px]">Afsluttende</span>
-                </div>
-              </div>
-              <div className="flex flex-col gap-[10px]">
-                <div className="font-grotesk text-[15px] font-medium">Dine noter</div>
-                <div className={`border border-ink p-4 min-h-[300px] md:min-h-[360px] ${MONO} text-[13px] md:text-[14px] leading-[1.6] flex flex-col gap-[14px]`}>
-                  {appNotes.map((n) => (
-                    <div key={n}>{n}</div>
-                  ))}
-                </div>
-                <div className={`flex justify-between ${MONO} text-[13px] text-text-muted`}>
-                  <span>{appNotesLength} / 10.000 tegn</span>
-                  <span className="text-ink">Dikter</span>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-6">
-                <span className="inline-flex items-center min-h-[52px] px-8 bg-ink text-white font-grotesk text-[18px] font-medium rounded-[4px]">
-                  Generér udkast
-                </span>
-                <span className="font-grotesk text-[16px] text-text-muted">Ryd alt</span>
-              </div>
-            </div>
-            <div className="p-5 md:p-7 flex flex-col gap-3 border-t md:border-t-0 border-ink">
-              <div className="font-grotesk text-[15px] font-medium">Journaludkast</div>
-              <div className="font-ptserif text-[16px] leading-[1.55] flex flex-col gap-3">
-                <div className="text-text-muted">[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]</div>
-                <div className="text-text-muted">[DATO]. Første samtale.</div>
-                <div>Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder.</div>
-                <div>Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning.</div>
-                <div>Ingen selvmordsrisiko, spurgt direkte.</div>
-                <div>Klienten har tidligere haft et psykologforløb for ca. fem år siden og beskriver det som en god oplevelse. Han er motiveret for forløbet.</div>
-                <div>Klienten er informeret om journalføring og rammerne for forløbet.</div>
-                <div><Mangler>bekræft om informeret samtykke til tavshedspligt og oplysningspligt indgik</Mangler></div>
-                <div>Der er aftalt en kognitiv adfærdsterapeutisk tilgang over ti sessioner som udgangspunkt. Næste session er aftalt om en uge.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className={`${MONO} text-[13px] text-text-muted`}>Fiktivt eksempel.</div>
+        <AppExample />
+        <div className={`${MONO} text-[13px] text-text-muted`}>Fiktive eksempler. Vælg en sessionstype for at se et andet eksempel.</div>
       </div>
     </section>
   );

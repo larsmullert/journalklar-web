@@ -51,7 +51,7 @@ function Badge({ children }: { children: React.ReactNode }) {
 function MangleBadge() {
   return (
     <div className="font-ptserif text-[15px] leading-[1.65] my-[18px]">
-      <Mangler>bekræft om informeret samtykke til tavshedspligt og oplysningspligt indgik</Mangler>
+      <Mangler>samtykke samt information om tavshedspligt og oplysningspligt</Mangler>
     </div>
   );
 }
