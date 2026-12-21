@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
   },
   verification: {
     google: 'mnLKj6Vabzc2Zwq2gS9AuG2M0rSgQ3e5vRmGcTja7P8',

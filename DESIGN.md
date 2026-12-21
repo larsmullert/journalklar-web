@@ -95,7 +95,8 @@ den ikke bruges, vælges en anden serif, og dette afsnit ændres.
 ### Typografi
 
 ```
-Logo:           Schibsted Grotesk 800, 22px (header), 26px (footer), tracking -0.02em
+Logo (header):  Ordmærket, se "Logo" nedenfor. 28px højt på mobil, 32px fra md og op.
+Logo (footer):  Schibsted Grotesk 800, 26px, tracking -0.02em (ikke skiftet til ordmærket endnu)
 H1 (hero):      Schibsted Grotesk 800, clamp(44px, 6.1vw, 88px), line-height 0.98, tracking -0.045em
 H2 (sektion):   Schibsted Grotesk 800, clamp(36px, 4.4vw, 64px), line-height 1.05, tracking -0.03em
 H2 (stor):      Schibsted Grotesk 800, clamp(48px, 6.1vw, 88px), line-height 1, tracking -0.04em
@@ -255,8 +256,19 @@ Appen vises som en hvid flade med 1px sort ramme: header med logo og log ud, ses
 (valgt = sort), notefelt i mono, tæller i mono, sort knap "Generér udkast", udkast i serif med
 gul "mangler"-blok. Eksemplet er det samme som i hero'en.
 
+### Logo
+Besluttet af Lars 21. december 2026.
+- Ordmærke: "Journal" i Libre Caslon Text 400 i 90 % af højden + "Klar" med gul markering. K'et er tegnet
+  som en klamme "[" og et "<". "lar" står i Schibsted Grotesk 500, der har samme stregtykkelse som K'et.
+- Fortællingen: "Journal" i en klassisk journal-/avisskrift, "Klar" i den rene grotesk: fra journal til renskrevet.
+- Libre Caslon findes KUN inde i logoet (som former, ikke som webskrift). Den må ikke bruges andre steder.
+  Licens: SIL Open Font License 1.1, som tillader brug i logoer.
+- Ikon: K'et alene på en gul firkant. Bruges som ikon i browserfanen, ikke i menuen.
+- Filer: components/Logo.tsx (bruges i menuen) og public/logo/ (svg til lys og mørk baggrund, ikon).
+- Gul i logoet er brandflade (punkt 2 under "Brug af gul") og tæller ikke med i reglen om én markering pr. side.
+
 ### Header
-Sort bjælke, minimum 72px. Logo til venstre. Til højre: Sådan virker det, Tilgang, Sikkerhed, Bag om,
+Sort bjælke, minimum 72px. Ordmærket til venstre. Til højre: Sådan virker det, Tilgang, Sikkerhed, Bag om,
 Log ind og gul knap "Start prøveperiode". Hvid tekst, 16px.
 
 ### Footer

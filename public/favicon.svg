@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#F7F4EF"/>
-  <text x="16" y="24"
-    font-family="Georgia, serif"
-    font-size="20"
-    font-weight="400"
-    text-anchor="middle">
-    <tspan fill="#1D3A2F">J</tspan><tspan fill="#E04500">K</tspan>
-  </text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="JournalKlar"><rect width="72" height="72" fill="#FFC24B"/><g transform="translate(25 16)"><rect width="6" height="40" fill="#111111"/><rect width="12" height="5.5" fill="#111111"/><rect y="34.5" width="12" height="5.5" fill="#111111"/><polyline points="29,1 7,20 29,39" fill="none" stroke="#111111" stroke-width="6"/></g></svg>
