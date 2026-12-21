@@ -1,17 +1,18 @@
 import Link from "next/link";
 import CookieSettingsButton from "@/components/ui/CookieSettingsButton";
+import Logo from "@/components/Logo";
 
 const produkt = [
   { label: "Sådan virker det", href: "/saadan-virker-journalklar" },
   { label: "Priser", href: "/#pris" },
   { label: "FAQ", href: "/faq" },
-  { label: "Artikler", href: "/blog" },
 ];
 
 const journalklar = [
   { label: "Tilgang", href: "/tilgang" },
   { label: "Bag om", href: "/om" },
   { label: "Sikkerhed", href: "/sikkerhed" },
+  { label: "Artikler", href: "/blog" },
 ];
 
 const juridisk = [
@@ -39,8 +40,8 @@ export default function Footer() {
       <div className="max-w-[1120px] mx-auto px-6 md:px-10 pt-[72px] pb-8 grid grid-cols-2 gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
 
         <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="font-grotesk text-[26px] font-extrabold tracking-[-0.02em] text-ink block mb-4">
-            JournalKlar
+          <Link href="/" aria-label="JournalKlar, til forsiden" className="inline-block mb-5">
+            <Logo className="h-[36px] w-auto" />
           </Link>
           <p className="font-ptserif text-[17px] leading-[1.5] max-w-[320px] m-0">
             Et specialiseret journalværktøj til privatpraktiserende psykologer.
@@ -81,7 +82,7 @@ export default function Footer() {
       <div className="max-w-[1120px] mx-auto px-6 md:px-10 pb-10">
         <div className="border-t border-ink pt-5 flex flex-col gap-2 md:flex-row md:justify-between font-plexmono text-[13px]">
           <span>© 2026 JournalKlar · CVR: 35949542 · Aalborg, Danmark</span>
-          <span>Bygget af en psykolog · i Danmark</span>
+          <span>Bygget af en psykolog. I Danmark <span role="img" aria-label="Dansk flag">🇩🇰</span></span>
         </div>
       </div>
     </footer>
