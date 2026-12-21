@@ -95,13 +95,6 @@ export default async function ArticlePage({
             />
           )}
 
-          {/* AI-TRANSPARENSLINJE */}
-          <p className={`${MONO} m-0 mt-8 border-t-2 border-ink pt-6 text-[14px] text-text-muted`}>
-            Denne artikel er skrevet i samarbejde med Claude (Anthropic). Faglig
-            vurdering, kildevalg og endelig godkendelse er foretaget af Lars
-            Mullert Pedersen.
-          </p>
-
           {/* LÆS OGSÅ */}
           <LaesOgsaa currentSlug={slug} />
         </article>
