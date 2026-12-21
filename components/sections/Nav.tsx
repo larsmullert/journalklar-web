@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import MobileMenu from '@/components/sections/MobileMenu'
+import Logo from '@/components/Logo'
 
 const links = [
   { label: 'Sådan virker det', href: '/saadan-virker-journalklar' },
@@ -13,8 +14,8 @@ export default function Nav() {
     <nav className="sticky top-0 z-[500] bg-ink text-white">
       <div className="max-w-[1120px] mx-auto px-6 md:px-10 min-h-[72px] py-3 flex items-center justify-between gap-4">
 
-        <Link href="/" className="font-grotesk text-[22px] font-extrabold tracking-[-0.02em] text-white">
-          JournalKlar
+        <Link href="/" aria-label="JournalKlar, til forsiden" className="block">
+          <Logo onDark className="h-[28px] md:h-[32px] w-auto" />
         </Link>
 
         <div className="flex items-center gap-5 md:gap-8">
