@@ -20,13 +20,27 @@ function datoToIso(dato: string): string {
   return `${year ?? '2026'}-${MONTH_MAP[monthDa] ?? '01'}-01`
 }
 
+function datoer(data: Record<string, unknown>) {
+  const dato = (data.dato as string) ?? 'maj 2026'
+  const opdateret = (data.opdateret as string) ?? ''
+  return {
+    opdateret,
+    datePublished: datoToIso(dato),
+    dateModified: datoToIso(opdateret || dato),
+  }
+}
+
 export interface ArticleMeta {
   slug: string
   title: string
   seo_description: string
   dato: string
   laese_tid: string
-  lastModified: string
+  // Valgfrit felt i frontmatter, fx opdateret: "december 2026". Skriv det, når en
+  // artikel ændres indholdsmæssigt (ikke for slåfejl). Mangler det, bruges "dato".
+  opdateret: string
+  datePublished: string
+  dateModified: string
 }
 
 export interface Article extends ArticleMeta {
@@ -49,10 +63,10 @@ export function getAllArticles(): ArticleMeta[] {
         seo_description: (data.seo_description as string) ?? '',
         dato: (data.dato as string) ?? '',
         laese_tid: (data.laese_tid as string) ?? '',
-        lastModified: datoToIso((data.dato as string) ?? 'maj 2026'),
+        ...datoer(data),
       }
     })
-    .sort((a, b) => b.lastModified.localeCompare(a.lastModified))
+    .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article> {
@@ -74,7 +88,7 @@ export async function getArticleBySlug(slug: string): Promise<Article> {
     seo_description: (data.seo_description as string) ?? '',
     dato: (data.dato as string) ?? '',
     laese_tid: (data.laese_tid as string) ?? '',
-    lastModified: datoToIso((data.dato as string) ?? 'maj 2026'),
+    ...datoer(data),
     contentHtml,
   }
 }

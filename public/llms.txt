@@ -1,5 +1,7 @@
 # JournalKlar
 
+Senest opdateret: 21. december 2026
+
 > Et dansk AI-assisteret journalværktøj til privatpraktiserende psykologer.
 > Bygget og drevet fra Danmark af Lars Mullert Pedersen, psykolog.
 

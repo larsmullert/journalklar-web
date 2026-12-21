@@ -2,6 +2,7 @@ import { getAllArticles, getArticleBySlug } from '@/lib/blog'
 import type { Metadata } from 'next'
 import ArticleSchema from '@/components/blog/ArticleSchema'
 import AuthorBox from '@/components/blog/AuthorBox'
+import LaesOgsaa from '@/components/blog/LaesOgsaa'
 import Nav from '@/components/sections/Nav'
 import Footer from '@/components/sections/Footer'
 import { MONO } from '@/components/pages/blocks'
@@ -56,7 +57,8 @@ export default async function ArticlePage({
         <ArticleSchema
           title={article.title}
           seo_description={article.seo_description}
-          lastModified={article.lastModified}
+          datePublished={article.datePublished}
+          dateModified={article.dateModified}
           slug={slug}
         />
 
@@ -64,7 +66,12 @@ export default async function ArticlePage({
           {/* HEADER */}
           <header className="mb-12 flex flex-col gap-6">
             <p className={`${MONO} m-0 text-[14px] text-text-muted`}>
-              {article.dato} · {article.laese_tid}
+              {article.dato}
+              {article.opdateret && article.opdateret !== article.dato && (
+                <> · opdateret {article.opdateret}</>
+              )}
+              {' · '}
+              {article.laese_tid}
             </p>
             <h1 className="m-0 text-ink font-grotesk font-extrabold text-[clamp(34px,5vw,60px)] leading-[1.05] tracking-[-0.04em]">
               {article.title}
@@ -94,6 +101,9 @@ export default async function ArticlePage({
             vurdering, kildevalg og endelig godkendelse er foretaget af Lars
             Mullert Pedersen.
           </p>
+
+          {/* LÆS OGSÅ */}
+          <LaesOgsaa currentSlug={slug} />
         </article>
       </main>
       <Footer />
