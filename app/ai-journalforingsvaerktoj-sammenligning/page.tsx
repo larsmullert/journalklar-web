@@ -1,3 +1,4 @@
+import { WEBSITE_ID } from "@/components/SchemaOrg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/sections/Nav";
@@ -36,11 +37,7 @@ const webPageSchema = {
   url: PAGE_URL,
   datePublished: "2026-06-01",
   dateModified: PAGE_UPDATED,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "JournalKlar",
-    url: "https://www.journalklar.dk",
-  },
+  isPartOf: { "@id": WEBSITE_ID },
 };
 
 const faqSchema = {

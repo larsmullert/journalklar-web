@@ -44,6 +44,9 @@ export default function HomeHero() {
           Du skriver noterne. <br className="hidden md:block" />
           Vi tager sekretærarbejdet.
         </h1>
+        <p className="m-0 -mt-2 max-w-[720px] font-ptserif text-[20px] md:text-[24px] leading-[1.45] text-ink">
+          Journaludkast til privatpraktiserende psykologer, lavet ud fra dine egne noter. Ingen optagelse af sessionen.
+        </p>
 
         <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
           <Link

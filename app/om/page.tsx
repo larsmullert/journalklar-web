@@ -16,40 +16,7 @@ import {
   Marker,
 } from "@/components/pages/blocks";
 
-function JsonLd({ data }: { data: object }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
-}
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Lars Mullert Pedersen",
-  "jobTitle": "Psykolog og grundlægger",
-  "description": "Psykolog i Region Nordjylland. Cand.psych., Aalborg Universitet 2025. Grundlægger af JournalKlar.",
-  "image": "https://www.journalklar.dk/lars-mullert-pedersen.jpg",
-  "url": "https://www.journalklar.dk/om",
-  "email": "lars@journalklar.dk",
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Aalborg Universitet",
-  },
-  "worksFor": [
-    {
-      "@type": "Organization",
-      "name": "Region Nordjylland",
-    },
-    {
-      "@type": "Organization",
-      "name": "JournalKlar",
-      "url": "https://www.journalklar.dk",
-    },
-  ],
-};
+// Struktureret data om Lars ligger i components/SchemaOrg.tsx (fælles for hele sitet).
 
 export const metadata = {
   title: { absolute: "Om JournalKlar: psykolog bag produktet" },
@@ -103,7 +70,6 @@ const gennemsigtighed = [
 export default function OmPage() {
   return (
     <>
-      <JsonLd data={personSchema} />
       <Nav />
       <main>
         {/* 1. Åbning */}

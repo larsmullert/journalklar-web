@@ -3,6 +3,7 @@ title: "BEK 1361: krav til journalnotat for psykologer"
 url: journalklar.dk/blog/bek-1361-journalnotat-krav
 seo_description: "Hvad kræver BEK nr. 1361 af 24/11/2025 til journalnotater for psykologer? En gennemgang af lovens krav til indhold, omfang og opbevaring."
 dato: "maj 2026"
+opdateret: "december 2026"
 laese_tid: "ca. 7 min."
 ---
 
