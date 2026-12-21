@@ -104,3 +104,9 @@
   margin-top: 0 !important;
   margin-bottom: 1rem;
 }
+
+/* Inline kode i artikler, fx markeringerne [MANGLER: …] og [IKKE I DINE NOTER]: IBM Plex Mono. */
+.article-prose code {
+  font-family: var(--nf-plexmono), ui-monospace, monospace;
+  font-size: 0.85em;
+}
