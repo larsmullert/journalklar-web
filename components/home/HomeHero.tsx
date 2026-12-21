@@ -84,7 +84,7 @@ export default function HomeHero() {
                 <div
                   key={i}
                   style={{ animationDelay: `${afterLine(p.after)}s` }}
-                  className={`jk-draft font-ptserif text-[17px] leading-[1.55] ${p.soft ? "text-text-muted" : "text-ink"}`}
+                  className={`${p.mangler ? "jk-insert" : "jk-draft"} font-ptserif text-[17px] leading-[1.55] ${p.soft ? "text-text-muted" : "text-ink"}`}
                 >
                   {p.mangler ? <Mangler>{p.text}</Mangler> : p.text}
                 </div>
