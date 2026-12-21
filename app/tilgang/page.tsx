@@ -12,7 +12,7 @@ import {
   Columns,
   Row,
 } from "@/components/pages/blocks";
-import { RULED_STYLE, WithMargin, MarginNote, BigWord, BigBracket, Redline } from "@/components/pages/graphics";
+import { BigBracket, Redline } from "@/components/pages/graphics";
 
 export const metadata = {
   title: "AI og journalføring: psykologens ansvar",
@@ -28,6 +28,9 @@ export const metadata = {
     url: "https://www.journalklar.dk/tilgang",
   },
 };
+
+// Tekst på linjeret papir: størrelse og linjeafstand kommer fra .ruled i globals.css.
+const RULED_P = "m-0 font-ptserif";
 
 // ─── Data ───────────────────────────────────────────────────────────────
 
@@ -71,7 +74,6 @@ export default function TilgangPage() {
             <h1 className={`${H1} max-w-[1040px]`}>
               AI må gerne hjælpe med journalføring, men ikke alt bør automatiseres.
             </h1>
-            <WithMargin note={<MarginNote>første selektion: min<br />opsætning: deres</MarginNote>}>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:gap-16 max-w-[1040px]">
               <p className={LEAD}>
                 JournalKlar er bygget ud fra et enkelt fagligt standpunkt: AI kan godt hjælpe psykologer med struktur,
@@ -82,7 +84,6 @@ export default function TilgangPage() {
                 egne noter efter sessionen.
               </p>
             </div>
-            </WithMargin>
           </div>
         </section>
 
@@ -124,38 +125,35 @@ export default function TilgangPage() {
         </section>
 
         {/* 3. Faglig efterbehandling */}
-        <section className="bg-grey-200" style={RULED_STYLE}>
+        <section className="bg-grey-200 overflow-x-clip">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-            <BigWord>Du.</BigWord>
             <h2 className={`${H2} text-ink max-w-[1000px]`}>
               Det vigtigste arbejde sker ikke nødvendigvis i selve formuleringen. Det sker i udvælgelsen.
             </h2>
-            <WithMargin note={<MarginNote>pause · affekt · undgåelse · timing<br /><br />hvad skal med?<br />hvad skal ikke?</MarginNote>}>
-            <Columns>
-              <p className={BODY}>
+            <div className="ruled grid grid-cols-1 gap-x-16 gap-y-[var(--g)] md:grid-cols-2">
+              <p className={RULED_P}>
                 Efter en session ved psykologen mere, end der kan stå i journalen. Der har været ord, pauser, skift i
                 kontakt, affekt, undgåelser, timing, kropslig uro, tilbageholdenhed, fremskridt, gentagelser og små
                 forskydninger, som først får betydning, når de holdes op imod forløbet som helhed.
               </p>
-              <p className={BODY}>
+              <p className={RULED_P}>
                 Ikke alt skal journalføres. Noget er klinisk centralt. Noget er kontekst. Noget er vigtigt i relationen,
                 men ikke nødvendigvis relevant i journalen. Noget skal formuleres varsomt. Noget skal udelades.
               </p>
-            </Columns>
-            </WithMargin>
+            </div>
             <p className="m-0 max-w-[900px] font-grotesk font-extrabold text-[clamp(26px,3.2vw,44px)] leading-[1.12] tracking-[-0.035em]">
               Det er dig, der destillerer, vælger og foretager den første faglige bearbejdning.
             </p>
-            <Columns>
-              <p className={BODY}>
+            <div className="ruled grid grid-cols-1 gap-x-16 gap-y-[var(--g)] md:grid-cols-2">
+              <p className={RULED_P}>
                 JournalKlar hjælper først bagefter. Når du har skrevet eller indtalt dine egne noter, kan systemet
                 hjælpe med at strukturere dem til et journaludkast.
               </p>
-              <div className="flex flex-col gap-5">
-                <p className={BODY}>Det er ikke fordi AI ikke kan formulere. Det kan den godt.</p>
-                <p className={BODY}>Spørgsmålet er, hvem der skal vælge, hvad der er værd at formulere.</p>
+              <div className="flex flex-col gap-[var(--g)]">
+                <p className={RULED_P}>Det er ikke fordi AI ikke kan formulere. Det kan den godt.</p>
+                <p className={RULED_P}>Spørgsmålet er, hvem der skal vælge, hvad der er værd at formulere.</p>
               </div>
-            </Columns>
+            </div>
           </div>
         </section>
 
@@ -163,7 +161,6 @@ export default function TilgangPage() {
         <section className="bg-white">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
             <h2 className={`${H2} text-ink max-w-[900px]`}>Vi har ikke bygget JournalKlar til at lytte med.</h2>
-            <WithMargin note={<MarginNote>intet lydspor<br />kun mine egne ord, bagefter</MarginNote>}>
             <Columns>
               <div className="flex flex-col gap-5">
                 <p className={BODY}>
@@ -195,16 +192,14 @@ export default function TilgangPage() {
                 </p>
               </div>
             </Columns>
-            </WithMargin>
           </div>
         </section>
 
         {/* 5. Sådan er JournalKlar instrueret */}
-        <section className="bg-grey-200" style={RULED_STYLE}>
+        <section className="bg-grey-200 overflow-x-clip">
           <div className={`${WRAP} ${SECTION_Y} flex flex-col gap-10`}>
-            <BigWord>Vi.</BigWord>
             <h2 className={`${H2} text-ink max-w-[900px]`}>Sådan er JournalKlar instrueret.</h2>
-            <p className={`${LEAD} max-w-[820px]`}>
+            <p className={`ruled ruled-lead ${RULED_P} max-w-[820px]`}>
               Når du sender dine noter til JournalKlar, modtager systemet ikke bare dine noter. Det modtager også præcise
               faglige instruktioner der beskriver hvad JournalKlar skal gøre, hvad det ikke må gøre og hvilke principper
               der styrer outputtet.
