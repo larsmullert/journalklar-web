@@ -62,29 +62,6 @@
 }
 
 
-/* ---------- Linjeret papir (forslag på /tilgang, december 2026) ----------
-   Hver tekstlinje står præcis på en linje. Det virker, fordi:
-   1. linjeafstanden (--g) er den samme for al tekst i blokken,
-   2. afstanden mellem afsnit er præcis én linje,
-   3. linjerne tegnes ved tekstens grundlinje: --g/2 + 0,3765 × skriftstørrelsen (minus 1px, målt i browseren).
-      0,3765 kommer fra PT Serifs egne mål (ascender 1039 og descender 286 pr. 1000),
-      som er ens i Mac, Windows og mobil. Gælder kun PT Serif. */
-.ruled {
-  --g: 30px; --fs: 19px;
-  position: relative; isolation: isolate;
-  font-size: var(--fs); line-height: var(--g);
-}
-@media (min-width: 768px) { .ruled { --g: 32px; --fs: 20px; } }
-.ruled-lead { --g: 32px; --fs: 20px; }
-@media (min-width: 768px) { .ruled-lead { --g: 35px; --fs: 22px; } }
-.ruled::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -100vw; width: 300vw;
-  z-index: -1; pointer-events: none;
-  background-image: linear-gradient(to bottom, rgba(17, 17, 17, 0.14) 1px, transparent 1px);
-  background-size: 100% var(--g);
-  background-position: 0 calc(var(--g) / 2 + 0.3765 * var(--fs) - 1px);
-}
-
 /* ---------- Designsystem v2: animationer til forsidens hero (se DESIGN.md § Motion) ---------- */
 @keyframes jk-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes jk-fade { from { opacity: 0; } to { opacity: 1; } }

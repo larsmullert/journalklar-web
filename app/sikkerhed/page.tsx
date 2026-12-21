@@ -293,7 +293,7 @@ export default function SikkerhedPage() {
             </div>
             <div className="border-t border-ink pt-8 max-w-[760px] flex flex-col gap-3">
               <p className="m-0 font-ptserif text-[22px] leading-[1.5]">
-                &ldquo;Det her er vores forsøg på at gøre det ordentligt. Vi håber, det mærkes.&rdquo;
+                &ldquo;Det her er et ærligt forsøg på at gøre det ordentligt. Jeg håber, det kan mærkes.&rdquo;
               </p>
               <p className={`${MONO} m-0 text-[14px] text-text-muted`}>Lars Mullert Pedersen, grundlægger af JournalKlar</p>
             </div>
