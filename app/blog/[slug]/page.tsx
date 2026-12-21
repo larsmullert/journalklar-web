@@ -87,6 +87,14 @@ export default async function ArticlePage({
           {/* FORFATTERBOX */}
           <AuthorBox />
 
+          {/* NOTE: IKKE JURIDISK RÅDGIVNING */}
+          <p className="m-0 mt-8 font-ptserif text-[16px] leading-[1.5] text-text-muted">
+            Artiklen er en faglig gennemgang af regler og kilder, ikke juridisk
+            rådgivning. JournalKlars egne fortolkninger er markeret som
+            fortolkninger. Er du i tvivl om din konkrete situation, så kontakt din
+            faglige organisation, Styrelsen for Patientsikkerhed eller en advokat.
+          </p>
+
           {/* KILDEAFSNIT */}
           {sourcesHtml && (
             <div
