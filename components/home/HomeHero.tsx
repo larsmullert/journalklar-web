@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Mangler from "@/components/Mangler";
 
 // Eksempel-indhold (fiktivt). Hver linje skrives for sig, én ad gangen.
 // LINE_START: første linje starter efter 0,5 s; LINE_STEP: tid fra én linje starter til den næste.
@@ -23,9 +24,11 @@ const lineDelay = (i: number) => LINE_START + LINE_STEP * i;
 // Et afsnit i udkastet toner frem, når den notelinje, det bygger på, er skrevet færdig.
 const afterLine = (i: number) => lineDelay(i) + 1.1;
 
-const draftParagraphs: { after: number; text: string; soft?: boolean }[] = [
+const draftParagraphs: { after: number; text: string; soft?: boolean; mangler?: boolean }[] = [
   { after: 0, text: "[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]", soft: true },
   { after: 0, text: "[DATO]. Første samtale.", soft: true },
+  // Mangleren dukker op til sidst, når noterne er skrevet færdig, men står øverst, så den kan ses i vinduet.
+  { after: 10, text: "samtykke samt information om tavshedspligt og oplysningspligt", mangler: true },
   { after: 2, text: "Klienten er en 34-årig mand henvist af egen læge på grund af depression. Han er aktuelt sygemeldt fra sit job som projektleder, sygemeldingen har varet tre måneder." },
   { after: 5, text: "Klienten beskriver nedsat energi, søvnproblemer og tab af lyst. Symptomerne har været til stede i ca. seks måneder og beskrives som udløst af en samlivskonflikt og høj arbejdsbelastning." },
   { after: 6, text: "Ingen selvmordsrisiko, spurgt direkte." },
@@ -81,9 +84,9 @@ export default function HomeHero() {
                 <div
                   key={i}
                   style={{ animationDelay: `${afterLine(p.after)}s` }}
-                  className={`jk-draft font-ptserif text-[17px] leading-[1.55] ${p.soft ? "text-text-muted" : "text-ink"}`}
+                  className={`${p.mangler ? "jk-insert" : "jk-draft"} font-ptserif text-[17px] leading-[1.55] ${p.soft ? "text-text-muted" : "text-ink"}`}
                 >
-                  {p.text}
+                  {p.mangler ? <Mangler>{p.text}</Mangler> : p.text}
                 </div>
               ))}
             </div>

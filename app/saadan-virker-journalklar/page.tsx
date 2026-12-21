@@ -1,4 +1,5 @@
 import Nav from "@/components/sections/Nav";
+import Mangler from "@/components/Mangler";
 import Footer from "@/components/sections/Footer";
 import Link from "next/link";
 import {
@@ -49,11 +50,8 @@ function Badge({ children }: { children: React.ReactNode }) {
 
 function MangleBadge() {
   return (
-    <div className="bg-mark text-ink px-[18px] py-[14px] my-[18px]">
-      <div className={`${MONO} text-[12px] mb-[5px]`}>Mangler: kræver stillingtagen</div>
-      <div className="font-ptserif text-[15px] leading-[1.5]">
-        Bekræft om informeret samtykke til tavshedspligt og oplysningspligt indgik i informationen.
-      </div>
+    <div className="font-ptserif text-[15px] leading-[1.65] my-[18px]">
+      <Mangler>samtykke samt information om tavshedspligt og oplysningspligt</Mangler>
     </div>
   );
 }
