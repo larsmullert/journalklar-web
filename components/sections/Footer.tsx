@@ -44,8 +44,8 @@ export default function Footer() {
             <Logo className="h-[36px] w-auto" />
           </Link>
           <p className="font-ptserif text-[17px] leading-[1.5] max-w-[320px] m-0">
-            Et specialiseret journalværktøj til privatpraktiserende psykologer.
-            Bygget og drevet fra Danmark.
+            Sekretærhjælp til privatpraktiserende psykologer.
+            Du skriver noterne, vi sætter dem op.
           </p>
         </div>
 
@@ -81,8 +81,8 @@ export default function Footer() {
 
       <div className="max-w-[1120px] mx-auto px-6 md:px-10 pb-10">
         <div className="border-t border-ink pt-5 flex flex-col gap-2 md:flex-row md:justify-between font-plexmono text-[13px]">
-          <span>© 2026 JournalKlar · CVR: 35949542 · Aalborg, Danmark</span>
-          <span>Bygget af en psykolog. I Danmark <span role="img" aria-label="Dansk flag">🇩🇰</span></span>
+          <span>© 2026 JournalKlar · CVR 35949542</span>
+          <span>Bygget af en psykolog i Aalborg</span>
         </div>
       </div>
     </footer>
