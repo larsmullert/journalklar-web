@@ -8,6 +8,10 @@ export type ConsentState = {
 
 const CONSENT_KEY = "jk_consent";
 
+// Sendes på window, når brugeren har svaret på cookieboksen (uanset svaret). Bruges kun til at starte
+// undersidernes grafik, når boksen er væk.
+export const CONSENT_GEMT = "jk-samtykke-gemt";
+
 export function getConsent(): ConsentState | null {
   if (typeof window === "undefined") return null;
   try {
@@ -31,6 +35,7 @@ export function saveConsent(statistics: boolean): void {
   };
   localStorage.setItem(CONSENT_KEY, JSON.stringify(state));
   applyConsentMode(statistics);
+  window.dispatchEvent(new Event(CONSENT_GEMT));
 }
 
 export function applyConsentMode(statistics: boolean): void {

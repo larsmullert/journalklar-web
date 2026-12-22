@@ -282,13 +282,13 @@ en psykolog · i Danmark". Ingen flag-emoji.
 
 Kun den, der er beskrevet her:
 - hero-animationen ved indlæsning (se ovenfor)
-- åbningsgrafikken øverst på /saadan-virker-journalklar, /tilgang og /sikkerhed: én gang ved indlæsning, under
-  5 sekunder, derefter står den stille. Former i sort, hvid, grå og gul, der viser sidens pointe. Højst én pr. side.
+- åbningsgrafikken øverst på /saadan-virker-journalklar, /tilgang og /sikkerhed: afspilles én gang, når
+  der er svaret på cookieboksen, og grafikken er rullet ind på skærmen. Under 5 sekunder, derefter står den stille. Former i sort, hvid, grå og gul, der viser sidens pointe. Højst én pr. side.
   Respekterer `prefers-reduced-motion`
 - diskret hover på knapper (lidt lysere eller mørkere flade)
 - accordion på FAQ
 
-**Aldrig:** scroll-animationer af nogen art (heller ikke fade-in ved scroll), scroll-jacking, parallax,
+**Aldrig:** andre scroll-animationer end åbningsgrafikken ovenfor (heller ikke fade-in ved scroll), scroll-jacking, parallax,
 auto-play video, svævende elementer, glød eller pulse.
 
 ---

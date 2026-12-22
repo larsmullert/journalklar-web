@@ -89,7 +89,7 @@
   .jk-mark, .jk-caret { animation: none; }
 }
 
-/* ---------- Åbningsgrafik på undersiderne: én gang ved indlæsning, under 5 sekunder (DESIGN.md § Motion) ---------- */
+/* ---------- Åbningsgrafik på undersiderne: én gang, når den er synlig, under 5 sekunder (DESIGN.md § Motion) ---------- */
 @keyframes jk-g-saml { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
 @keyframes jk-g-ind { from { opacity: 0; } }
 @keyframes jk-g-hvid { from { fill: #fff; } }
@@ -102,6 +102,10 @@
 .jk-g-ind { animation: jk-g-ind .5s ease var(--d) both; }
 .jk-g-ord { animation: jk-g-hvid .7s ease var(--d) both; }
 .jk-g-ark { transform: translate(440px, 330px) rotate(6deg); animation: jk-g-ark 3.4s ease-in-out .4s both; }
+/* Står på første billede, til StartNaarSynlig.tsx fjerner klassen. Uden JavaScript afspilles den ved indlæsning. */
+@media (scripting: enabled) {
+  .jk-g-vent :is(.jk-g-linje, .jk-g-ind, .jk-g-ord, .jk-g-ark) { animation-play-state: paused; }
+}
 @media (prefers-reduced-motion: reduce) {
   .jk-g-linje, .jk-g-ind, .jk-g-ord, .jk-g-ark { animation: none; }
 }

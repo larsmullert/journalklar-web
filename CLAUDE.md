@@ -35,7 +35,7 @@ Kort fortalt:
 - Farver: sort (#111111), hvid, grå, og én markeringsfarve (gul, --mark). Aldrig creme, orange, grøn.
 - Fonte: Schibsted Grotesk (overskrifter, UI), PT Serif (tekst, udkast), IBM Plex Mono (noter, små mærkater)
 - Hjørner: skarpe. Undtagelser: knapper 4px, principkort og priskort 16px.
-- Ingen skygger. Ingen scroll-animationer.
+- Ingen skygger. Ingen scroll-animationer (eneste undtagelse: åbningsgrafikken, se DESIGN.md § Motion).
 
 ---
 ## Responsivt design
