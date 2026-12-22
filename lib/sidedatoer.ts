@@ -9,7 +9,7 @@
 
 export const sidedatoer = {
   forside: "2026-12-21",
-  blog: "2026-12-20",
+  blog: "2026-12-22",
   saadanVirker: "2026-12-21",
   om: "2026-12-20",
   tilgang: "2026-12-21",
