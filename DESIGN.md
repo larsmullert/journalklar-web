@@ -274,7 +274,7 @@ Log ind og gul knap "Start prøveperiode". Hvid tekst, 16px.
 ### Footer
 Grå (#E4E4E4). Fire kolonner: tekstblok (logo og beskrivelse), produkt, journalklar, juridisk.
 Kolonnetitler i mono med små bogstaver. Nederst en streg og en linje med ophavsret, CVR og "Bygget af
-en psykolog · i Danmark". Ingen flag-emoji.
+en psykolog i Aalborg". Ingen flag-emoji.
 
 ---
 
