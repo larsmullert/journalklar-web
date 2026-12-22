@@ -6,6 +6,8 @@ dato: "maj 2026"
 laese_tid: "ca. 6 min."
 ---
 
+![Fem fiktive stikord fra en session, hvor psykologen har markeret de to, der skal med i journalnotatet.](/blog/journalfoering-faglig-efterbehandling.png)
+
 BEK nr. 1361 af 24. november 2025 § 13 stk. 1 fastslår:
 
 *"Vurderingen af, om en oplysning må anses for at være nødvendig, foretages af den behandlende sundhedsperson og skal tage udgangspunkt i den aktuelle situation og de oplysninger, som sundhedspersonen har på tidspunktet for den behandling, der journalføres."*

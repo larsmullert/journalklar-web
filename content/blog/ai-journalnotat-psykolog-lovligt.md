@@ -7,6 +7,8 @@ opdateret: "december 2026"
 laese_tid: "ca. 8 min."
 ---
 
+![En søgning efter kunstig intelligens i journalføringsbekendtgørelsen BEK 1361 giver 0 resultater.](/blog/ai-journalnotat-lovligt-psykolog.png)
+
 Spørgsmålet dukker op i faggrupperne, på kurser og i klinikkens pauserum: er det lovligt at bruge AI til at skrive journalnotater?
 
 Det korte svar er, at BEK nr. 1361 af 24. november 2025 ikke forbyder det. Men det er heller ikke det, bekendtgørelsen siger. Den er simpelthen tavs om AI.
