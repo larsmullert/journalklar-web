@@ -10,10 +10,10 @@
 export const sidedatoer = {
   forside: "2026-12-21",
   blog: "2026-12-20",
-  saadanVirker: "2026-12-21",
+  saadanVirker: "2026-12-22",
   om: "2026-12-20",
-  tilgang: "2026-12-21",
-  sikkerhed: "2026-12-21",
+  tilgang: "2026-12-22",
+  sikkerhed: "2026-12-22",
   faq: "2026-12-20",
   cookiepolitik: "2026-12-20",
   privatlivspolitik: "2026-12-20",

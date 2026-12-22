@@ -5,13 +5,14 @@ import {
   WRAP,
   SECTION_Y,
   MONO,
-  H1,
+  H1_SPLIT,
   H2,
   H2_SMALL,
   LEAD,
   BODY,
   Marker,
 } from "@/components/pages/blocks";
+import { OpeningSplit, TomServer } from "@/components/pages/graphics";
 
 export const metadata = {
   title: "Datasikkerhed og GDPR for psykologpraksis",
@@ -173,15 +174,15 @@ export default function SikkerhedPage() {
       <main>
         {/* 1. Åbning */}
         <section className="bg-ink text-white">
-          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-12`}>
-            <div className="flex flex-col gap-8 max-w-[1000px]">
-              <h1 className={`${H1} text-white`}>
+          <OpeningSplit dark graphic={<TomServer />}>
+              <h1 className={`${H1_SPLIT} text-white`}>
                 Sikkerhed, fortrolighed og data på jordnær dansk
               </h1>
-              <p className={`${LEAD} max-w-[760px]`}>
+              <p className={LEAD}>
                 JournalKlar er bygget til psykologer, der arbejder med fortrolige klientoplysninger. Du skal kunne forstå, hvad der sker med dine data, ikke bare have tillid til, at vi håndterer det.
               </p>
-            </div>
+          </OpeningSplit>
+          <div className={`${WRAP} pt-12 pb-16 md:pb-[88px]`}>
             <div className="flex flex-col gap-5">
               <h2 className={`${H2_SMALL} text-white`}>
                 <Marker dark>Fire løfter.</Marker>
