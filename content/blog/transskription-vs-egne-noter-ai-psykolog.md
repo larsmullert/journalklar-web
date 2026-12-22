@@ -1,5 +1,5 @@
 ---
-title: Transskription eller egne noter — to måder at bruge AI på
+title: "Transskription eller egne noter? To måder at bruge AI på"
 url: journalklar.dk/blog/transskription-vs-egne-noter-ai-psykolog
 seo_description: Transskription eller egne noter? To måder at bruge AI til journalnotat — og hvad BEK 1361 siger om, hvem der vurderer, hvad der skal med.
 dato: december 2026
