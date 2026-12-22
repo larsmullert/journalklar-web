@@ -1,8 +1,9 @@
 /* Grafiske elementer til tekstsiderne (forslag, december 2026).
    Alt er sort, hvid, grå og gul. Ingen skygger. Kun åbningsgrafikken nederst i filen bevæger sig,
-   én gang ved indlæsning (se DESIGN.md § Motion). Animationerne ligger i app/globals.css. */
+   én gang, når den er synlig (se DESIGN.md § Motion). Animationerne ligger i app/globals.css. */
 
 import type { CSSProperties, ReactNode } from "react";
+import StartNaarSynlig from "./StartNaarSynlig";
 
 /* Kæmpe klamme fra logoets K, som stille baggrundsgrafik på sorte sektioner. */
 export function BigBracket({ side = "open", className = "" }: { side?: "open" | "close"; className?: string }) {
@@ -41,7 +42,7 @@ export function OpeningSplit({ dark = false, graphic, children }: { dark?: boole
       <div className="flex flex-col justify-center gap-8 px-6 pt-14 pb-12 md:px-10 md:pt-20 lg:py-20 lg:pr-14 lg:pl-[max(40px,calc((100vw-1120px)/2+40px))]">
         {children}
       </div>
-      <div className="relative overflow-hidden aspect-square md:aspect-[16/10] lg:aspect-auto">{graphic}</div>
+      <StartNaarSynlig className="relative overflow-hidden aspect-square md:aspect-[16/10] lg:aspect-auto">{graphic}</StartNaarSynlig>
     </div>
   );
 }
