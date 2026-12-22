@@ -6,13 +6,14 @@ import {
   WRAP,
   SECTION_Y,
   MONO,
-  H1,
+  H1_SPLIT,
   H2,
   H2_SMALL,
   LEAD,
   BODY,
   Row,
 } from "@/components/pages/blocks";
+import { OpeningSplit, NoterTilUdkast } from "@/components/pages/graphics";
 
 export const metadata = {
   title: "Journaludkast fra egne noter: sådan virker det",
@@ -115,14 +116,12 @@ export default function SaadanVirkerDetPage() {
       <main>
         {/* Åbning */}
         <section className="bg-white">
-          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-10`}>
-            <div className="max-w-[900px] flex flex-col gap-9">
-              <h1 className={H1}>
+          <OpeningSplit graphic={<NoterTilUdkast />}>
+              <h1 className={H1_SPLIT}>
                 Fra dine noter til et journaludkast.
               </h1>
               <p className={LEAD}>JournalKlar er bygget til at passe ind i det du allerede gør efter en session. Du skriver dine noter. JournalKlar strukturerer dem. Du godkender udkastet og overfører til dit journalsystem.</p>
-            </div>
-          </div>
+          </OpeningSplit>
         </section>
 
         {/* Trin 1 */}

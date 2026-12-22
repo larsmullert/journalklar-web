@@ -282,6 +282,9 @@ en psykolog · i Danmark". Ingen flag-emoji.
 
 Kun den, der er beskrevet her:
 - hero-animationen ved indlæsning (se ovenfor)
+- åbningsgrafikken øverst på /saadan-virker-journalklar, /tilgang og /sikkerhed: én gang ved indlæsning, under
+  5 sekunder, derefter står den stille. Former i sort, hvid, grå og gul, der viser sidens pointe. Højst én pr. side.
+  Respekterer `prefers-reduced-motion`
 - diskret hover på knapper (lidt lysere eller mørkere flade)
 - accordion på FAQ
 

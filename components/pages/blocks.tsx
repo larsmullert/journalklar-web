@@ -10,6 +10,9 @@ export const MONO = "font-plexmono";
 
 export const H1 =
   "m-0 text-ink font-grotesk font-extrabold text-[clamp(40px,5.8vw,84px)] leading-[1.02] tracking-[-0.045em]";
+/* H1 i en åbning med grafik ved siden af (halv bredde). */
+export const H1_SPLIT =
+  "m-0 text-ink font-grotesk font-extrabold text-[clamp(40px,4.7vw,64px)] leading-[1.02] tracking-[-0.045em]";
 export const H2 =
   "m-0 font-grotesk font-extrabold text-[clamp(34px,4.4vw,64px)] leading-[1.04] tracking-[-0.04em]";
 export const H2_SMALL =

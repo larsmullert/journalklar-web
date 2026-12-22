@@ -4,7 +4,7 @@ import {
   WRAP,
   SECTION_Y,
   MONO,
-  H1,
+  H1_SPLIT,
   H2,
   H2_SMALL,
   LEAD,
@@ -12,7 +12,7 @@ import {
   Columns,
   Row,
 } from "@/components/pages/blocks";
-import { BigBracket, Redline } from "@/components/pages/graphics";
+import { BigBracket, OpeningSplit, Redline, Udvaelgelse } from "@/components/pages/graphics";
 
 export const metadata = {
   title: "AI og journalføring: psykologens ansvar",
@@ -67,11 +67,11 @@ export default function TilgangPage() {
       <main>
         {/* 1. Åbning */}
         <section className="bg-white">
-          <div className={`${WRAP} pt-14 pb-16 md:pt-20 md:pb-[88px] flex flex-col gap-9`}>
-            <h1 className={`${H1} max-w-[1040px]`}>
+          <OpeningSplit graphic={<Udvaelgelse />}>
+            <h1 className={H1_SPLIT}>
               AI må gerne hjælpe med journalføring, men ikke alt bør automatiseres.
             </h1>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:gap-16 max-w-[1040px]">
+            <div className="flex flex-col gap-5">
               <p className={LEAD}>
                 JournalKlar er bygget ud fra et enkelt fagligt standpunkt: AI kan godt hjælpe psykologer med struktur,
                 overblik og formulering, men den første faglige selektion skal blive hos psykologen.
@@ -81,7 +81,7 @@ export default function TilgangPage() {
                 egne noter efter sessionen.
               </p>
             </div>
-          </div>
+          </OpeningSplit>
         </section>
 
         {/* 2. To AI-veje */}
