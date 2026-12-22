@@ -6,6 +6,8 @@ dato: december 2026
 laese_tid: ca. 6 min.
 ---
 
+![Tre spørgsmål til en databehandleraftale: hvor ligger noterne, hvem kan læse dem, og hvornår bliver de slettet?](/blog/databehandleraftale-ai-psykolog.png)
+
 Når en psykolog sætter sine noter ind i et AI-værktøj, opstår der et retsforhold. Psykologen er dataansvarlig for klientens oplysninger. Leverandøren, der behandler dem på psykologens vegne, er databehandler. GDPR artikel 28, stk. 3 kræver, at forholdet er reguleret af en kontrakt eller et andet retligt dokument, der er bindende for databehandleren. Stk. 9 kræver, at dokumentet foreligger skriftligt, herunder elektronisk.
 
 Om det overhovedet er tilladt at bruge AI til journalnotater, er behandlet i [AI og journalnotat: lovligt som psykolog?](/blog/ai-journalnotat-psykolog-lovligt). BEK 1361 nævner ikke AI. Denne artikel handler om det næste spørgsmål: hvad aftalen med leverandøren skal indeholde, og hvad den ikke kan afgøre for dig.

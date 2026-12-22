@@ -7,6 +7,8 @@ opdateret: "december 2026"
 laese_tid: "ca. 7 min."
 ---
 
+![Krav til journalnotat efter BEK 1361: hvem og hvornår efter § 12, og et samtykke, der er markeret som manglende.](/blog/bek-1361-krav-til-journalnotat.png)
+
 Fra 1. januar 2026 er privatpraktiserende psykologer for første gang fuldt omfattet af journalføringsbekendtgørelsen, BEK nr. 1361 af 24. november 2025. Den erstatter den regulering, der tidligere gjaldt under psykologloven og BEK nr. 567 af 1997.
 
 Det betyder ikke nødvendigvis, at der er tale om dramatisk anderledes krav. Men det betyder, at kravene nu er præciserede i en bekendtgørelse der gælder for alle 20 autoriserede sundhedsfaglige faggrupper, og at du som psykolog har pligt til at kende dem.

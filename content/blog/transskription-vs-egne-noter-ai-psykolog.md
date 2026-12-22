@@ -6,6 +6,8 @@ dato: december 2026
 laese_tid: ca. 5 min.
 ---
 
+![Til venstre en lang fiktiv transskription af en samtale, til højre psykologens egne korte noter.](/blog/transskription-eller-egne-noter.png)
+
 Der findes i dag to grundlæggende forskellige måder at lade AI indgå i journalføringen på. Den ene tager udgangspunkt i en optagelse af sessionen, som transskriberes og omsættes til et journaludkast. Den anden tager udgangspunkt i psykologens egne noter, skrevet eller dikteret efter sessionen, som struktureres til et udkast. Begge ender med et udkast, som psykologen gennemgår og godkender. Forskellen ligger tidligere i forløbet: i hvad værktøjet får at arbejde med, og dermed i hvornår den første faglige udvælgelse finder sted.
 
 ## To forskellige begyndelser
