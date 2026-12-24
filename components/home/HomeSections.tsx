@@ -2,7 +2,7 @@ import Link from "next/link";
 import Mangler from "@/components/Mangler";
 import AppExample from "@/components/home/AppExample";
 
-const H2 = "m-0 font-grotesk font-extrabold text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.03em]";
+const H2 = "m-0 font-grotesk font-extrabold text-[clamp(30px,9.6vw,36px)] md:text-[clamp(36px,4.4vw,64px)] leading-[1.05] tracking-[-0.03em]";
 const H2_BIG = "m-0 text-ink font-grotesk font-extrabold text-[clamp(48px,6.1vw,88px)] leading-none tracking-[-0.04em]";
 const WRAP = "max-w-[1120px] mx-auto px-6 md:px-10";
 const SECTION_Y = "py-16 md:py-[104px]";
@@ -62,7 +62,7 @@ export function HomeSteps() {
         </div>
         <p className={`${BODY} max-w-[620px]`}>
           <span className="block">Det, der mangler i dine noter, markeres i udkastet, som her:</span>
-          <span className="block my-2"><Mangler>samtykke samt information om tavshedspligt og oplysningspligt</Mangler></span>
+          <span className="block my-2"><Mangler>samtykke til behandling samt information om oplysningspligt</Mangler></span>
           <span className="block">Du afgør selv, om og hvad der skal stå.</span>
         </p>
       </div>

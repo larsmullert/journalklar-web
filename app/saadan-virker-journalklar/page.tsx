@@ -49,58 +49,43 @@ function Badge({ children }: { children: React.ReactNode }) {
   );
 }
 
-function MangleBadge() {
-  return (
-    <div className="font-ptserif text-[15px] leading-[1.65] my-[18px]">
-      <Mangler>samtykke samt information om tavshedspligt og oplysningspligt</Mangler>
-    </div>
-  );
-}
-
+// Samme fiktive førstesamtale som i app-eksemplet på forsiden (components/home/AppExample.tsx).
 function RaaNoter() {
   return (
     <div className={`${TEXT_SM} flex flex-col gap-3`}>
-      <p className="m-0">Første samtale. Mand, 34. Henvist af læge pga. depression. Sygemeldt 3 mdr fra job som projektleder.</p>
-      <p className="m-0">Beskriver nedsat energi, søvnproblemer, tab af lyst. Haft det sådan ca 6 mdr. Udløst af samlivskonflikt og høj arbejdsbelastning.</p>
-      <p className="m-0">Ingen selvmordsrisiko, spurgt direkte.</p>
-      <p className="m-0">Tidligere set psykolog for 5 år siden, god oplevelse. Motiveret for forløb.</p>
-      <p className="m-0">Aftalte KAT-baseret tilgang, 10 sessioner som udgangspunkt. Næste tid om 1 uge.</p>
-      <p className="m-0">Informeret om journalføring og rammer.</p>
+      <p className="m-0">Første gang. Kvinde, 41, lærer. Kommer selv, ingen henvisning.</p>
+      <p className="m-0">Sover 4-5 timer, vågner kl. 3 og tænker på arbejde. &quot;Jeg er på, også når jeg har fri.&quot; Siden efteråret. Ikke sygemeldt, men har overvejet det.</p>
+      <p className="m-0">Spurgt til selvmordstanker: nej.</p>
+      <p className="m-0">Vil gerne kunne sige fra og få sin søvn tilbage.</p>
+      <p className="m-0">Tænker vi starter med søvn og grænser, ca. 8 gange. Ses om 14 dage.</p>
+      <p className="m-0">Fortalt om tavshedspligt og journal.</p>
     </div>
   );
 }
 
 function JournalUdkast() {
   return (
-    <>
-      <div className={`${TEXT_SM} flex flex-col gap-[14px]`}>
-        <p className="m-0 text-text-muted">[STAMDATA: Udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]</p>
-        <p className="m-0">[DATO]. Første samtale.</p>
-        <p className="m-0">
-          Klienten er en 34-årig mand henvist af egen læge på grund af
-          depression. Han er aktuelt sygemeldt fra sit job som
-          projektleder, sygemeldingen har varet tre måneder.
-        </p>
-        <p className="m-0">
-          Klienten beskriver nedsat energi, søvnproblemer og tab af lyst.
-          Symptomerne har været til stede i ca. seks måneder og beskrives som
-          udløst af en samlivskonflikt og høj arbejdsbelastning.
-        </p>
-        <p className="m-0">Ingen selvmordsrisiko, spurgt direkte.</p>
-        <p className="m-0">
-          Klienten har tidligere haft et psykologforløb for ca. fem år siden og
-          beskriver det som en god oplevelse. Han er motiveret for forløbet.
-        </p>
-        <p className="m-0">Klienten er informeret om journalføring og rammerne for forløbet.</p>
-      </div>
-      <MangleBadge />
-      <div className={TEXT_SM}>
-        <p className="m-0">
-          Der er aftalt en kognitiv adfærdsterapeutisk tilgang over ti sessioner
-          som udgangspunkt. Næste session er aftalt om en uge.
-        </p>
-      </div>
-    </>
+    <div className={`${TEXT_SM} flex flex-col gap-[14px]`}>
+      <p className="m-0 text-text-muted">[STAMDATA: udfyldes i journalsystem, navn, CPR, psykologens navn/titel/arbejdssted, dato]</p>
+      <p className="m-0 text-text-muted">[DATO]. Første samtale.</p>
+      <p className="m-0">Klienten er en 41-årig kvinde, der er lærer. Hun kommer selv, uden henvisning.</p>
+      <p className="m-0">
+        Hun sover 4-5 timer, vågner kl. 3 og tænker på arbejde. Hun siger: »Jeg er på, også når jeg har fri.« Det har
+        stået på siden efteråret. Hun er ikke sygemeldt, men har overvejet det.
+      </p>
+      <p className="m-0">Der er spurgt til selvmordstanker, og klienten svarede nej.</p>
+      <p className="m-0">Klienten vil gerne kunne sige fra og få sin søvn tilbage.</p>
+      <p className="m-0">
+        <span className="border-b-[3px] border-mark">[IKKE I DINE NOTER: faglig vurdering, tilføj hvis relevant]</span>
+      </p>
+      <p className="m-0">
+        Klienten er informeret om tavshedspligt og journalføring.{" "}
+        <Mangler>samtykke til behandling samt information om oplysningspligt</Mangler>
+      </p>
+      <p className="m-0">
+        Psykologen tænker at starte med søvn og grænser, ca. otte sessioner. Næste session er om 14 dage.
+      </p>
+    </div>
   );
 }
 

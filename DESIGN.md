@@ -97,7 +97,8 @@ den ikke bruges, vælges en anden serif, og dette afsnit ændres.
 ```
 Logo (header):  Ordmærket, se "Logo" nedenfor. 28px højt på mobil, 32px fra md og op.
 Logo (footer):  Ordmærket på lys baggrund, 36px højt.
-H1 (hero):      Schibsted Grotesk 800, clamp(44px, 6.1vw, 88px), line-height 0.98, tracking -0.045em
+H1 (hero):      Schibsted Grotesk 800, clamp(44px, 5.6vw, 80px), line-height 0.98, tracking -0.045em
+                Mobil: følger skærmbredden (28-44px), så "sekretærarbejdet." altid kan være der
 H2 (sektion):   Schibsted Grotesk 800, clamp(36px, 4.4vw, 64px), line-height 1.05, tracking -0.03em
 H2 (stor):      Schibsted Grotesk 800, clamp(48px, 6.1vw, 88px), line-height 1, tracking -0.04em
                 (bruges til "Fire principper." og "Pris.")
@@ -190,11 +191,11 @@ To lysegrå sektioner må ikke ligge ved siden af hinanden.
 --gap-sm:       16px
 ```
 
-Hero: 72px øverst, ingen padding i bunden (vinduet løber ud af hero'ens kant). Pris: 56px øverst og
+Hero: 64px øverst og 80px nederst (mobil: 48px og 56px), så vinduet har luft hele vejen rundt. Pris: 56px øverst og
 48px nederst. Footer: 72px øverst.
 
-Hero skal passe above the fold på en almindelig skærm (cirka 830px høj). Eksemplet er derfor skåret af i
-bunden af hero'en. Det fulde eksempel vises i "Samme stil i appen".
+Overskrift, knap og begyndelsen af eksemplet skal kunne ses uden at rulle på en almindelig skærm (cirka 830px
+høj). Eksemplet er kort og vises i fuld højde på alle skærme. Det må ikke skæres af (besluttet december 2026).
 
 ---
 
@@ -226,11 +227,11 @@ Sekundær:                 Findes ikke som knap. Brug en tekstlink med understre
 
 ### Hero-vindue (produkteksempel)
 Hvidt vindue med 2px sort ramme. To kolonner adskilt af en 2px sort streg: venstre "dine noter" (mono),
-højre "udkast til din godkendelse" (serif). Vinduet løber ud af hero'ens bund og er skåret af. Mærkat:
+højre "udkast til din godkendelse" (serif). På mobil står de under hinanden. Mærkat:
 "dine noter · fiktivt eksempel".
 
 Animation (kun ved indlæsning): noterne skrives linje for linje med blinkende markør, derefter toner
-udkastet ind afsnit for afsnit, og "mangler"-blokken får gul markering til sidst. Respekter
+udkastet ind afsnit for afsnit, når den notelinje, de bygger på, er skrevet. Respekter
 `prefers-reduced-motion`: ingen animation, alt vises med det samme.
 
 ### "Mangler"-blok
@@ -254,7 +255,7 @@ Hvert kort har én idé. Ingen ikoner.
 ### App i samme stil
 Appen vises som en hvid flade med 1px sort ramme: header med logo og log ud, sessiontype som knapper
 (valgt = sort), notefelt i mono, tæller i mono, sort knap "Generér udkast", udkast i serif med
-gul "mangler"-blok. Eksemplet er det samme som i hero'en.
+gul "mangler"-blok. Tre eksempler, ét pr. sessionstype.
 
 ### Logo
 Besluttet af Lars 21. december 2026.
