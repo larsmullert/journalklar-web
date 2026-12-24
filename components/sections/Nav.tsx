@@ -18,7 +18,7 @@ export default function Nav() {
           <Logo onDark className="h-[28px] md:h-[32px] w-auto" />
         </Link>
 
-        <div className="flex items-center gap-5 md:gap-8">
+        <div className="flex items-center gap-3 sm:gap-5 md:gap-8">
           {links.map(({ label, href }) => (
             <a
               key={href}
@@ -38,7 +38,7 @@ export default function Nav() {
             href="/tilmeld"
             data-track="cta-tilmeld"
             data-location="nav"
-            className="inline-flex items-center min-h-[44px] px-5 rounded-[4px] bg-mark text-ink font-grotesk text-[16px] font-medium hover:brightness-95 transition"
+            className="max-[359px]:hidden inline-flex items-center min-h-[44px] px-3 sm:px-5 rounded-[4px] bg-mark text-ink font-grotesk text-[14px] sm:text-[16px] whitespace-nowrap font-medium hover:brightness-95 transition"
           >
             Start prøveperiode
           </a>

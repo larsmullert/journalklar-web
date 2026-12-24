@@ -71,9 +71,6 @@
 /* Forsidens hero: én notelinje ad gangen. Forsinkelsen sættes pr. linje i HomeHero.tsx. */
 .jk-line { animation: jk-type 1s steps(40, end) both; }
 .jk-draft { animation: jk-fade .8s ease both; }
-/* En markering, der bliver sat ind i udkastet: fylder ingenting, før den dukker op. */
-@keyframes jk-insert { from { max-height: 0; margin-top: -14px; opacity: 0; } to { max-height: 6em; margin-top: 0; opacity: 1; } }
-.jk-insert { overflow: hidden; animation: jk-insert .7s ease both; }
 .jk-mark {
   background-image: linear-gradient(var(--color-mark), var(--color-mark));
   background-repeat: no-repeat;
@@ -85,7 +82,7 @@
   vertical-align: -2px; animation: jk-caret 1s steps(1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .jk-line, .jk-draft, .jk-insert,
+  .jk-line, .jk-draft,
   .jk-mark, .jk-caret { animation: none; }
 }
 
