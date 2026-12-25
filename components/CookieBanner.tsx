@@ -81,12 +81,8 @@ const btnSecondary: React.CSSProperties = {
   color: "#111111",
 };
 
-const btnGhost: React.CSSProperties = {
-  ...btnBase,
-  backgroundColor: "transparent",
-  color: "#111111",
-  padding: "8px 4px",
-};
+const BANNER_BTN =
+  "min-h-[44px] flex-1 md:flex-none px-3 md:px-5 rounded-[4px] border-0 bg-ink text-white font-grotesk font-medium text-[14px] whitespace-nowrap cursor-pointer";
 
 // ─── Kategori-række ──────────────────────────────────────────────────────────
 
@@ -242,98 +238,27 @@ export default function CookieBanner() {
           width: "100%",
           boxSizing: "border-box",
           margin: "0 auto",
-          padding: "16px 24px",
+          padding: "12px 16px",
         }}
       >
         {view === "banner" && (
-          <div
-            className="flex flex-col sm:flex-row"
-            style={{
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "32px",
-            }}
-          >
-            {/* Venstre: titel + brødtekst + link */}
-            <div style={{ flex: 1 }}>
-              <div
-                style={{
-                  fontFamily: "inherit",
-                  fontSize: "18px",
-                  fontWeight: 800,
-                  color: "#111111",
-                  marginBottom: "10px",
-                  lineHeight: 1.4,
-                }}
-              >
-                De ubevidste cookies gjort bevidst
-              </div>
-
-              <div
-                style={{
-                  fontFamily: "var(--nf-ptserif), Georgia, serif",
-                  fontSize: "15px",
-                  fontWeight: 400,
-                  color: "#111111",
-                  lineHeight: 1.7,
-                  marginBottom: "6px",
-                }}
-              >
-                De nødvendige får systemet til at køre rundt. Med din tilladelse bruger vi
-                statistik til at forstå, hvordan siden bliver brugt.
-              </div>
-              <div
-                style={{
-                  fontFamily: "var(--nf-ptserif), Georgia, serif",
-                  fontSize: "15px",
-                  fontWeight: 400,
-                  color: "#111111",
-                  lineHeight: 1.7,
-                  marginBottom: "6px",
-                }}
-              >
-                Du kan acceptere alle, afvise eller tilpasse dine valg. Læs vores fulde
-                cookiepolitik{" "}
-                <a
-                  href="/cookiepolitik"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontFamily: "inherit",
-                    fontSize: "13px",
-                    fontWeight: 400,
-                    color: "#111111",
-                    textDecoration: "none",
-                    borderBottom: "1px solid rgba(17,17,17,0.5)",
-                    paddingBottom: "1px",
-                  }}
-                >
-                  her →
-                </a>
-              </div>
-            </div>
-
-            {/* Højre: knapper */}
-            <div
-              style={{
-                flexShrink: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: "6px",
-                alignItems: "stretch",
-              }}
-            >
-              <button style={{ ...btnPrimary, width: "100%" }} onClick={acceptAll}>
-                Accepter alle
-              </button>
-              <button style={{ ...btnSecondary, width: "100%" }} onClick={rejectAll}>
-                Afvis alle
-              </button>
+          <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
+            <p className="m-0 flex-1 font-ptserif text-[14px] leading-[1.45] text-ink">
+              <strong className="block font-grotesk font-extrabold text-[15px]">De ubevidste cookies gjort bevidst</strong>
+              Må vi bruge statistik til at forstå, hvordan siden bliver brugt?{" "}
+              <a href="/cookiepolitik" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
+                Cookiepolitik
+              </a>
+            </p>
+            {/* Ja og nej er lige tydelige med vilje. */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button className={BANNER_BTN} onClick={rejectAll}>Afvis alle</button>
+              <button className={BANNER_BTN} onClick={acceptAll}>Accepter alle</button>
               <button
-                style={{ ...btnGhost, width: "100%" }}
+                className="min-h-[44px] px-2 bg-transparent border-0 cursor-pointer font-grotesk text-[14px] text-ink underline underline-offset-2"
                 onClick={() => setView("customize")}
               >
-                Tilpas valg
+                Tilpas
               </button>
             </div>
           </div>

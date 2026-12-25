@@ -9,6 +9,23 @@ const SECTION_Y = "py-16 md:py-[104px]";
 const BODY = "m-0 font-ptserif text-[19px] md:text-[21px] leading-[1.6]";
 const MONO = "font-plexmono";
 
+/* Øjeblikket efter sessionen. De syv linjer er noterne i heroens eksempel. */
+export function HomeMoment() {
+  return (
+    <section className="bg-white text-ink">
+      <div className={`${WRAP} ${SECTION_Y}`}>
+        <p className="m-0 max-w-[900px] font-ptserif text-[26px] md:text-[40px] leading-[1.35]">
+          Klienten er gået. Den næste kommer om ti minutter. Du har syv linjer på en blok, og resten har du stadig i
+          hovedet.
+        </p>
+        <p className="m-0 mt-6 md:mt-8 font-grotesk font-extrabold text-[22px] md:text-[30px] leading-[1.2] tracking-[-0.02em]">
+          Det er her, JournalKlar begynder.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* 2. Sort sektion: hvorfor ikke transskribere */
 export function HomeStatement() {
   return (

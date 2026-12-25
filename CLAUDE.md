@@ -80,7 +80,7 @@ Sider (se `app/` for den aktuelle liste):
 Tilmelding: /tilmeld · /databehandleraftale/accepter · /bekraeftelse
 
 Forsiden består af: HomeHero (components/home/HomeHero.tsx) og sektionerne i components/home/HomeSections.tsx
-(HomeStatement, HomeSteps, HomeApp, HomeQuestions, HomePrinciples, HomePris).
+(HomeMoment, HomeStatement, HomeSteps, HomeApp, HomeQuestions, HomePris). HomePrinciples vises på /tilgang.
 Undersiderne bruger de fælles byggeklodser i components/pages/blocks.tsx.
 Fælles: components/sections/Nav.tsx, MobileMenu.tsx, Footer.tsx, components/CookieBanner.tsx.
 
