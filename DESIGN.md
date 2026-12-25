@@ -166,14 +166,16 @@ Sektionerne veksler mellem hvid, sort, lysegrå og gul. Rækkefølgen på forsid
 ```
 Topbjælke   sort
 Hero        gul
+Øjeblikket  hvid
 Sektion     sort
 Tre skridt  hvid
 Appen       lysegrå
 Spørgsmål   hvid
-Principper  hvid (kort i gul, sort, grå, hvid med ramme)
 Pris        sort (et gult og et hvidt kort)
 Footer      grå (#E4E4E4)
 ```
+
+De fire principper (hvid, kort i gul, sort, grå, hvid med ramme) ligger øverst på /tilgang.
 
 To lysegrå sektioner må ikke ligge ved siden af hinanden.
 

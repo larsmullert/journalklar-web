@@ -3,11 +3,11 @@ import Nav from "@/components/sections/Nav";
 
 import HomeHero from "@/components/home/HomeHero";
 import {
+  HomeMoment,
   HomeStatement,
   HomeSteps,
   HomeApp,
   HomeQuestions,
-  HomePrinciples,
   HomePris,
 } from "@/components/home/HomeSections";
 import Footer from "@/components/sections/Footer";
@@ -33,11 +33,11 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <HomeHero />
+        <HomeMoment />
         <HomeStatement />
         <HomeSteps />
         <HomeApp />
         <HomeQuestions />
-        <HomePrinciples />
         <HomePris />
       </main>
       <Footer />

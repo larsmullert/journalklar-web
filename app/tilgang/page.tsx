@@ -1,5 +1,6 @@
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
+import { HomePrinciples } from "@/components/home/HomeSections";
 import {
   WRAP,
   SECTION_Y,
@@ -83,6 +84,9 @@ export default function TilgangPage() {
             </div>
           </OpeningSplit>
         </section>
+
+        {/* Fire principper: siden kort fortalt (flyttet fra forsiden december 2026) */}
+        <HomePrinciples />
 
         {/* 2. To AI-veje */}
         <section className="relative overflow-hidden bg-ink text-white">
